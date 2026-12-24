@@ -15,6 +15,7 @@
       ALL.push({ lv: i + 1, a: w.a, w: w.w, ru: w.ru, s: w.s, sr: w.sr });
     });
   });
+  function wkey(w) { return w.lv + '|' + w.w; }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr() {
@@ -26,8 +27,13 @@
     var o = null;
     try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { o = null; }
     if (!o || typeof o !== 'object') { o = {}; }
-    var def = { start: todayStr(), studied: {}, passed: {}, streak: 0, best: 0, sound: true, built: 0 };
+    var def = { start: todayStr(), learned: {}, passed: {}, streak: 0, best: 0, sound: true, built: 0 };
     for (var k in def) { if (o[k] === undefined) { o[k] = def[k]; } }
+    // перенос со старой версии: целый уровень "изучен" -> все слова выучены
+    if (o.studied) {
+      ALL.forEach(function (w) { if (o.studied[w.lv]) { o.learned[wkey(w)] = true; } });
+      delete o.studied;
+    }
     return o;
   }
   var S = load();
@@ -44,20 +50,80 @@
     return Math.max(0, Math.round((b - a) / 86400000));
   }
 
+  function untilMidnight() {
+    var n = new Date();
+    var m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+    var ms = m - n;
+    if (ms < 3600000) { return Math.max(1, Math.ceil(ms / 60000)) + ' мин'; }
+    return Math.ceil(ms / 3600000) + 'ч';
+  }
+
+  function levelWords(n) { return ALL.filter(function (w) { return w.lv === n; }); }
+  function learnedCount(n) {
+    return levelWords(n).filter(function (w) { return S.learned[wkey(w)]; }).length;
+  }
+  function learnedWords() { return ALL.filter(function (w) { return S.learned[wkey(w)]; }); }
+
   function levelStatus(n) {
     if (n === 1) { return { open: true }; }
-    if (!S.passed[n - 1]) {
-      return { open: false, reason: 'Сначала сдай тест уровня ' + (n - 1) };
-    }
     var wait = n - (dayIndex() + 1);
+    if (!S.passed[n - 1]) { return { open: false, wait: wait, reason: 'Сдай тест дня ' + (n - 1) }; }
     if (wait > 0) {
-      return { open: false, reason: 'Этот уровень откроется ' + (wait === 1 ? 'завтра' : 'через ' + wait + ' дн.') };
+      return { open: false, wait: wait,
+        reason: 'Откроется через ' + (wait === 1 ? untilMidnight() : wait + ' дн.') };
     }
     return { open: true };
   }
 
-  function learnedWords() {
-    return ALL.filter(function (w) { return S.studied[w.lv]; });
+  /** Первый открытый уровень, тест которого ещё не сдан. */
+  function currentLevel() {
+    for (var n = 1; n <= LEVELS.length; n++) {
+      if (!S.passed[n] && levelStatus(n).open) { return n; }
+    }
+    return LEVELS.length;
+  }
+
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) { return one; }
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) { return few; }
+    return many;
+  }
+
+  // ------------------------------------------------------------ значки (SVG, без эмодзи)
+
+  var ICON = {
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    flame: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/>',
+    map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+    hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 4 5 5 9-1 4-5 4-5 9M17 3c0 5-4 5-5 9 1 4 5 4 5 9"/>',
+    speaker: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+    briefcase: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
+    building: '<path d="M6 21V4h9v17M15 9h4v12M9 8h3M9 12h3M9 16h3M3 21h18"/>',
+    leaf: '<path d="M5 19C5 9 11 5 20 5c0 9-4 15-13 15M5 19c3-5 6-8 10-10"/>',
+    house: '<path d="M3 11l9-7 9 7M6 10v10h12V10M10 20v-6h4v6"/>',
+    cart: '<path d="M3 4h3l2 11h10l2-8H7M10 20h.01M17 20h.01"/>',
+    train: '<path d="M7 3h10a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 11h14M8 21l2-3M16 21l-2-3"/>',
+    heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    sun: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+    crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z"/>'
+  };
+  var COIN_ICONS = ['star', 'briefcase', 'building', 'crown', 'book', 'house', 'cart', 'train', 'heart', 'sun', 'leaf'];
+  var COIN_COLORS = [
+    ['#ffd45a', '#f0a81c'], ['#ffb057', '#ee7d12'], ['#6fb3ff', '#2f7be0'], ['#7bdc83', '#2fae4a'],
+    ['#b79bff', '#7a56e0'], ['#5fd8cf', '#1fa89f'], ['#ff9bb5', '#e0507a']
+  ];
+
+  function icon(name) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('class', 'ic');
+    s.innerHTML = ICON[name];
+    return s;
   }
 
   // ------------------------------------------------------------ помощники
@@ -83,11 +149,8 @@
     return e;
   }
 
-  function render(node) {
-    while (app.firstChild) { app.removeChild(app.firstChild); }
-    app.appendChild(node);
-    window.scrollTo(0, 0);
-  }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+  function render(node) { clear(app); app.appendChild(node); }
 
   var toastTimer = null;
   function toast(msg) {
@@ -126,126 +189,242 @@
   }
 
   var backFn = null;
+  var redraw = null;
+  var lastWide = null;
   window.appBack = function () {
     if (backFn) { var f = backFn; f(); return true; }
     return false;
   };
+  function isWide() { return window.innerWidth >= 900; }
+  window.addEventListener('resize', function () {
+    var w = isWide();
+    if (lastWide !== null && w !== lastWide && redraw) { lastWide = w; redraw(); }
+    lastWide = w;
+  });
+  lastWide = isWide();
 
   function artSpan(a) { return h('span', { class: 'art ' + a }, a); }
 
-  // ------------------------------------------------------------ главный экран
+  // ------------------------------------------------------------ каркас с вкладками
 
-  function stat(label, value) {
-    return h('div', { class: 'stat' }, h('b', null, value), h('span', null, label));
+  var TABS = [
+    { id: 'map', label: 'Карта', icon: 'map', go: function () { screenMap(); } },
+    { id: 'streak', label: 'Стрик', icon: 'flame', go: function () { screenStreak(); } },
+    { id: 'learned', label: 'Выучено', icon: 'check', go: function () { screenLearned(); } }
+  ];
+
+  function tabsBar(active) {
+    return h('nav', { class: 'tabs' }, TABS.map(function (t) {
+      var label = t.id === 'learned' ? 'Выучено (' + learnedWords().length + ')' : t.label;
+      return h('button', { class: 'tab' + (t.id === active ? ' on' : ''), onclick: t.go },
+        icon(t.icon), h('span', null, label));
+    }));
   }
 
-  function bigBtn(title, sub, fn, disabled, why) {
-    return h('button', {
-      class: 'big' + (disabled ? ' dis' : ''),
-      onclick: function () { if (disabled) { toast(why); } else { fn(); } }
-    }, h('b', null, title), h('span', null, sub));
+  /** content: узел; для двухколоночного режима передаётся готовая разметка. */
+  function shell(content, active, hideTabs) {
+    var main = h('main', { class: 'main' }, content);
+    render(h('div', { class: 'shell' }, main, hideTabs ? null : tabsBar(active)));
+    return main;
   }
 
-  function tile(n) {
+  // ------------------------------------------------------------ карта
+
+  var selDay = null;
+  var leftScroll = 0;
+
+  function connector(fromRight, done) {
+    var color = done ? '#ecd79b' : '#d3d8e4';
+    var d = fromRight ? 'M 97 0 C 97 22, 33 8, 33 30' : 'M 33 0 C 33 22, 97 8, 97 30';
+    var wrap = h('div', { class: 'conn' });
+    wrap.innerHTML = '<svg width="150" height="30" viewBox="0 0 150 30"><path d="' + d +
+      '" fill="none" stroke="' + color + '" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/></svg>';
+    return wrap;
+  }
+
+  function mapNode(n, cur, onPick) {
     var st = levelStatus(n);
-    var badge = !st.open ? 'Закрыт' : S.passed[n] ? 'Тест сдан' : S.studied[n] ? 'Изучен' : 'Новый';
-    var cls = 'tile ' + (st.open ? 'open' : 'locked') + (S.passed[n] ? ' passed' : S.studied[n] ? ' studied' : '');
-    return h('div', {
-      class: cls,
-      onclick: function () { if (st.open) { level(n); } else { toast(st.reason); } }
-    }, h('div', { class: 'n' }, 'Уровень ' + n), h('div', { class: 't' }, LEVELS[n - 1].title), h('div', { class: 'b' }, badge));
+    var title = LEVELS[n - 1].title;
+    var done = !!S.passed[n];
+    var isCur = st.open && n === cur && !done;
+    var col = COIN_COLORS[(n - 1) % COIN_COLORS.length];
+    var coin = h('div', { class: 'coin' + (st.open ? '' : ' locked') + (isCur ? ' cur' : '') },
+      icon(st.open ? COIN_ICONS[(n - 1) % COIN_ICONS.length] : 'lock'));
+    if (st.open) { coin.style.background = 'linear-gradient(160deg,' + col[0] + ',' + col[1] + ')'; }
+    if (done) { coin.appendChild(h('div', { class: 'badge' }, icon('check'))); }
+    var lc = learnedCount(n);
+    if (isCur) { coin.appendChild(h('div', { class: 'prog' }, lc + '/10')); }
+
+    var nd = h('div', { class: 'nd' }, 'ДЕНЬ ' + pad(n));
+    var lines = [];
+    if (!st.open) {
+      if (st.wait === 1 && S.passed[n - 1]) {
+        nd.appendChild(h('span', { class: 'chip-s' }, 'Завтра', icon('hourglass')));
+      }
+      lines.push(h('div', { class: 'ns' }, st.reason));
+      lines.push(h('div', { class: 'ns' }, title + ' \u2022 10 слов'));
+    } else if (isCur) {
+      var today = n === dayIndex() + 1;
+      lines.push(h('div', { class: 'ns' }, title + ' - ', h('b', null, today ? 'СЕГОДНЯ' : 'ПРОДОЛЖИ')));
+      lines.push(h('div', { class: 'ns' }, '10 слов'));
+    } else {
+      lines.push(h('div', { class: 'ns' }, title + ' \u2022 ' + lc + '/10'));
+    }
+    var row = h('div', {
+      class: 'node ' + (n % 2 ? 'l' : 'r') + (selDay === n ? ' sel' : ''),
+      onclick: function () { if (st.open) { onPick(n); } else { toast(st.reason); } }
+    }, coin, h('div', null, nd, lines));
+    return row;
+  }
+
+  function mapList(onPick) {
+    var cur = currentLevel();
+    var list = h('div', { class: 'list' });
+    for (var n = 1; n <= LEVELS.length; n++) {
+      list.appendChild(mapNode(n, cur, onPick));
+      if (n < LEVELS.length) { list.appendChild(connector(n % 2 === 0, !!S.passed[n])); }
+    }
+    return list;
   }
 
   var resetArmed = false;
-
-  function home() {
-    backFn = null;
+  function mapFooter() {
     resetArmed = false;
-    var learned = learnedWords();
-    var tiles = [];
-    for (var i = 1; i <= LEVELS.length; i++) { tiles.push(tile(i)); }
-
-    var soundBtn = h('button', {
-      class: 'btn small',
-      onclick: function () { S.sound = !S.sound; save(); home(); }
-    }, 'Озвучка ответов: ' + (S.sound ? 'вкл' : 'выкл'));
-
+    var soundBtn = h('button', { class: 'btn small', onclick: function () { S.sound = !S.sound; save(); screenMap(); } },
+      'Озвучка ответов: ' + (S.sound ? 'вкл' : 'выкл'));
     var resetBtn = h('button', { class: 'btn small', onclick: function () {
       if (!resetArmed) {
         resetArmed = true;
         resetBtn.textContent = 'Точно сбросить? Нажми ещё раз';
         return;
       }
-      S = load();
-      S.studied = {}; S.passed = {}; S.streak = 0; S.best = 0; S.built = 0; S.start = todayStr();
+      S.learned = {}; S.passed = {}; S.streak = 0; S.best = 0; S.built = 0; S.start = todayStr();
+      selDay = null;
       save();
-      home();
+      screenMap();
       toast('Прогресс сброшен');
     } }, 'Сбросить прогресс');
-
-    render(h('div', { class: 'wrap' },
-      h('h1', null, 'Немецкий A2'),
-      h('div', { class: 'sub' }, 'День ' + (dayIndex() + 1) + ' · выучено слов: ' + learned.length + ' из ' + ALL.length),
-      h('div', { class: 'stats' },
-        stat('Серия артиклей', S.streak),
-        stat('Рекорд', S.best),
-        stat('Тестов сдано', Object.keys(S.passed).length)),
-      h('div', { class: 'row' },
-        bigBtn('Стрик артиклей', 'der, die или das, только по выученным словам', streakMode,
-          learned.length < 1, 'Сначала изучи хотя бы один уровень'),
-        bigBtn('Собери предложение', 'Расставь слова в правильном порядке', function () { builder(null); },
-          builderPool(null).length < 1, 'Сначала изучи хотя бы один уровень')),
-      h('h2', null, 'Уровни'),
-      h('div', { class: 'grid' }, tiles),
-      h('div', { class: 'foot' }, soundBtn, resetBtn)
-    ));
+    return h('div', { class: 'foot' }, soundBtn, resetBtn);
   }
 
-  // ------------------------------------------------------------ уровень
+  function mapHeader() {
+    return h('div', null,
+      h('div', { class: 'title' }, 'Немецкий A2'),
+      h('div', { class: 'rule' }, 'Каждый день \u2014 10 новых слов'),
+      h('button', { class: 'pill', onclick: function () { builder(null); } }, icon('book'), 'Собери предложение'));
+  }
 
-  function card(w) {
-    return h('div', { class: 'card' },
-      h('div', { class: 'cardtop' },
+  function screenMap() {
+    redraw = screenMap;
+    backFn = null;
+    if (selDay === null || !levelStatus(selDay).open) { selDay = currentLevel(); }
+
+    if (!isWide()) {
+      shell(h('div', { class: 'col' }, mapHeader(), mapList(function (n) { selDay = n; screenDay(n); }), mapFooter()), 'map');
+      return;
+    }
+
+    var prev = document.querySelector('.mapsplit .left');
+    if (prev) { leftScroll = prev.scrollTop; }
+    var detail = h('div', { class: 'detail' });
+    var left = h('div', { class: 'left' }, h('div', { class: 'col' }, mapHeader(),
+      mapList(function (n) {
+        selDay = n;
+        var l = document.querySelector('.mapsplit .left');
+        if (l) { leftScroll = l.scrollTop; }
+        screenMap();
+      }), mapFooter()));
+    var box = dayBox(selDay);
+    detail.appendChild(h('div', { class: 'col' }, box));
+    shell(h('div', { class: 'mapsplit' }, left, detail), 'map');
+    left.scrollTop = leftScroll;
+    box.draw();
+  }
+
+  // ------------------------------------------------------------ день
+
+  function wordCard(w, onToggle) {
+    var known = !!S.learned[wkey(w)];
+    var tick = h('button', { class: 'known-btn' + (known ? ' on' : ''), 'aria-label': 'Выучил', onclick: function () {
+      if (S.learned[wkey(w)]) { delete S.learned[wkey(w)]; } else { S.learned[wkey(w)] = true; }
+      save(); onToggle();
+    } }, icon('check'));
+    return h('div', { class: 'card' + (known ? ' known' : '') },
+      h('div', { class: 'ct' },
         artSpan(w.a),
         h('span', { class: 'de' }, w.w),
-        h('button', { class: 'spk', onclick: function () { say(w.a + ' ' + w.w); } }, 'Озвучить')),
+        h('button', { class: 'icobtn', onclick: function () { say(w.a + ' ' + w.w); } }, icon('speaker'), 'Слово'),
+        tick),
       h('div', { class: 'ru' }, w.ru),
       h('div', { class: 'ex' }, w.s),
       h('div', { class: 'exru' }, w.sr),
-      h('button', { class: 'spk', onclick: function () { say(w.s); } }, 'Фраза'));
+      h('button', { class: 'icobtn', onclick: function () { say(w.s); } }, icon('speaker'), 'Фраза'));
   }
 
-  function level(n) {
-    backFn = home;
-    var L = LEVELS[n - 1];
-    var cards = L.words.map(card);
+  /** Контейнер дня; box.draw() перерисовывает его, не сбрасывая прокрутку. */
+  function dayBox(n) {
+    var box = h('div');
+    box.draw = function () {
+      var p = box.parentNode && box.parentNode.parentNode;
+      var scroller = null;
+      var el = box;
+      while (el && el !== document.body) {
+        if (el.classList && (el.classList.contains('main') || el.classList.contains('detail'))) { scroller = el; break; }
+        el = el.parentNode;
+      }
+      var st = scroller ? scroller.scrollTop : 0;
+      clear(box);
+      box.appendChild(dayContent(n, box.draw));
+      if (scroller) { scroller.scrollTop = st; }
+      var lbl = document.querySelector('.tab:nth-child(3) span');
+      if (lbl) { lbl.textContent = 'Выучено (' + learnedWords().length + ')'; }
+      return p;
+    };
+    return box;
+  }
 
-    var studyPart = S.studied[n]
-      ? h('div', { class: 'ok' }, 'Слова отмечены как изученные и попали в тренажёр артиклей')
-      : h('button', { class: 'btn primary', onclick: function () {
-          S.studied[n] = true; save(); toast('Слова добавлены в тренажёр артиклей'); level(n);
-        } }, 'Я изучил эти слова');
+  function dayContent(n, redrawDay) {
+    var L = LEVELS[n - 1];
+    var lc = learnedCount(n);
+    var full = lc === 10;
+    var words = levelWords(n);
 
     var testBtn = h('button', {
-      class: 'btn ' + (S.studied[n] ? 'accent' : 'dis'),
+      class: 'btn ' + (full ? 'primary' : 'dis'),
       onclick: function () {
-        if (!S.studied[n]) { toast('Сначала отметь слова как изученные'); return; }
+        if (!full) { toast('Сначала отметь все 10 слов выученными'); return; }
         startTest(n);
       }
-    }, S.passed[n] ? 'Пройти тест ещё раз' : 'Пройти тест уровня');
+    }, S.passed[n] ? 'Пройти тест ещё раз' : 'Пройти тест дня');
 
-    render(h('div', { class: 'wrap' },
-      h('button', { class: 'back', onclick: home }, '< К уровням'),
-      h('h1', null, 'Уровень ' + n),
-      h('div', { class: 'sub' }, L.title + ' · 10 слов'),
-      cards,
-      studyPart,
+    var markAll = full ? null : h('button', { class: 'btn', onclick: function () {
+      words.forEach(function (w) { S.learned[wkey(w)] = true; });
+      save(); redrawDay();
+    } }, 'Отметить все слова выученными');
+
+    return h('div', null,
+      isWide() ? null : h('button', { class: 'back', onclick: screenMap }, '< К карте'),
+      h('div', { class: 'dh' },
+        h('div', { class: 'title' }, 'День ' + pad(n) + ' \u2022 ' + L.title),
+        h('div', { class: 'ns' }, lc + '/10')),
+      h('div', { class: 'bar' }, h('i', { style: 'width:' + (lc * 10) + '%' })),
+      words.map(function (w) { return wordCard(w, redrawDay); }),
+      S.passed[n] ? h('div', { class: 'note' }, 'Тест дня сдан') : null,
+      markAll,
       testBtn,
-      h('button', { class: 'btn', onclick: function () { builder(n); } }, 'Собрать предложения этого уровня')
-    ));
+      h('button', { class: 'btn', onclick: function () { builder(n); } }, 'Собрать предложения дня'));
   }
 
-  // ------------------------------------------------------------ тест уровня
+  function screenDay(n) {
+    redraw = function () { if (isWide()) { screenMap(); } else { screenDay(n); } };
+    backFn = screenMap;
+    selDay = n;
+    var box = dayBox(n);
+    shell(h('div', { class: 'col' }, box), 'map');
+    box.draw();
+  }
+
+  // ------------------------------------------------------------ тест дня
 
   function uniqueBy(list, keyFn, count, avoid) {
     var seen = {}; seen[avoid] = true;
@@ -284,7 +463,7 @@
   }
 
   function makeTest(n) {
-    var own = ALL.filter(function (w) { return w.lv === n; });
+    var own = levelWords(n);
     var picks;
     if (n > 1) {
       var prev = shuffle(ALL.filter(function (w) { return w.lv < n; }));
@@ -298,9 +477,11 @@
   }
 
   function startTest(n) {
-    backFn = function () { level(n); };
     var qs = makeTest(n);
     var i = 0, score = 0;
+    var exit = function () { if (isWide()) { screenMap(); } else { screenDay(n); } };
+    backFn = exit;
+    redraw = null;
 
     function showQ() {
       if (i >= qs.length) { finish(); return; }
@@ -323,36 +504,38 @@
         } }, o.label);
         return b;
       });
-      render(h('div', { class: 'wrap' },
-        h('button', { class: 'back', onclick: function () { level(n); } }, '< Выйти из теста'),
-        h('div', { class: 'progress' }, 'Тест уровня ' + n + ' · вопрос ' + (i + 1) + ' из ' + qs.length),
-        h('div', { class: 'q' },
-          h('div', { class: 'p' }, q.prompt),
-          h('div', { class: 'bigw' }, q.big),
-          q.sub ? h('div', { class: 'hint' }, q.sub) : null,
-          h('div', { class: 'opts' + (q.three ? ' three' : '') }, optEls)),
-        fb, nextBtn));
+      shell(h('div', null,
+        h('div', { class: 'top' }, 'ТЕСТ ДНЯ ' + pad(n)),
+        h('div', { class: 'col' },
+          h('div', { class: 'progress' }, 'Вопрос ' + (i + 1) + ' из ' + qs.length),
+          h('div', { class: 'q' },
+            h('div', { class: 'p' }, q.prompt),
+            h('div', { class: 'bigw' }, q.big),
+            q.sub ? h('div', { class: 'hint' }, '(' + q.sub + ')') : null,
+            h('div', { class: 'opts' + (q.three ? ' three' : '') }, optEls)),
+          fb, nextBtn,
+          h('button', { class: 'back', onclick: exit }, 'Выйти из теста'))), 'map', true);
     }
 
     function finish() {
       var pass = score >= PASS_SCORE;
-      if (pass) { S.passed[n] = true; S.studied[n] = true; save(); }
+      if (pass) { S.passed[n] = true; save(); }
       var msg;
       if (pass) {
-        if (n >= LEVELS.length) { msg = 'Все уровни пройдены. Отличная работа!'; }
-        else if (levelStatus(n + 1).open) { msg = 'Уровень ' + (n + 1) + ' уже открыт.'; }
-        else { msg = 'Уровень ' + (n + 1) + ' откроется завтра.'; }
+        if (n >= LEVELS.length) { msg = 'Все дни пройдены. Отличная работа!'; }
+        else if (levelStatus(n + 1).open) { msg = 'День ' + (n + 1) + ' уже открыт.'; }
+        else { msg = 'День ' + (n + 1) + ' откроется завтра.'; }
       } else {
         msg = 'Нужно минимум ' + PASS_SCORE + ' из ' + qs.length + '. Повтори слова и попробуй снова.';
       }
-      render(h('div', { class: 'wrap' },
+      shell(h('div', { class: 'col' },
         h('div', { class: 'result' },
-          h('div', { class: 'sub' }, pass ? 'Тест сдан' : 'Тест не сдан'),
+          h('div', { class: 'ns' }, pass ? 'Тест сдан' : 'Тест не сдан'),
           h('div', { class: 'score' }, score + ' / ' + qs.length),
           h('p', null, msg)),
-        h('button', { class: 'btn primary', onclick: home }, 'К уровням'),
+        h('button', { class: 'btn primary', onclick: function () { selDay = null; screenMap(); } }, 'К карте'),
         pass ? null : h('button', { class: 'btn', onclick: function () { startTest(n); } }, 'Пройти тест ещё раз'),
-        pass ? null : h('button', { class: 'btn', onclick: function () { level(n); } }, 'Вернуться к словам')));
+        pass ? null : h('button', { class: 'btn', onclick: exit }, 'Вернуться к словам')), 'map', true);
     }
 
     showQ();
@@ -360,19 +543,26 @@
 
   // ------------------------------------------------------------ стрик артиклей
 
-  function streakMode() {
-    backFn = home;
+  function screenStreak() {
+    redraw = screenStreak;
+    backFn = screenMap;
     var pool = learnedWords();
-    if (!pool.length) { toast('Сначала изучи хотя бы один уровень'); home(); return; }
+    if (!pool.length) {
+      shell(h('div', null, h('div', { class: 'top' }, 'ТЕСТ АРТИКЛЕЙ'),
+        h('div', { class: 'col' }, h('div', { class: 'empty' },
+          'Здесь только выученные слова. Открой день на карте и отметь слова галочкой.'),
+        h('button', { class: 'btn primary', onclick: screenMap }, 'К карте'))), 'streak');
+      return;
+    }
     var recent = [];
-    var cur = null, locked = false, newRecord = false;
+    var cur = null, locked = false, timer = null;
 
     var cntStreak = h('b', null, S.streak);
     var cntBest = h('b', null, S.best);
     var wordEl = h('div', { class: 'bigw' });
     var ruEl = h('div', { class: 'hint' });
     var fb = h('div', { class: 'fb' });
-    var nextBtn = h('button', { class: 'btn primary', style: 'display:none', onclick: next }, 'Дальше');
+    var nextBtn = h('button', { class: 'btn primary', style: 'display:none', onclick: function () { next(); } }, 'Дальше');
     var btns = {};
     var optsEl = h('div', { class: 'opts three' });
     ['der', 'die', 'das'].forEach(function (a) {
@@ -381,24 +571,22 @@
     });
 
     function pick() {
-      var cand = pool.filter(function (w) { return recent.indexOf(w.w) < 0; });
+      var cand = pool.filter(function (w) { return recent.indexOf(wkey(w)) < 0; });
       if (!cand.length) { cand = pool; }
       var w = cand[Math.floor(Math.random() * cand.length)];
-      recent.push(w.w);
-      if (recent.length > 8) { recent.shift(); }
+      recent.push(wkey(w));
+      if (recent.length > Math.min(8, pool.length - 1)) { recent.shift(); }
       return w;
     }
 
-    function refresh() {
-      cntStreak.textContent = S.streak;
-      cntBest.textContent = S.best;
-    }
+    function refresh() { cntStreak.textContent = S.streak; cntBest.textContent = S.best; }
 
     function next() {
+      clearTimeout(timer);
       locked = false;
       cur = pick();
       wordEl.textContent = cur.w;
-      ruEl.textContent = cur.ru;
+      ruEl.textContent = '(' + cur.ru + ')';
       fb.textContent = ''; fb.className = 'fb';
       nextBtn.style.display = 'none';
       ['der', 'die', 'das'].forEach(function (a) { btns[a].className = 'opt ' + a; });
@@ -409,16 +597,18 @@
       locked = true;
       var full = cur.a + ' ' + cur.w;
       if (a === cur.a) {
+        var wasBest = S.streak >= S.best;
         S.streak++;
-        if (S.streak > S.best) { S.best = S.streak; newRecord = true; }
+        var rec = S.streak > S.best;
+        if (rec) { S.best = S.streak; }
         save(); refresh();
         btns[a].className = 'opt right';
         fb.className = 'fb good';
-        fb.textContent = 'Верно: ' + full + (newRecord && S.streak === S.best && S.streak > 1 ? ' · новый рекорд' : '');
+        fb.textContent = 'Верно: ' + full + (rec && S.streak > 1 && wasBest ? ' \u2022 новый рекорд' : '');
         say(full, true);
-        setTimeout(function () { if (locked && cur) { next(); } }, 900);
+        timer = setTimeout(next, 900);
       } else {
-        S.streak = 0; newRecord = false;
+        S.streak = 0;
         save(); refresh();
         btns[a].className = 'opt wrong';
         btns[cur.a].className = 'opt right';
@@ -429,15 +619,59 @@
       }
     }
 
-    render(h('div', { class: 'wrap' },
-      h('button', { class: 'back', onclick: home }, '< Назад'),
-      h('h1', null, 'Стрик артиклей'),
-      h('div', { class: 'stats' },
-        h('div', { class: 'stat' }, cntStreak, h('span', null, 'Серия')),
-        h('div', { class: 'stat' }, cntBest, h('span', null, 'Рекорд'))),
-      h('div', { class: 'q' }, h('div', { class: 'p' }, 'Выбери артикль'), wordEl, ruEl, optsEl),
-      fb, nextBtn));
+    var main = shell(h('div', null,
+      h('div', { class: 'top' }, 'ТЕСТ АРТИКЛЕЙ'),
+      h('div', { class: 'col' },
+        h('div', { class: 'stats' },
+          h('span', { class: 'fl' }, icon('flame'), h('span', { style: 'color:var(--txt)' }, 'Стрик: ', cntStreak)),
+          h('span', { class: 'sep' }),
+          h('span', { class: 'tr' }, icon('trophy'), h('span', { style: 'color:var(--txt)' }, 'Лучший: ', cntBest))),
+        h('div', { class: 'q' }, wordEl, ruEl, optsEl),
+        fb, nextBtn,
+        h('div', { class: 'small' }, 'Ошибка = сброс в 0'))), 'streak');
+    void main;
     next();
+  }
+
+  // ------------------------------------------------------------ выучено
+
+  var filterArt = 'all';
+
+  function screenLearned() {
+    redraw = screenLearned;
+    backFn = screenMap;
+    var lw = learnedWords();
+    var counts = { der: 0, die: 0, das: 0 };
+    lw.forEach(function (w) { counts[w.a]++; });
+
+    var chips = [['all', 'Все (' + lw.length + ')'], ['der', 'der (' + counts.der + ')'],
+      ['die', 'die (' + counts.die + ')'], ['das', 'das (' + counts.das + ')']].map(function (c) {
+      return h('button', { class: 'fchip' + (filterArt === c[0] ? ' on' : ''), onclick: function () {
+        filterArt = c[0]; screenLearned();
+      } }, c[1]);
+    });
+
+    var groups = [];
+    for (var n = LEVELS.length; n >= 1; n--) {
+      var ws = lw.filter(function (w) { return w.lv === n && (filterArt === 'all' || w.a === filterArt); });
+      if (!ws.length) { continue; }
+      groups.push(h('div', { class: 'gh' }, 'ДЕНЬ ' + n + ' (' + learnedCount(n) + '/10)'));
+      groups.push(h('div', { class: 'rows' }, ws.map(function (w) {
+        return h('div', { class: 'rw', onclick: function () { say(w.a + ' ' + w.w); } },
+          artSpan(w.a), h('span', { class: 't' }, h('b', null, w.w), ' \u2014 ' + w.ru),
+          h('span', { class: 'ck' }, icon('check')));
+      })));
+    }
+
+    shell(h('div', { class: 'col' },
+      h('div', { class: 'title' }, 'ВЫУЧЕНО: ' + lw.length + ' ' + plural(lw.length, 'слово', 'слова', 'слов')),
+      h('div', { class: 'stats', style: 'justify-content:flex-start' },
+        h('span', { class: 'fl' }, icon('flame'), h('span', { style: 'color:var(--txt)' }, 'Лучший стрик: ' + S.best)),
+        h('span', { class: 'sep' }),
+        h('span', { style: 'color:var(--txt)' }, 'Всего слов: ' + ALL.length + ' (A2)')),
+      h('div', { class: 'fchips' }, chips),
+      lw.length ? groups : h('div', { class: 'empty' }, 'Пока нет выученных слов. Открой день на карте и отметь слова галочкой.')),
+      'learned');
   }
 
   // ------------------------------------------------------------ сборка предложения
@@ -450,23 +684,30 @@
   }
 
   function builderPool(n) {
-    var src = n ? ALL.filter(function (w) { return w.lv === n; }) : learnedWords();
+    var src = n ? levelWords(n) : learnedWords();
     return src.filter(function (w) { return splitSentence(w.s).tokens.length >= 4; });
   }
 
   function builder(n) {
-    backFn = n ? function () { level(n); } : home;
+    var exit = function () {
+      if (n && !isWide()) { screenDay(n); } else { screenMap(); }
+    };
     var pool = builderPool(n);
-    if (!pool.length) { toast('Нет доступных предложений. Сначала изучи уровень.'); if (n) { level(n); } else { home(); } return; }
+    if (!pool.length) {
+      toast('Нет доступных предложений. Сначала отметь слова выученными.');
+      return;
+    }
+    backFn = exit;
+    redraw = null;
     var recent = [];
     var w, parts, chips, placed, finished;
     var box = h('div');
 
     function pick() {
-      var cand = pool.filter(function (x) { return recent.indexOf(x.w) < 0; });
+      var cand = pool.filter(function (x) { return recent.indexOf(wkey(x)) < 0; });
       if (!cand.length) { cand = pool; }
       var x = cand[Math.floor(Math.random() * cand.length)];
-      recent.push(x.w);
+      recent.push(wkey(x));
       if (recent.length > Math.max(1, pool.length - 1)) { recent.shift(); }
       return x;
     }
@@ -531,11 +772,11 @@
         controls.push(h('button', { class: 'btn', onclick: function () { placed = []; draw(''); } }, 'Сбросить'));
       }
 
-      while (box.firstChild) { box.removeChild(box.firstChild); }
+      clear(box);
       box.appendChild(h('div', null,
         h('div', { class: 'q' },
-          h('div', { class: 'p' }, 'Переведи на немецкий, собрав предложение'),
-          h('div', { class: 'bigw', style: 'font-size:24px' }, w.sr),
+          h('div', { class: 'p' }, 'Собери предложение по-немецки'),
+          h('div', { class: 'bigw', style: 'font-size:1.5rem' }, w.sr),
           h('div', { class: 'hint' }, 'Слово: ' + w.a + ' ' + w.w)),
         h('div', { class: 'answer' + (state ? ' ' + state : '') }, ansEls),
         h('div', { class: 'chips' }, left),
@@ -555,13 +796,12 @@
       if (placed.length === chips.length) { check(); } else { draw(''); }
     }
 
-    render(h('div', { class: 'wrap' },
-      h('button', { class: 'back', onclick: function () { if (n) { level(n); } else { home(); } } }, '< Назад'),
-      h('h1', null, 'Собери предложение'),
-      h('div', { class: 'sub' }, n ? 'Уровень ' + n : 'Выученные слова'),
-      box));
+    shell(h('div', null,
+      h('div', { class: 'top' }, n ? 'ПРЕДЛОЖЕНИЯ ДНЯ ' + pad(n) : 'СОБЕРИ ПРЕДЛОЖЕНИЕ'),
+      h('div', { class: 'col' }, box,
+        h('button', { class: 'back', onclick: exit }, 'Выйти'))), 'map', true);
     next();
   }
 
-  home();
+  screenMap();
 })();
