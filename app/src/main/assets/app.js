@@ -2,8 +2,6 @@
   'use strict';
 
   var KEY = 'deutscha2_v1';
-  var PASS_SCORE = 5;      // сколько правильных ответов из 6 нужно для сдачи теста
-  var TEST_SIZE = 6;
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
 
@@ -221,10 +219,11 @@
     }));
   }
 
-  /** content: узел; для двухколоночного режима передаётся готовая разметка. */
-  function shell(content, active, hideTabs) {
+  /** hideTabs: без нижних вкладок; noAnim: без анимации входа экрана. */
+  function shell(content, active, hideTabs, noAnim) {
+    if (content.classList) { content.classList.add('sin'); }
     var main = h('main', { class: 'main' }, content);
-    render(h('div', { class: 'shell' }, main, hideTabs ? null : tabsBar(active)));
+    render(h('div', { class: 'shell' + (noAnim ? ' noanim' : '') }, main, hideTabs ? null : tabsBar(active)));
     return main;
   }
 
@@ -299,7 +298,7 @@
         return;
       }
       S.learned = {}; S.passed = {}; S.streak = 0; S.best = 0; S.built = 0; S.start = todayStr();
-      selDay = null;
+      selDay = null; modeLearn = false;
       save();
       screenMap();
       toast('Прогресс сброшен');
@@ -314,13 +313,13 @@
       h('button', { class: 'pill', onclick: function () { builder(null); } }, icon('book'), 'Собери предложение'));
   }
 
-  function screenMap() {
+  function screenMap(noAnim) {
     redraw = screenMap;
     backFn = null;
     if (selDay === null || !levelStatus(selDay).open) { selDay = currentLevel(); }
 
     if (!isWide()) {
-      shell(h('div', { class: 'col' }, mapHeader(), mapList(function (n) { selDay = n; screenDay(n); }), mapFooter()), 'map');
+      shell(h('div', { class: 'col' }, mapHeader(), mapList(function (n) { modeLearn = false; selDay = n; screenDay(n); }), mapFooter()), 'map');
       return;
     }
 
@@ -329,32 +328,36 @@
     var detail = h('div', { class: 'detail' });
     var left = h('div', { class: 'left' }, h('div', { class: 'col' }, mapHeader(),
       mapList(function (n) {
+        modeLearn = false;
         selDay = n;
         var l = document.querySelector('.mapsplit .left');
         if (l) { leftScroll = l.scrollTop; }
-        screenMap();
+        screenMap(true);
       }), mapFooter()));
     var box = dayBox(selDay);
     detail.appendChild(h('div', { class: 'col' }, box));
-    shell(h('div', { class: 'mapsplit' }, left, detail), 'map');
+    shell(h('div', { class: 'mapsplit' }, left, detail), 'map', false, noAnim === true);
     left.scrollTop = leftScroll;
     box.draw();
   }
 
   // ------------------------------------------------------------ день
 
-  function wordCard(w, onToggle) {
-    var known = !!S.learned[wkey(w)];
-    var tick = h('button', { class: 'known-btn' + (known ? ' on' : ''), 'aria-label': 'Выучил', onclick: function () {
-      if (S.learned[wkey(w)]) { delete S.learned[wkey(w)]; } else { S.learned[wkey(w)] = true; }
-      save(); onToggle();
-    } }, icon('check'));
-    return h('div', { class: 'card' + (known ? ' known' : '') },
+  var modeLearn = false;     // true: показаны слова дня, внизу кнопка "Выучил"
+  var curDraw = null;
+
+  function goDay(n, learn) {
+    modeLearn = !!learn;
+    selDay = n;
+    if (isWide()) { screenMap(true); } else { screenDay(n); }
+  }
+
+  function wordCard(w, i) {
+    return h('div', { class: 'card pop', style: '--i:' + i },
       h('div', { class: 'ct' },
         artSpan(w.a),
         h('span', { class: 'de' }, w.w),
-        h('button', { class: 'icobtn', onclick: function () { say(w.a + ' ' + w.w); } }, icon('speaker'), 'Слово'),
-        tick),
+        h('button', { class: 'icobtn', onclick: function () { say(w.a + ' ' + w.w); } }, icon('speaker'), 'Слово')),
       h('div', { class: 'ru' }, w.ru),
       h('div', { class: 'ex' }, w.s),
       h('div', { class: 'exru' }, w.sr),
@@ -365,7 +368,6 @@
   function dayBox(n) {
     var box = h('div');
     box.draw = function () {
-      var p = box.parentNode && box.parentNode.parentNode;
       var scroller = null;
       var el = box;
       while (el && el !== document.body) {
@@ -373,51 +375,59 @@
         el = el.parentNode;
       }
       var st = scroller ? scroller.scrollTop : 0;
+      curDraw = box.draw;
       clear(box);
       box.appendChild(dayContent(n, box.draw));
-      if (scroller) { scroller.scrollTop = st; }
+      if (scroller) { scroller.scrollTop = modeLearn ? 0 : st; }
       var lbl = document.querySelector('.tab:nth-child(3) span');
       if (lbl) { lbl.textContent = 'Выучено (' + learnedWords().length + ')'; }
-      return p;
+      if (modeLearn) {
+        backFn = function () { modeLearn = false; box.draw(); };
+      } else {
+        backFn = isWide() ? null : screenMap;
+      }
     };
     return box;
   }
 
   function dayContent(n, redrawDay) {
     var L = LEVELS[n - 1];
-    var lc = learnedCount(n);
-    var full = lc === 10;
+    var passed = !!S.passed[n];
     var words = levelWords(n);
 
-    var testBtn = h('button', {
-      class: 'btn ' + (full ? 'primary' : 'dis'),
-      onclick: function () {
-        if (!full) { toast('Сначала отметь все 10 слов выученными'); return; }
-        startTest(n);
-      }
-    }, S.passed[n] ? 'Пройти тест ещё раз' : 'Пройти тест дня');
+    if (modeLearn) {
+      return h('div', { class: 'in' },
+        h('button', { class: 'back', onclick: function () { modeLearn = false; redrawDay(); } }, '< Назад'),
+        h('div', { class: 'dh' },
+          h('div', { class: 'title' }, 'День ' + pad(n) + ' \u2022 ' + L.title),
+          h('div', { class: 'ns' }, '10 слов')),
+        words.map(function (w, i) { return wordCard(w, i); }),
+        h('button', { class: 'btn good pulse', onclick: function () { startTest(n); } }, 'Выучил'),
+        h('div', { class: 'small' }, 'Дальше тест: артикли и переводы всех слов. Уровень засчитывается, только если нет ни одной ошибки.'));
+    }
 
-    var markAll = full ? null : h('button', { class: 'btn', onclick: function () {
-      words.forEach(function (w) { S.learned[wkey(w)] = true; });
-      save(); redrawDay();
-    } }, 'Отметить все слова выученными');
-
-    return h('div', null,
+    return h('div', { class: 'in' },
       isWide() ? null : h('button', { class: 'back', onclick: screenMap }, '< К карте'),
       h('div', { class: 'dh' },
         h('div', { class: 'title' }, 'День ' + pad(n) + ' \u2022 ' + L.title),
-        h('div', { class: 'ns' }, lc + '/10')),
-      h('div', { class: 'bar' }, h('i', { style: 'width:' + (lc * 10) + '%' })),
-      words.map(function (w) { return wordCard(w, redrawDay); }),
-      S.passed[n] ? h('div', { class: 'note' }, 'Тест дня сдан') : null,
-      markAll,
-      testBtn,
-      h('button', { class: 'btn', onclick: function () { builder(n); } }, 'Собрать предложения дня'));
+        h('div', { class: 'ns' }, passed ? 'Пройден' : 'Новый')),
+      h('div', { class: 'bar' }, h('i', { style: 'width:' + (passed ? 100 : 0) + '%' })),
+      h('div', { class: 'intro' },
+        h('div', { class: 'big10' }, '10'),
+        h('div', null, h('b', null, 'новых слов'), h('div', { class: 'ns' }, 'Тема: ' + L.title))),
+      h('div', { class: 'steps' },
+        h('div', null, h('span', null, '1'), 'Нажми \u00abУчить\u00bb и прочитай слова с примерами'),
+        h('div', null, h('span', null, '2'), 'Нажми \u00abВыучил\u00bb внизу'),
+        h('div', null, h('span', null, '3'), 'Пройди тест без ошибок, и день засчитан')),
+      passed ? h('div', { class: 'note' }, 'Тест пройден без ошибок') : null,
+      h('button', { class: 'btn primary' + (passed ? '' : ' pulse'), onclick: function () { modeLearn = true; redrawDay(); } },
+        passed ? 'Повторить слова' : 'Учить'),
+      passed ? h('button', { class: 'btn', onclick: function () { startTest(n); } }, 'Пройти тест ещё раз') : null,
+      passed ? h('button', { class: 'btn', onclick: function () { builder(n); } }, 'Собрать предложения дня') : null);
   }
 
   function screenDay(n) {
-    redraw = function () { if (isWide()) { screenMap(); } else { screenDay(n); } };
-    backFn = screenMap;
+    redraw = function () { if (isWide()) { screenMap(true); } else { screenDay(n); } };
     selDay = n;
     var box = dayBox(n);
     shell(h('div', { class: 'col' }, box), 'map');
@@ -440,46 +450,48 @@
     var correct = w.a + ' ' + w.w;
     if (type === 'art') {
       return {
-        prompt: 'Какой артикль у этого слова?', big: '___ ' + w.w, sub: w.ru, three: true,
+        word: w, prompt: 'Какой артикль у этого слова?', big: '___ ' + w.w, sub: w.ru, three: true,
         options: ['der', 'die', 'das'].map(function (a) { return { label: a, ok: a === w.a, cls: a }; }),
         fb: correct, say: correct
       };
     }
     var others = shuffle(ALL.filter(function (x) { return x.w !== w.w; }));
-    if (type === 'tr') {
-      var d1 = uniqueBy(others, function (x) { return x.ru; }, 3, w.ru);
-      return {
-        prompt: 'Что значит это слово?', big: correct, sub: '', three: false,
-        options: shuffle([{ label: w.ru, ok: true }].concat(d1.map(function (x) { return { label: x.ru, ok: false }; }))),
-        fb: correct + ' = ' + w.ru, say: correct
-      };
-    }
-    var d2 = uniqueBy(others, function (x) { return x.a + ' ' + x.w; }, 3, correct);
+    var d1 = uniqueBy(others, function (x) { return x.ru; }, 3, w.ru);
     return {
-      prompt: 'Как это по-немецки?', big: w.ru, sub: '', three: false,
-      options: shuffle([{ label: correct, ok: true }].concat(d2.map(function (x) { return { label: x.a + ' ' + x.w, ok: false }; }))),
-      fb: correct, say: correct
+      word: w, prompt: 'Что значит это слово?', big: correct, sub: '', three: false,
+      options: shuffle([{ label: w.ru, ok: true }].concat(d1.map(function (x) { return { label: x.ru, ok: false }; }))),
+      fb: correct + ' = ' + w.ru, say: correct
     };
   }
 
+  /** Тест дня: артикль и перевод каждого из 10 слов (20 вопросов). */
   function makeTest(n) {
     var own = levelWords(n);
-    var picks;
-    if (n > 1) {
-      var prev = shuffle(ALL.filter(function (w) { return w.lv < n; }));
-      picks = shuffle(own).slice(0, TEST_SIZE - 2).concat(prev.slice(0, 2));
-    } else {
-      picks = shuffle(own).slice(0, TEST_SIZE);
+    var qs = own.map(function (w) { return mkQ(w, 'art'); })
+      .concat(own.map(function (w) { return mkQ(w, 'tr'); }));
+    return shuffle(qs);
+  }
+
+  function confetti() {
+    var wrap = h('div', { class: 'confetti' });
+    var colors = ['#ffd45a', '#ff7a8a', '#5fd8cf', '#6fb3ff', '#7bdc83', '#b79bff'];
+    for (var i = 0; i < 36; i++) {
+      var p = h('i');
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.6) + 's';
+      p.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+      wrap.appendChild(p);
     }
-    picks = shuffle(picks);
-    var types = shuffle(['art', 'tr', 'de', 'art', 'tr', 'de']);
-    return picks.map(function (w, i) { return mkQ(w, types[i % types.length]); });
+    document.body.appendChild(wrap);
+    setTimeout(function () { if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); } }, 3600);
   }
 
   function startTest(n) {
     var qs = makeTest(n);
-    var i = 0, score = 0;
-    var exit = function () { if (isWide()) { screenMap(); } else { screenDay(n); } };
+    var i = 0, errors = 0;
+    var missed = [];
+    var exit = function () { goDay(n, false); };
     backFn = exit;
     redraw = null;
 
@@ -494,21 +506,26 @@
         var b = h('button', { class: 'opt ' + (o.cls || ''), onclick: function () {
           if (locked) { return; }
           locked = true;
-          if (o.ok) { score++; b.className = 'opt right'; fb.className = 'fb good'; fb.textContent = 'Верно'; }
+          if (o.ok) { b.className = 'opt right'; fb.className = 'fb good'; fb.textContent = 'Верно'; }
           else {
+            errors++;
+            if (missed.indexOf(q.word) < 0) { missed.push(q.word); }
             b.className = 'opt wrong'; fb.className = 'fb bad'; fb.textContent = 'Правильно: ' + q.fb;
             optEls.forEach(function (el, idx) { if (q.options[idx].ok) { el.className = 'opt right'; } });
+            errCnt.textContent = 'Ошибок: ' + errors;
           }
           say(q.say, true);
           nextBtn.style.display = 'block';
         } }, o.label);
         return b;
       });
+      var errCnt = h('span', { class: 'err' }, 'Ошибок: ' + errors);
       shell(h('div', null,
         h('div', { class: 'top' }, 'ТЕСТ ДНЯ ' + pad(n)),
         h('div', { class: 'col' },
-          h('div', { class: 'progress' }, 'Вопрос ' + (i + 1) + ' из ' + qs.length),
-          h('div', { class: 'q' },
+          h('div', { class: 'progress' }, h('span', null, 'Вопрос ' + (i + 1) + ' из ' + qs.length), errCnt),
+          h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.round(i / qs.length * 100) + '%' })),
+          h('div', { class: 'q slide' },
             h('div', { class: 'p' }, q.prompt),
             h('div', { class: 'bigw' }, q.big),
             q.sub ? h('div', { class: 'hint' }, '(' + q.sub + ')') : null,
@@ -518,24 +535,32 @@
     }
 
     function finish() {
-      var pass = score >= PASS_SCORE;
-      if (pass) { S.passed[n] = true; save(); }
+      var pass = errors === 0;
+      if (pass) {
+        S.passed[n] = true;
+        levelWords(n).forEach(function (w) { S.learned[wkey(w)] = true; });
+        save();
+        confetti();
+      }
       var msg;
       if (pass) {
         if (n >= LEVELS.length) { msg = 'Все дни пройдены. Отличная работа!'; }
         else if (levelStatus(n + 1).open) { msg = 'День ' + (n + 1) + ' уже открыт.'; }
         else { msg = 'День ' + (n + 1) + ' откроется завтра.'; }
       } else {
-        msg = 'Нужно минимум ' + PASS_SCORE + ' из ' + qs.length + '. Повтори слова и попробуй снова.';
+        msg = 'Для зачёта нужен тест без единой ошибки. Повтори эти слова:';
       }
       shell(h('div', { class: 'col' },
         h('div', { class: 'result' },
-          h('div', { class: 'ns' }, pass ? 'Тест сдан' : 'Тест не сдан'),
-          h('div', { class: 'score' }, score + ' / ' + qs.length),
-          h('p', null, msg)),
-        h('button', { class: 'btn primary', onclick: function () { selDay = null; screenMap(); } }, 'К карте'),
-        pass ? null : h('button', { class: 'btn', onclick: function () { startTest(n); } }, 'Пройти тест ещё раз'),
-        pass ? null : h('button', { class: 'btn', onclick: exit }, 'Вернуться к словам')), 'map', true);
+          h('div', { class: 'ns' }, pass ? 'День пройден' : 'Есть ошибки'),
+          h('div', { class: 'score' + (pass ? ' win' : '') }, (qs.length - errors) + ' / ' + qs.length),
+          h('p', null, msg),
+          pass ? null : h('div', { class: 'miss' }, missed.map(function (w) {
+            return h('div', { class: 'mw' }, artSpan(w.a), h('b', null, w.w), ' \u2014 ' + w.ru);
+          }))),
+        h('button', { class: 'btn primary', onclick: function () { selDay = null; modeLearn = false; screenMap(); } }, 'К карте'),
+        pass ? null : h('button', { class: 'btn good', onclick: function () { startTest(n); } }, 'Пройти тест ещё раз'),
+        pass ? null : h('button', { class: 'btn', onclick: function () { goDay(n, true); } }, 'Учить слова')), 'map', true);
     }
 
     showQ();
@@ -550,7 +575,7 @@
     if (!pool.length) {
       shell(h('div', null, h('div', { class: 'top' }, 'ТЕСТ АРТИКЛЕЙ'),
         h('div', { class: 'col' }, h('div', { class: 'empty' },
-          'Здесь только выученные слова. Открой день на карте и отметь слова галочкой.'),
+          'Здесь только выученные слова. Пройди тест любого дня без ошибок, и слова появятся здесь.'),
         h('button', { class: 'btn primary', onclick: screenMap }, 'К карте'))), 'streak');
       return;
     }
@@ -579,7 +604,11 @@
       return w;
     }
 
-    function refresh() { cntStreak.textContent = S.streak; cntBest.textContent = S.best; }
+    function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    function refresh() {
+      cntStreak.textContent = S.streak; cntBest.textContent = S.best;
+      bump(cntStreak);
+    }
 
     function next() {
       clearTimeout(timer);
@@ -670,7 +699,7 @@
         h('span', { class: 'sep' }),
         h('span', { style: 'color:var(--txt)' }, 'Всего слов: ' + ALL.length + ' (A2)')),
       h('div', { class: 'fchips' }, chips),
-      lw.length ? groups : h('div', { class: 'empty' }, 'Пока нет выученных слов. Открой день на карте и отметь слова галочкой.')),
+      lw.length ? groups : h('div', { class: 'empty' }, 'Пока нет выученных слов. Пройди тест любого дня без ошибок, и слова появятся здесь.')),
       'learned');
   }
 

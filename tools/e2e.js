@@ -26,21 +26,19 @@ function check(name, cond, extra) {
   check('locked toast day 2', (await toastText()).includes('Сдай тест дня 1'), await toastText());
   await page.screenshot({ path: '/tmp/p_map.png' });
 
-  // 2. день 1
+  // 2. день 1: учить -> слова -> выучил -> тест
   await tab('Стрик');
   check('streak empty state', (await page.locator('.empty').count()) === 1);
   await tab('Карта');
   await page.locator('.node').first().click();
-  check('10 cards', (await page.locator('.card').count()) === 10);
-  await page.locator('button:has-text("Пройти тест дня")').click();
-  check('test blocked before learning', (await toastText()).includes('Сначала отметь'));
-  for (let i = 0; i < 3; i++) await page.locator('.known-btn').nth(i).click();
-  check('3 learned saved', Object.keys((await state()).learned).length === 3);
-  check('tab shows learned count', (await page.locator('.tab.on, .tab').nth(2).textContent()).includes('(3)'));
-  check('progress 3/10', (await page.locator('.dh .ns').textContent()) === '3/10');
+  check('intro hides words', (await page.locator('.card').count()) === 0);
+  check('intro has Учить button', (await page.locator('button:has-text("Учить")').count()) === 1);
+  await page.screenshot({ path: '/tmp/p_intro.png' });
+  await page.locator('button:has-text("Учить")').click();
+  check('10 cards after Учить', (await page.locator('.card').count()) === 10);
+  check('no checkmark buttons', (await page.locator('.known-btn').count()) === 0);
+  check('Выучил button at bottom', (await page.locator('button:has-text("Выучил")').count()) === 1);
   await page.screenshot({ path: '/tmp/p_day.png' });
-  await page.locator('button:has-text("Отметить все слова")').click();
-  check('10 learned', Object.keys((await state()).learned).length === 10);
 
   async function answerQuestion(correct) {
     const info = await page.evaluate(() => {
@@ -50,8 +48,7 @@ function check(name, cond, extra) {
       const all = []; LEVELS.forEach(L => L.words.forEach(w => all.push(w)));
       let right;
       if (prompt.startsWith('Какой артикль')) right = all.find(w => w.w === big.replace('___ ', '')).a;
-      else if (prompt.startsWith('Что значит')) right = all.find(w => w.w === big.split(' ').slice(1).join(' ')).ru;
-      else { const w = all.find(w => w.ru === big); right = w.a + ' ' + w.w; }
+      else right = all.find(w => w.w === big.split(' ').slice(1).join(' ')).ru;
       return { opts, right };
     });
     const target = correct ? info.right : info.opts.find(o => o !== info.right);
@@ -59,17 +56,25 @@ function check(name, cond, extra) {
     await page.locator('.btn.primary').click();
   }
 
-  // 3. тест: провал, потом успех
-  await page.locator('button:has-text("Пройти тест дня")').click();
-  for (let i = 0; i < 6; i++) await answerQuestion(false);
-  check('failed', (await page.locator('.result .ns').textContent()) === 'Тест не сдан');
+  // 3. тест: одна ошибка = провал, 20 вопросов
+  await page.locator('button:has-text("Выучил")').click();
+  check('test has 20 questions', (await page.locator('.progress span').first().textContent()).includes('из 20'));
+  await answerQuestion(false);
+  for (let i = 0; i < 19; i++) await answerQuestion(true);
+  check('failed with a single mistake', (await page.locator('.result .ns').textContent()) === 'Есть ошибки');
+  check('score 19/20', (await page.locator('.score').textContent()) === '19 / 20');
+  check('missed word listed', (await page.locator('.mw').count()) === 1);
   check('not passed after fail', !(await state()).passed['1']);
+  await page.screenshot({ path: '/tmp/p_fail.png' });
   await page.locator('button:has-text("Пройти тест ещё раз")').click();
   await page.screenshot({ path: '/tmp/p_test.png' });
-  for (let i = 0; i < 6; i++) await answerQuestion(true);
-  check('passed', (await page.locator('.result .ns').textContent()) === 'Тест сдан');
+  for (let i = 0; i < 20; i++) await answerQuestion(true);
+  check('passed with zero errors', (await page.locator('.result .ns').textContent()) === 'День пройден');
   check('passed saved', (await state()).passed['1'] === true);
+  check('words learned after pass', Object.keys((await state()).learned).length === 10);
   check('next day tomorrow', (await page.locator('.result p').textContent()).includes('завтра'));
+  check('confetti shown', (await page.locator('.confetti').count()) === 1);
+  await page.screenshot({ path: '/tmp/p_win.png' });
   await page.locator('button:has-text("К карте")').click();
   check('check badge on day 1', (await page.locator('.node').first().locator('.badge').count()) === 1);
   const n2 = await page.locator('.node').nth(1).textContent();
@@ -155,8 +160,12 @@ function check(name, cond, extra) {
   check('tablet split layout', (await tp.locator('.mapsplit .left').count()) === 1 && (await tp.locator('.mapsplit .detail').count()) === 1);
   check('tablet detail shows day 1', (await tp.locator('.detail .title').textContent()).includes('День 01'));
   check('tablet no back button', (await tp.locator('.detail .back').count()) === 0);
-  await tp.locator('.detail .known-btn').nth(0).click();
-  check('tablet toggle keeps split', (await tp.locator('.mapsplit').count()) === 1 && (await tp.locator('.detail .dh .ns').textContent()) === '1/10');
+  await tp.locator('.detail button:has-text("Учить")').click();
+  check('tablet learn mode keeps split', (await tp.locator('.mapsplit').count()) === 1 && (await tp.locator('.detail .card').count()) === 10);
+  check('tablet has Выучил', (await tp.locator('.detail button:has-text("Выучил")').count()) === 1);
+  await tp.locator('.detail .back').click();
+  check('tablet back to intro', (await tp.locator('.detail .card').count()) === 0);
+  await tp.locator('.detail button:has-text("Учить")').click();
   await tp.screenshot({ path: '/tmp/t_map.png' });
   await tp.setViewportSize({ width: 800, height: 1280 });
   await tp.waitForTimeout(300);
