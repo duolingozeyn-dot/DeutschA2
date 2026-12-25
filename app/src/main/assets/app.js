@@ -27,7 +27,7 @@
     var o = null;
     try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { o = null; }
     if (!o || typeof o !== 'object') { o = {}; }
-    var def = { start: todayStr(), learned: {}, passed: {}, streak: 0, best: 0, sound: true, built: 0 };
+    var def = { start: todayStr(), learned: {}, passed: {}, streak: 0, best: 0, sound: true, built: 0, openAll: false };
     for (var k in def) { if (o[k] === undefined) { o[k] = def[k]; } }
     // перенос со старой версии: целый уровень "изучен" -> все слова выучены
     if (o.studied) {
@@ -69,7 +69,7 @@
   function learnedWords() { return ALL.filter(function (w) { return S.learned[wkey(w)]; }); }
 
   function levelStatus(n) {
-    if (n === 1) { return { open: true }; }
+    if (n === 1 || S.openAll) { return { open: true }; }
     var wait = n - (dayIndex() + 1);
     if (!S.passed[n - 1]) { return { open: false, wait: wait, reason: 'Сдай тест дня ' + (n - 1) }; }
     if (wait > 0) {
@@ -108,6 +108,7 @@
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
     briefcase: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
     building: '<path d="M6 21V4h9v17M15 9h4v12M9 8h3M9 12h3M9 16h3M3 21h18"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
     leaf: '<path d="M5 19C5 9 11 5 20 5c0 9-4 15-13 15M5 19c3-5 6-8 10-10"/>',
     house: '<path d="M3 11l9-7 9 7M6 10v10h12V10M10 20v-6h4v6"/>',
     cart: '<path d="M3 4h3l2 11h10l2-8H7M10 20h.01M17 20h.01"/>',
@@ -293,14 +294,20 @@
     return list;
   }
 
-  var resetArmed = false;
-  function mapFooter() {
-    resetArmed = false;
-    var soundBtn = h('button', { class: 'btn small', onclick: function () { S.sound = !S.sound; save(); screenMap(); } },
-      'Озвучка ответов: ' + (S.sound ? 'вкл' : 'выкл'));
-    var resetBtn = h('button', { class: 'btn small', onclick: function () {
-      if (!resetArmed) {
-        resetArmed = true;
+  // ------------------------------------------------------------ настройки
+
+  function toggleRow(title, sub, on, onChange) {
+    var sw = h('button', { class: 'sw' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: function () { onChange(!on); } },
+      h('span', { class: 'knob' }));
+    return h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', null, title), h('div', { class: 'ss' }, sub)), sw);
+  }
+
+  function screenSettings() {
+    redraw = screenSettings;
+    backFn = screenMap;
+    var resetBtn = h('button', { class: 'btn danger', onclick: function () {
+      if (!resetBtn.armed) {
+        resetBtn.armed = true;
         resetBtn.textContent = 'Точно сбросить? Нажми ещё раз';
         return;
       }
@@ -310,12 +317,25 @@
       screenMap();
       toast('Прогресс сброшен');
     } }, 'Сбросить прогресс');
-    return h('div', { class: 'foot' }, soundBtn, resetBtn);
+
+    shell(h('div', { class: 'col' },
+      h('button', { class: 'back', onclick: screenMap }, '< К карте'),
+      h('div', { class: 'title' }, 'Настройки'),
+      toggleRow('Открыть все уровни', 'Любой кружок на карте можно открыть без теста и ожидания', !!S.openAll,
+        function (v) { S.openAll = v; save(); screenSettings(); }),
+      toggleRow('Озвучка ответов', 'Произносить слово после ответа в тестах', !!S.sound,
+        function (v) { S.sound = v; save(); screenSettings(); }),
+      h('div', { class: 'setrow' }, h('div', { class: 'st' }, h('b', null, 'Прогресс'),
+        h('div', { class: 'ss' }, 'Пройдено дней: ' + Object.keys(S.passed).length + ' из ' + LEVELS.length +
+          ', выучено слов: ' + learnedWords().length))),
+      resetBtn), 'map');
   }
 
   function mapHeader() {
     return h('div', null,
-      h('div', { class: 'title' }, 'Немецкий A2'),
+      h('div', { class: 'hrow' },
+        h('div', { class: 'title' }, 'Немецкий A2'),
+        h('button', { class: 'gearbtn', 'aria-label': 'Настройки', onclick: function () { screenSettings(); } }, icon('gear'))),
       h('div', { class: 'rule' }, 'Каждый день \u2014 10 новых слов'),
       h('button', { class: 'pill', onclick: function () { builder(null); } }, icon('book'), 'Собери предложение'));
   }
@@ -326,7 +346,7 @@
     if (selDay === null || !levelStatus(selDay).open) { selDay = currentLevel(); }
 
     if (!isWide()) {
-      shell(h('div', { class: 'col' }, mapHeader(), mapList(function (n) { modeLearn = false; selDay = n; screenDay(n); }), mapFooter()), 'map');
+      shell(h('div', { class: 'col' }, mapHeader(), mapList(function (n) { modeLearn = false; selDay = n; screenDay(n); })), 'map');
       return;
     }
 
@@ -340,7 +360,7 @@
         var l = document.querySelector('.mapsplit .left');
         if (l) { leftScroll = l.scrollTop; }
         screenMap(true);
-      }), mapFooter()));
+      })));
     var box = dayBox(selDay);
     detail.appendChild(h('div', { class: 'col' }, box));
     shell(h('div', { class: 'mapsplit' }, left, detail), 'map', false, noAnim === true);

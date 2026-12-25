@@ -153,6 +153,26 @@ function check(name, cond, extra) {
   st = await state();
   check('old progress reset for new word set', Object.keys(st.learned).length === 0 && st.v === 2 && st.best === 0, st);
 
+  // 8b. настройки: открыть все уровни
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  check('gear button on map', (await page.locator('.gearbtn').count()) === 1);
+  check('before: only 1 open coin', (await page.locator('.coin:not(.locked)').count()) === 1);
+  await page.locator('.gearbtn').click();
+  check('settings screen', (await page.locator('.title').textContent()) === 'Настройки');
+  await page.locator('.setrow').first().locator('.sw').click();
+  check('openAll saved', (await state()).openAll === true);
+  await page.locator('button:has-text("К карте")').click();
+  check('after: 30 open coins', (await page.locator('.coin:not(.locked)').count()) === 30);
+  await page.locator('.node').nth(9).click();
+  check('day 10 opens', (await page.locator('button:has-text("Учить")').count()) === 1);
+  await page.screenshot({ path: '/tmp/p_day10.png' });
+  await page.evaluate(() => window.appBack && window.appBack());
+  await page.locator('.gearbtn').click();
+  await page.locator('.setrow').first().locator('.sw').click();
+  await page.locator('button:has-text("К карте")').click();
+  check('off again: 1 open coin', (await page.locator('.coin:not(.locked)').count()) === 1);
+
   // 9. планшет, альбомная ориентация
   const tab2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const tp = await tab2.newPage();
