@@ -222,3 +222,4 @@ svg.ic { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-w
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.art.verb, .art.adj, .art.adv { color: #5b4a9a; background: #ece8fa; font-weight: 700; }

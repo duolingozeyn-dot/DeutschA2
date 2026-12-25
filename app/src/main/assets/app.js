@@ -14,6 +14,8 @@
     });
   });
   function wkey(w) { return w.lv + '|' + w.w; }
+  function isNoun(w) { return w.a === 'der' || w.a === 'die' || w.a === 'das'; }
+  function full(w) { return isNoun(w) ? w.a + ' ' + w.w : w.w; }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr() {
@@ -31,6 +33,10 @@
     if (o.studied) {
       ALL.forEach(function (w) { if (o.studied[w.lv]) { o.learned[wkey(w)] = true; } });
       delete o.studied;
+    }
+    // новый набор слов (v2): старый прогресс не подходит
+    if (o.v !== 2) {
+      o.v = 2; o.learned = {}; o.passed = {}; o.streak = 0; o.best = 0;
     }
     return o;
   }
@@ -201,7 +207,8 @@
   });
   lastWide = isWide();
 
-  function artSpan(a) { return h('span', { class: 'art ' + a }, a); }
+  var KIND_LABEL = { verb: 'глагол', adj: 'прил.', adv: 'нареч.' };
+  function artSpan(a) { return h('span', { class: 'art ' + a }, KIND_LABEL[a] || a); }
 
   // ------------------------------------------------------------ каркас с вкладками
 
@@ -357,7 +364,7 @@
       h('div', { class: 'ct' },
         artSpan(w.a),
         h('span', { class: 'de' }, w.w),
-        h('button', { class: 'icobtn', onclick: function () { say(w.a + ' ' + w.w); } }, icon('speaker'), 'Слово')),
+        h('button', { class: 'icobtn', onclick: function () { say(full(w)); } }, icon('speaker'), 'Слово')),
       h('div', { class: 'ru' }, w.ru),
       h('div', { class: 'ex' }, w.s),
       h('div', { class: 'exru' }, w.sr),
@@ -447,7 +454,7 @@
   }
 
   function mkQ(w, type) {
-    var correct = w.a + ' ' + w.w;
+    var correct = full(w);
     if (type === 'art') {
       return {
         word: w, prompt: 'Какой артикль у этого слова?', big: '___ ' + w.w, sub: w.ru, three: true,
@@ -455,7 +462,11 @@
         fb: correct, say: correct
       };
     }
-    var others = shuffle(ALL.filter(function (x) { return x.w !== w.w; }));
+    var first = function (r) { return r.split(/[ ,(]/)[0]; };
+    var kind = function (x) { return isNoun(x) ? 'n' : x.a; };
+    var all = ALL.filter(function (x) { return x.w !== w.w && first(x.ru) !== first(w.ru); });
+    var same = all.filter(function (x) { return kind(x) === kind(w); });
+    var others = shuffle(same.length >= 6 ? same : all);
     var d1 = uniqueBy(others, function (x) { return x.ru; }, 3, w.ru);
     return {
       word: w, prompt: 'Что значит это слово?', big: correct, sub: '', three: false,
@@ -464,10 +475,10 @@
     };
   }
 
-  /** Тест дня: артикль и перевод каждого из 10 слов (20 вопросов). */
+  /** Тест дня: перевод каждого из 10 слов и артикль у существительных. */
   function makeTest(n) {
     var own = levelWords(n);
-    var qs = own.map(function (w) { return mkQ(w, 'art'); })
+    var qs = own.filter(isNoun).map(function (w) { return mkQ(w, 'art'); })
       .concat(own.map(function (w) { return mkQ(w, 'tr'); }));
     return shuffle(qs);
   }
@@ -571,11 +582,11 @@
   function screenStreak() {
     redraw = screenStreak;
     backFn = screenMap;
-    var pool = learnedWords();
+    var pool = learnedWords().filter(isNoun);
     if (!pool.length) {
       shell(h('div', null, h('div', { class: 'top' }, 'ТЕСТ АРТИКЛЕЙ'),
         h('div', { class: 'col' }, h('div', { class: 'empty' },
-          'Здесь только выученные слова. Пройди тест любого дня без ошибок, и слова появятся здесь.'),
+          'Здесь только выученные существительные. Пройди тест любого дня без ошибок, и слова появятся здесь.'),
         h('button', { class: 'btn primary', onclick: screenMap }, 'К карте'))), 'streak');
       return;
     }
@@ -624,7 +635,7 @@
     function answer(a) {
       if (locked) { return; }
       locked = true;
-      var full = cur.a + ' ' + cur.w;
+      var fullW = cur.a + ' ' + cur.w;
       if (a === cur.a) {
         var wasBest = S.streak >= S.best;
         S.streak++;
@@ -633,8 +644,8 @@
         save(); refresh();
         btns[a].className = 'opt right';
         fb.className = 'fb good';
-        fb.textContent = 'Верно: ' + full + (rec && S.streak > 1 && wasBest ? ' \u2022 новый рекорд' : '');
-        say(full, true);
+        fb.textContent = 'Верно: ' + fullW + (rec && S.streak > 1 && wasBest ? ' \u2022 новый рекорд' : '');
+        say(fullW, true);
         timer = setTimeout(next, 900);
       } else {
         S.streak = 0;
@@ -642,8 +653,8 @@
         btns[a].className = 'opt wrong';
         btns[cur.a].className = 'opt right';
         fb.className = 'fb bad';
-        fb.textContent = 'Ошибка, серия сброшена. Правильно: ' + full;
-        say(full, true);
+        fb.textContent = 'Ошибка, серия сброшена. Правильно: ' + fullW;
+        say(fullW, true);
         nextBtn.style.display = 'block';
       }
     }
@@ -670,11 +681,12 @@
     redraw = screenLearned;
     backFn = screenMap;
     var lw = learnedWords();
-    var counts = { der: 0, die: 0, das: 0 };
-    lw.forEach(function (w) { counts[w.a]++; });
+    var counts = { der: 0, die: 0, das: 0, other: 0 };
+    lw.forEach(function (w) { counts[isNoun(w) ? w.a : 'other']++; });
 
     var chips = [['all', 'Все (' + lw.length + ')'], ['der', 'der (' + counts.der + ')'],
-      ['die', 'die (' + counts.die + ')'], ['das', 'das (' + counts.das + ')']].map(function (c) {
+      ['die', 'die (' + counts.die + ')'], ['das', 'das (' + counts.das + ')'],
+      ['other', 'глаголы и др. (' + counts.other + ')']].map(function (c) {
       return h('button', { class: 'fchip' + (filterArt === c[0] ? ' on' : ''), onclick: function () {
         filterArt = c[0]; screenLearned();
       } }, c[1]);
@@ -682,11 +694,11 @@
 
     var groups = [];
     for (var n = LEVELS.length; n >= 1; n--) {
-      var ws = lw.filter(function (w) { return w.lv === n && (filterArt === 'all' || w.a === filterArt); });
+      var ws = lw.filter(function (w) { return w.lv === n && (filterArt === 'all' || (filterArt === 'other' ? !isNoun(w) : w.a === filterArt)); });
       if (!ws.length) { continue; }
       groups.push(h('div', { class: 'gh' }, 'ДЕНЬ ' + n + ' (' + learnedCount(n) + '/10)'));
       groups.push(h('div', { class: 'rows' }, ws.map(function (w) {
-        return h('div', { class: 'rw', onclick: function () { say(w.a + ' ' + w.w); } },
+        return h('div', { class: 'rw', onclick: function () { say(full(w)); } },
           artSpan(w.a), h('span', { class: 't' }, h('b', null, w.w), ' \u2014 ' + w.ru),
           h('span', { class: 'ck' }, icon('check')));
       })));
@@ -806,7 +818,7 @@
         h('div', { class: 'q' },
           h('div', { class: 'p' }, 'Собери предложение по-немецки'),
           h('div', { class: 'bigw', style: 'font-size:1.5rem' }, w.sr),
-          h('div', { class: 'hint' }, 'Слово: ' + w.a + ' ' + w.w)),
+          h('div', { class: 'hint' }, 'Слово: ' + full(w))),
         h('div', { class: 'answer' + (state ? ' ' + state : '') }, ansEls),
         h('div', { class: 'chips' }, left),
         fb, controls));

@@ -1,330 +1,330 @@
-# Семья
-der|Vater|отец|Mein Vater arbeitet in einer Bank.|Мой отец работает в банке.
-die|Mutter|мать|Meine Mutter kocht jeden Abend.|Моя мама готовит каждый вечер.
-der|Bruder|брат|Mein Bruder spielt gern Fußball.|Мой брат любит играть в футбол.
-die|Schwester|сестра|Meine Schwester wohnt in Berlin.|Моя сестра живёт в Берлине.
-das|Kind|ребёнок|Das Kind spielt im Garten.|Ребёнок играет в саду.
-der|Sohn|сын|Ihr Sohn geht schon zur Schule.|Её сын уже ходит в школу.
-die|Tochter|дочь|Seine Tochter ist fünf Jahre alt.|Его дочери пять лет.
-die|Oma|бабушка|Meine Oma backt sehr gute Kuchen.|Моя бабушка печёт очень вкусные пироги.
-der|Opa|дедушка|Mein Opa liest jeden Tag die Zeitung.|Мой дедушка каждый день читает газету.
-der|Onkel|дядя|Mein Onkel besucht uns am Sonntag.|Мой дядя навещает нас в воскресенье.
-# Люди
-die|Tante|тётя|Meine Tante ist Lehrerin.|Моя тётя — учительница.
-der|Freund|друг|Mein Freund kommt heute Abend.|Мой друг придёт сегодня вечером.
-die|Freundin|подруга|Meine Freundin spricht gut Deutsch.|Моя подруга хорошо говорит по-немецки.
-der|Nachbar|сосед|Unser Nachbar ist sehr freundlich.|Наш сосед очень дружелюбный.
-der|Gast|гость|Der Gast bestellt einen Kaffee.|Гость заказывает кофе.
-das|Baby|младенец|Das Baby schläft im Bett.|Малыш спит в кроватке.
-der|Mann|мужчина|Der Mann wartet an der Haltestelle.|Мужчина ждёт на остановке.
-die|Frau|женщина|Die Frau liest ein Buch.|Женщина читает книгу.
-der|Junge|мальчик|Der Junge trägt eine rote Mütze.|Мальчик носит красную шапку.
-das|Mädchen|девочка|Das Mädchen malt ein Bild.|Девочка рисует картину.
-# Жильё
-das|Haus|дом|Wir haben ein kleines Haus am Rand der Stadt.|У нас маленький дом на окраине города.
-die|Wohnung|квартира|Die Wohnung hat drei Zimmer.|В квартире три комнаты.
-das|Zimmer|комната|Mein Zimmer ist nicht sehr groß.|Моя комната не очень большая.
-die|Küche|кухня|In der Küche steht ein neuer Herd.|На кухне стоит новая плита.
-das|Bad|ванная|Das Bad ist neben dem Schlafzimmer.|Ванная рядом со спальней.
-das|Schlafzimmer|спальня|Das Schlafzimmer ist ruhig und dunkel.|Спальня тихая и тёмная.
-das|Wohnzimmer|гостиная|Wir sehen im Wohnzimmer fern.|Мы смотрим телевизор в гостиной.
-der|Balkon|балкон|Auf dem Balkon wachsen Blumen.|На балконе растут цветы.
-der|Garten|сад|Der Garten ist im Sommer wunderschön.|Сад летом прекрасен.
-die|Tür|дверь|Bitte mach die Tür zu.|Пожалуйста, закрой дверь.
-# Мебель
-der|Tisch|стол|Der Tisch steht in der Mitte.|Стол стоит посередине.
-der|Stuhl|стул|Dieser Stuhl ist sehr bequem.|Этот стул очень удобный.
-das|Bett|кровать|Mein Bett ist zu klein.|Моя кровать слишком маленькая.
-der|Schrank|шкаф|Die Jacke hängt im Schrank.|Куртка висит в шкафу.
-das|Sofa|диван|Die Katze schläft auf dem Sofa.|Кошка спит на диване.
-die|Lampe|лампа|Die Lampe ist kaputt.|Лампа сломана.
-das|Regal|полка|Im Regal stehen viele Bücher.|На полке стоит много книг.
-der|Teppich|ковёр|Der Teppich ist weich und warm.|Ковёр мягкий и тёплый.
-das|Fenster|окно|Mach bitte das Fenster auf.|Открой, пожалуйста, окно.
-der|Spiegel|зеркало|Im Bad hängt ein großer Spiegel.|В ванной висит большое зеркало.
-# Кухня
-der|Kühlschrank|холодильник|Die Milch steht im Kühlschrank.|Молоко стоит в холодильнике.
-der|Herd|плита|Der Herd ist noch heiß.|Плита ещё горячая.
-der|Teller|тарелка|Ich brauche noch einen Teller.|Мне нужна ещё одна тарелка.
-das|Glas|стакан|Ich trinke ein Glas Wasser.|Я пью стакан воды.
-der|Löffel|ложка|Er isst die Suppe mit einem Löffel.|Он ест суп ложкой.
-das|Messer|нож|Das Messer ist sehr scharf.|Нож очень острый.
-die|Gabel|вилка|Hast du eine Gabel für mich?|У тебя есть для меня вилка?
-die|Tasse|чашка|Möchtest du eine Tasse Tee?|Хочешь чашку чая?
-die|Flasche|бутылка|Die Flasche ist leer.|Бутылка пуста.
-der|Topf|кастрюля|Im Topf kocht das Wasser.|В кастрюле кипит вода.
-# Еда
-das|Brot|хлеб|Ich kaufe jeden Morgen frisches Brot.|Я каждое утро покупаю свежий хлеб.
-das|Brötchen|булочка|Zum Frühstück esse ich ein Brötchen.|На завтрак я ем булочку.
-die|Butter|сливочное масло|Die Butter liegt auf dem Tisch.|Масло лежит на столе.
-der|Käse|сыр|Der Käse schmeckt sehr gut.|Сыр очень вкусный.
-die|Wurst|колбаса|Ich esse keine Wurst.|Я не ем колбасу.
-das|Ei|яйцо|Ich möchte ein Ei zum Frühstück.|Я хочу яйцо на завтрак.
-der|Reis|рис|Heute gibt es Reis mit Gemüse.|Сегодня рис с овощами.
-die|Suppe|суп|Die Suppe ist noch zu heiß.|Суп ещё слишком горячий.
-der|Salat|салат|Zum Fisch gibt es einen Salat.|К рыбе подаётся салат.
-der|Kuchen|пирог, торт|Der Kuchen war ein Geschenk.|Торт был подарком.
-# Фрукты и овощи
-der|Apfel|яблоко|Ein Apfel am Tag ist gesund.|Яблоко в день — это полезно.
-die|Banane|банан|Die Banane ist noch grün.|Банан ещё зелёный.
-die|Orange|апельсин|Die Orange ist süß und saftig.|Апельсин сладкий и сочный.
-die|Tomate|помидор|Für den Salat brauche ich eine Tomate.|Для салата мне нужен помидор.
-die|Kartoffel|картофель|Die Kartoffel muss noch zehn Minuten kochen.|Картофелину нужно варить ещё десять минут.
-die|Karotte|морковь|Die Karotte ist hart und frisch.|Морковь твёрдая и свежая.
-die|Zwiebel|лук|Beim Schneiden der Zwiebel weine ich immer.|Когда режу лук, я всегда плачу.
-die|Gurke|огурец|Die Gurke kommt in den Salat.|Огурец идёт в салат.
-die|Erdbeere|клубника|Die Erdbeere schmeckt süß.|Клубника сладкая на вкус.
-die|Birne|груша|Die Birne ist reif.|Груша спелая.
-# Напитки и еда
-das|Wasser|вода|Ich trinke viel Wasser.|Я пью много воды.
-die|Milch|молоко|Möchtest du Milch im Kaffee?|Хочешь молоко в кофе?
-der|Kaffee|кофе|Mein Kaffee ist noch zu heiß.|Мой кофе ещё слишком горячий.
-der|Tee|чай|Am Abend trinke ich gern Tee.|Вечером я охотно пью чай.
-der|Saft|сок|Die Kinder trinken Saft.|Дети пьют сок.
-das|Bier|пиво|Mein Vater trinkt ein Bier.|Мой отец пьёт пиво.
-der|Wein|вино|Zum Essen gibt es Wein.|К еде подают вино.
-das|Frühstück|завтрак|Das Frühstück beginnt um sieben Uhr.|Завтрак начинается в семь часов.
-das|Mittagessen|обед|Das Mittagessen ist fertig.|Обед готов.
-das|Abendessen|ужин|Wir machen das Abendessen zusammen.|Мы вместе готовим ужин.
-# Одежда
-das|Hemd|рубашка|Das Hemd ist zu klein.|Рубашка слишком мала.
-die|Hose|брюки|Die Hose passt mir nicht.|Брюки мне не подходят.
-die|Jacke|куртка|Nimm deine Jacke mit.|Возьми свою куртку с собой.
-der|Mantel|пальто|Im Winter trage ich einen Mantel.|Зимой я ношу пальто.
-das|Kleid|платье|Das Kleid ist sehr schön.|Платье очень красивое.
-der|Rock|юбка|Sie trägt einen kurzen Rock.|Она носит короткую юбку.
-der|Schuh|туфля, ботинок|Mein linker Schuh ist nass.|Мой левый ботинок мокрый.
-die|Mütze|шапка|Setz bitte deine Mütze auf.|Надень, пожалуйста, шапку.
-der|Pullover|свитер|Dieser Pullover ist sehr warm.|Этот свитер очень тёплый.
-die|Socke|носок|Ich finde meine Socke nicht.|Я не могу найти свой носок.
-# Тело
-der|Kopf|голова|Mein Kopf tut weh.|У меня болит голова.
-das|Auge|глаз|Mein rechtes Auge ist rot.|Мой правый глаз красный.
-das|Ohr|ухо|Das linke Ohr tut mir weh.|У меня болит левое ухо.
-die|Nase|нос|Ich habe eine kalte Nase.|У меня холодный нос.
-der|Mund|рот|Mach bitte den Mund auf.|Открой, пожалуйста, рот.
-die|Hand|рука (кисть)|Gib mir deine Hand.|Дай мне свою руку.
-der|Fuß|нога (стопа)|Mein Fuß tut nach dem Laufen weh.|Моя нога болит после бега.
-der|Arm|рука (от плеча)|Er hat sich den Arm gebrochen.|Он сломал руку.
-das|Bein|нога|Nach dem Sport tut mir das Bein weh.|После спорта у меня болит нога.
-der|Bauch|живот|Ich habe Hunger und mein Bauch knurrt.|Я голоден, и у меня урчит в животе.
-# Здоровье
-der|Arzt|врач|Ich gehe morgen zum Arzt.|Завтра я иду к врачу.
-das|Krankenhaus|больница|Er liegt im Krankenhaus.|Он лежит в больнице.
-das|Medikament|лекарство|Nimm das Medikament dreimal am Tag.|Принимай лекарство три раза в день.
-das|Fieber|температура (жар)|Das Kind hat Fieber.|У ребёнка температура.
-der|Schmerz|боль|Der Schmerz ist sehr stark.|Боль очень сильная.
-der|Husten|кашель|Ich habe seit drei Tagen Husten.|У меня кашель уже три дня.
-die|Apotheke|аптека|Die Apotheke ist gleich um die Ecke.|Аптека прямо за углом.
-der|Rücken|спина|Mein Rücken tut nach der Arbeit weh.|У меня болит спина после работы.
-die|Erkältung|простуда|Ich habe eine Erkältung.|У меня простуда.
-der|Termin|приём, назначенная встреча|Ich habe morgen einen Termin beim Arzt.|У меня завтра приём у врача.
-# Город
-die|Stadt|город|Die Stadt ist sehr groß.|Город очень большой.
-die|Straße|улица|Die Straße ist heute ruhig.|Улица сегодня тихая.
-der|Platz|площадь, место|Auf dem Platz ist ein Markt.|На площади рынок.
-die|Brücke|мост|Wir gehen über die Brücke.|Мы идём по мосту.
-die|Kirche|церковь|Die Kirche ist sehr alt.|Церковь очень старая.
-der|Bahnhof|вокзал|Der Bahnhof ist nicht weit.|Вокзал недалеко.
-der|Park|парк|Am Sonntag gehen wir im Park spazieren.|В воскресенье мы гуляем в парке.
-die|Haltestelle|остановка|Die Haltestelle ist neben der Schule.|Остановка рядом со школой.
-die|Ecke|угол|Das Café ist an der Ecke.|Кафе на углу.
-die|Kreuzung|перекрёсток|An der Kreuzung musst du links abbiegen.|На перекрёстке тебе нужно повернуть налево.
+# Опыт и решения
+die|Erfahrung|опыт|Ich habe viel Erfahrung mit Kindern.|У меня много опыта работы с детьми.
+die|Entscheidung|решение|Das ist eine schwere Entscheidung.|Это тяжёлое решение.
+die|Umgebung|окружение|Die Umgebung der Stadt ist sehr schön.|Окрестности города очень красивы.
+die|Möglichkeit|возможность|Ich habe heute keine Möglichkeit zu kommen.|Сегодня у меня нет возможности прийти.
+die|Meinung|мнение|Was ist deine Meinung dazu?|Какое у тебя мнение об этом?
+der|Vorschlag|предложение|Ich habe einen guten Vorschlag für dich.|У меня есть хорошее предложение для тебя.
+der|Grund|причина|Was ist der Grund für deine Frage?|В чём причина твоего вопроса?
+der|Erfolg|успех|Viel Erfolg bei der Prüfung!|Успехов на экзамене!
+verb|vergleichen|сравнивать|Ich möchte die Preise vergleichen.|Я хочу сравнить цены.
+verb|sich erinnern|вспоминать|Ich kann mich nicht an seinen Namen erinnern.|Я не могу вспомнить его имя.
+# Задачи и помощь
+die|Lösung|решение (задачи)|Wir suchen eine Lösung für das Problem.|Мы ищем решение этой проблемы.
+die|Aufgabe|задание|Die Aufgabe ist nicht sehr schwer.|Задание не очень сложное.
+die|Hilfe|помощь|Danke für deine Hilfe!|Спасибо за твою помощь!
+die|Nachricht|сообщение|Ich habe eine Nachricht von Anna bekommen.|Я получил сообщение от Анны.
+der|Fehler|ошибка|In deinem Text ist ein Fehler.|В твоём тексте есть ошибка.
+der|Auftrag|заказ, поручение|Die Firma hat einen neuen Auftrag.|У фирмы новый заказ.
+das|Gefühl|чувство|Ich habe ein gutes Gefühl.|У меня хорошее ощущение.
+das|Ziel|цель|Mein Ziel ist ein guter Job.|Моя цель — хорошая работа.
+verb|erklären|объяснять|Kannst du mir das bitte erklären?|Можешь мне это объяснить?
+verb|entscheiden|решать|Wir müssen bis morgen entscheiden.|Мы должны решить до завтра.
+# Намерения и ответы
+die|Absicht|намерение|Das war keine böse Absicht.|Это было без злого умысла.
+die|Antwort|ответ|Ich warte auf deine Antwort.|Я жду твоего ответа.
+die|Anfrage|запрос|Wir haben Ihre Anfrage bekommen.|Мы получили ваш запрос.
+der|Anspruch|притязание, право|Jeder Mitarbeiter hat Anspruch auf Urlaub.|Каждый сотрудник имеет право на отпуск.
+die|Ausnahme|исключение|Heute machen wir eine Ausnahme.|Сегодня мы сделаем исключение.
+die|Bedeutung|значение|Was ist die Bedeutung dieses Wortes?|Какое значение у этого слова?
+die|Bedingung|условие|Eine Bedingung ist, dass du pünktlich bist.|Одно условие — чтобы ты был пунктуален.
+die|Behauptung|утверждение|Diese Behauptung ist nicht richtig.|Это утверждение неверно.
+der|Beitrag|вклад, статья|Ich habe einen interessanten Beitrag gelesen.|Я прочитал интересную статью.
+die|Beratung|консультация|Die Beratung ist heute kostenlos.|Консультация сегодня бесплатна.
+# Отчёты и отношения
+der|Bericht|отчёт|Ich schreibe heute den Bericht.|Сегодня я пишу отчёт.
+die|Beschwerde|жалоба|Er hat eine Beschwerde geschrieben.|Он написал жалобу.
+die|Beziehung|отношение, связь|Wir haben eine gute Beziehung zu den Nachbarn.|У нас хорошие отношения с соседями.
+die|Bitte|просьба|Ich habe eine Bitte an dich.|У меня к тебе просьба.
+der|Eindruck|впечатление|Du hast einen guten Eindruck gemacht.|Ты произвёл хорошее впечатление.
+der|Einfluss|влияние|Das Wetter hat Einfluss auf meine Stimmung.|Погода влияет на моё настроение.
+die|Einladung|приглашение|Danke für die Einladung zur Party!|Спасибо за приглашение на вечеринку!
+die|Einstellung|отношение, установка|Seine Einstellung zur Arbeit ist sehr positiv.|У него очень позитивное отношение к работе.
+die|Entschuldigung|извинение|Bitte nimm meine Entschuldigung an.|Пожалуйста, прими моё извинение.
+die|Entwicklung|развитие|Die Entwicklung der Stadt geht schnell.|Развитие города идёт быстро.
+# Результаты и мысли
+das|Ergebnis|результат|Das Ergebnis kommt erst morgen.|Результат будет только завтра.
+die|Erlaubnis|разрешение|Ohne Erlaubnis darfst du hier nicht parken.|Без разрешения здесь нельзя парковаться.
+die|Erwartung|ожидание|Meine Erwartungen sind nicht hoch.|Мои ожидания невысоки.
+die|Fähigkeit|способность|Er hat die Fähigkeit, schnell zu lernen.|У него есть способность быстро учиться.
+die|Forderung|требование|Die Forderung der Kunden ist klar.|Требование клиентов ясно.
+die|Frage|вопрос|Darf ich eine Frage stellen?|Можно задать вопрос?
+der|Gedanke|мысль|Das ist ein guter Gedanke.|Это хорошая мысль.
+das|Gespräch|разговор|Das Gespräch dauert eine Stunde.|Разговор длится час.
+die|Gewohnheit|привычка|Kaffee am Morgen ist eine alte Gewohnheit.|Кофе по утрам — старая привычка.
+der|Hinweis|указание, подсказка|Danke für den Hinweis!|Спасибо за подсказку!
+# Учёба
+die|Ausbildung|обучение|Nach der Schule beginnt er eine Ausbildung.|После школы он начинает профессиональное обучение.
+die|Prüfung|экзамен|Morgen habe ich eine wichtige Prüfung.|Завтра у меня важный экзамен.
+der|Unterricht|урок|Der Unterricht beginnt um acht Uhr.|Урок начинается в восемь часов.
+die|Vorlesung|лекция|Die Vorlesung ist sehr interessant.|Лекция очень интересная.
+die|Kenntnis|знание|Ich habe gute Kenntnisse in Mathe.|У меня хорошие знания по математике.
+die|Methode|метод|Das ist eine einfache Methode.|Это простой метод.
+die|Note|оценка|Ich habe eine gute Note bekommen.|Я получил хорошую оценку.
+die|Theorie|теория|Die Theorie ist nicht schwer.|Теория нетрудная.
+die|Übung|упражнение|Diese Übung ist für morgen.|Это упражнение на завтра.
+das|Wissen|знания|Mein Wissen über Geschichte ist nicht groß.|Мои знания по истории невелики.
+# Медиа и тексты
+der|Artikel|статья, артикль|Ich lese einen Artikel über Berlin.|Я читаю статью о Берлине.
+die|Reportage|репортаж|Gestern habe ich eine Reportage im Fernsehen gesehen.|Вчера я посмотрел по телевизору репортаж.
+das|Buch|книга|Dieses Buch ist sehr spannend.|Эта книга очень захватывающая.
+die|Datei|файл|Ich schicke dir die Datei per E-Mail.|Я пришлю тебе файл по почте.
+die|Folge|серия, последствие|Heute sehe ich die neue Folge.|Сегодня я смотрю новую серию.
+die|Geschichte|история|Opa erzählt eine lustige Geschichte.|Дедушка рассказывает смешную историю.
+die|Information|информация|Ich brauche mehr Informationen.|Мне нужно больше информации.
+die|Karte|карта, билет|Hast du eine Karte von der Stadt?|У тебя есть карта города?
+die|Quelle|источник|Die Quelle dieser Nachricht ist unklar.|Источник этого сообщения неясен.
+die|Rede|речь|Seine Rede war sehr kurz.|Его речь была очень короткой.
+# Чтение и язык
+die|Seite|страница, сторона|Lies bitte die erste Seite.|Прочитай, пожалуйста, первую страницу.
+die|Sendung|передача|Meine Lieblingssendung beginnt um acht.|Моя любимая передача начинается в восемь.
+die|Sprache|язык|Ich lerne gern neue Sprachen.|Я люблю изучать новые языки.
+das|Thema|тема|Das Thema ist heute sehr interessant.|Тема сегодня очень интересная.
+das|Wörterbuch|словарь|Ich suche das Wort im Wörterbuch.|Я ищу слово в словаре.
+die|Zeitschrift|журнал|Sie liest eine Zeitschrift im Zug.|Она читает журнал в поезде.
+die|Zeitung|газета|Mein Vater liest jeden Morgen die Zeitung.|Мой папа каждое утро читает газету.
+verb|lesen|читать|Ich möchte dieses Buch lesen.|Я хочу прочитать эту книгу.
+verb|schreiben|писать|Ich muss noch einen Brief schreiben.|Мне ещё нужно написать письмо.
+verb|verstehen|понимать|Ich kann dich schlecht verstehen.|Я плохо тебя понимаю.
+# Учить и запоминать
+verb|übersetzen|переводить|Kannst du diesen Satz übersetzen?|Можешь перевести это предложение?
+verb|üben|тренировать|Wir müssen jeden Tag üben.|Мы должны тренироваться каждый день.
+verb|wiederholen|повторять|Können Sie die Frage bitte wiederholen?|Можете повторить вопрос, пожалуйста?
+verb|prüfen|проверять|Der Lehrer will die Hausaufgaben prüfen.|Учитель хочет проверить домашнее задание.
+verb|lernen|учить|Ich will heute zwanzig Wörter lernen.|Я хочу сегодня выучить двадцать слов.
+verb|merken|запоминать|Ich kann mir die Namen nicht merken.|Я не могу запомнить имена.
+verb|nutzen|использовать|Du kannst mein Wörterbuch nutzen.|Ты можешь пользоваться моим словарём.
+verb|beschreiben|описывать|Kannst du den Weg beschreiben?|Можешь описать дорогу?
+verb|berichten|сообщать|Die Zeitung will darüber berichten.|Газета хочет об этом сообщить.
+verb|behaupten|утверждать|Man kann das nicht einfach behaupten.|Это нельзя просто утверждать.
+# Мнения и обсуждения
+verb|empfehlen|рекомендовать|Ich kann dir dieses Restaurant empfehlen.|Я могу порекомендовать тебе этот ресторан.
+verb|entdecken|открывать|Wir wollen die Stadt entdecken.|Мы хотим открыть для себя город.
+verb|erkennen|узнавать|Ich kann ihn nicht erkennen.|Я не могу его узнать.
+verb|erwähnen|упоминать|Das habe ich vergessen zu erwähnen.|Я забыл это упомянуть.
+verb|untersuchen|исследовать|Der Arzt will mich untersuchen.|Врач хочет меня обследовать.
+verb|zweifeln|сомневаться|Du musst nicht an mir zweifeln.|Тебе не нужно во мне сомневаться.
+verb|zustimmen|соглашаться|Ich kann dir nur zustimmen.|Я могу только согласиться с тобой.
+verb|widersprechen|возражать|Du darfst dem Lehrer nicht widersprechen.|Ты не должен возражать учителю.
+verb|zusammenfassen|резюмировать|Kannst du den Text kurz zusammenfassen?|Можешь коротко пересказать текст?
+verb|diskutieren|обсуждать|Wir wollen morgen darüber diskutieren.|Мы хотим завтра это обсудить.
 # Транспорт
-das|Auto|машина|Mein Auto ist schon zehn Jahre alt.|Моей машине уже десять лет.
-der|Bus|автобус|Der Bus kommt in fünf Minuten.|Автобус придёт через пять минут.
-der|Zug|поезд|Der Zug fährt um acht Uhr ab.|Поезд отправляется в восемь часов.
-das|Fahrrad|велосипед|Ich fahre mit dem Fahrrad zur Arbeit.|Я езжу на работу на велосипеде.
-das|Flugzeug|самолёт|Das Flugzeug landet pünktlich.|Самолёт приземляется вовремя.
-das|Taxi|такси|Wir nehmen ein Taxi.|Мы берём такси.
-die|Fahrkarte|билет (на транспорт)|Wo kann ich eine Fahrkarte kaufen?|Где я могу купить билет?
-der|Flughafen|аэропорт|Der Flughafen ist weit von hier.|Аэропорт далеко отсюда.
-das|Gleis|путь, платформа|Der Zug fährt auf Gleis fünf ab.|Поезд отправляется с пути пять.
-die|Verspätung|опоздание, задержка|Der Zug hat zehn Minuten Verspätung.|Поезд опаздывает на десять минут.
-# Покупки
-der|Supermarkt|супермаркет|Der Supermarkt öffnet um acht Uhr.|Супермаркет открывается в восемь часов.
-das|Geschäft|магазин|Das Geschäft ist sonntags geschlossen.|Магазин закрыт по воскресеньям.
-die|Bäckerei|пекарня|In der Bäckerei kaufe ich Brot.|В пекарне я покупаю хлеб.
-der|Markt|рынок|Auf dem Markt gibt es frisches Obst.|На рынке есть свежие фрукты.
-der|Preis|цена|Der Preis ist zu hoch.|Цена слишком высокая.
-die|Kasse|касса|Bitte zahlen Sie an der Kasse.|Пожалуйста, платите на кассе.
-die|Tüte|пакет|Brauchen Sie eine Tüte?|Вам нужен пакет?
-die|Rechnung|счёт|Die Rechnung ist noch nicht bezahlt.|Счёт ещё не оплачен.
-das|Geld|деньги|Ich habe kein Geld dabei.|У меня с собой нет денег.
-das|Angebot|предложение, акция|Heute gibt es ein gutes Angebot.|Сегодня есть выгодное предложение.
-# Работа
-der|Beruf|профессия|Was ist dein Beruf?|Кто ты по профессии?
-die|Arbeit|работа|Die Arbeit beginnt um neun Uhr.|Работа начинается в девять часов.
-das|Büro|офис|Das Büro ist im dritten Stock.|Офис на третьем этаже.
-der|Chef|начальник|Mein Chef ist heute nicht da.|Моего начальника сегодня нет.
-der|Kollege|коллега|Mein Kollege hilft mir oft.|Мой коллега часто мне помогает.
-die|Firma|фирма|Die Firma sucht neue Mitarbeiter.|Фирма ищет новых сотрудников.
-das|Gehalt|зарплата|Das Gehalt kommt am Monatsende.|Зарплата приходит в конце месяца.
-die|Besprechung|совещание|Die Besprechung dauert eine Stunde.|Совещание длится час.
-der|Computer|компьютер|Mein Computer ist sehr langsam.|Мой компьютер очень медленный.
-die|Aufgabe|задание, задача|Diese Aufgabe ist nicht schwer.|Это задание нетрудное.
-# Школа
-die|Schule|школа|Die Schule beginnt um acht Uhr.|Школа начинается в восемь часов.
-der|Lehrer|учитель|Der Lehrer erklärt die Grammatik.|Учитель объясняет грамматику.
-der|Schüler|ученик|Der Schüler hat heute eine Frage.|У ученика сегодня есть вопрос.
-die|Klasse|класс|Meine Klasse hat zwanzig Schüler.|В моём классе двадцать учеников.
-die|Hausaufgabe|домашнее задание|Die Hausaufgabe ist für morgen.|Домашнее задание на завтра.
-die|Prüfung|экзамен|Nächste Woche habe ich eine Prüfung.|На следующей неделе у меня экзамен.
-das|Heft|тетрадь|Ich schreibe es in mein Heft.|Я пишу это в свою тетрадь.
-das|Buch|книга|Das Buch ist sehr spannend.|Книга очень увлекательная.
-der|Stift|ручка, карандаш|Hast du einen Stift für mich?|У тебя есть для меня ручка?
-der|Unterricht|урок, занятия|Der Unterricht endet um zwölf Uhr.|Занятия заканчиваются в двенадцать часов.
-# Время
-die|Stunde|час|Wir warten schon eine Stunde.|Мы ждём уже час.
-die|Minute|минута|Warte bitte noch eine Minute.|Подожди, пожалуйста, ещё минуту.
-die|Woche|неделя|Nächste Woche fahre ich nach Hamburg.|На следующей неделе я еду в Гамбург.
-der|Monat|месяц|Der Monat hat dreißig Tage.|В месяце тридцать дней.
-das|Jahr|год|Das Jahr hat zwölf Monate.|В году двенадцать месяцев.
-der|Morgen|утро|Am Morgen trinke ich Kaffee.|Утром я пью кофе.
-der|Abend|вечер|Am Abend sehen wir einen Film.|Вечером мы смотрим фильм.
-die|Nacht|ночь|Die Nacht ist kalt und dunkel.|Ночь холодная и тёмная.
-das|Wochenende|выходные|Am Wochenende besuche ich meine Oma.|На выходных я навещаю свою бабушку.
-die|Uhr|часы; час (время)|Wie viel Uhr ist es?|Сколько времени?
-# Дни и события
-der|Tag|день|Heute ist ein schöner Tag.|Сегодня прекрасный день.
-der|Mittag|полдень|Am Mittag ist es sehr heiß.|В полдень очень жарко.
-der|Nachmittag|вторая половина дня|Am Nachmittag gehe ich schwimmen.|После обеда я иду плавать.
-der|Geburtstag|день рождения|Morgen habe ich Geburtstag.|Завтра у меня день рождения.
-der|Feiertag|праздничный день|Der Montag ist ein Feiertag.|Понедельник — праздничный день.
-der|Urlaub|отпуск|Im Urlaub fahren wir ans Meer.|В отпуске мы едем на море.
-der|Anfang|начало|Am Anfang war alles neu.|В начале всё было новым.
-das|Ende|конец|Am Ende des Films weine ich immer.|В конце фильма я всегда плачу.
-die|Pause|перерыв|Wir machen jetzt eine Pause.|Сейчас мы делаем перерыв.
-die|Zukunft|будущее|In der Zukunft will ich Arzt werden.|В будущем я хочу стать врачом.
-# Погода и природа
-das|Wetter|погода|Das Wetter ist heute schön.|Сегодня хорошая погода.
-die|Sonne|солнце|Die Sonne scheint den ganzen Tag.|Солнце светит целый день.
-der|Regen|дождь|Der Regen hört nicht auf.|Дождь не прекращается.
-der|Wind|ветер|Heute ist der Wind sehr stark.|Сегодня ветер очень сильный.
-der|Schnee|снег|Im Winter liegt viel Schnee.|Зимой лежит много снега.
-die|Wolke|облако|Am Himmel ist keine Wolke.|На небе нет ни облачка.
-der|Himmel|небо|Der Himmel ist heute blau.|Небо сегодня голубое.
-der|Wald|лес|Wir gehen im Wald spazieren.|Мы гуляем в лесу.
-der|Berg|гора|Der Berg ist über dreitausend Meter hoch.|Гора выше трёх тысяч метров.
-der|See|озеро|Im Sommer schwimmen wir im See.|Летом мы плаваем в озере.
-# Животные
-der|Hund|собака|Mein Hund heißt Max.|Мою собаку зовут Макс.
-die|Katze|кошка|Die Katze schläft den ganzen Tag.|Кошка спит целый день.
-der|Vogel|птица|Der Vogel singt am Morgen.|Птица поёт по утрам.
-der|Fisch|рыба|Der Fisch schwimmt im Wasser.|Рыба плавает в воде.
-das|Pferd|лошадь|Das Pferd läuft sehr schnell.|Лошадь бежит очень быстро.
-die|Kuh|корова|Die Kuh steht auf der Wiese.|Корова стоит на лугу.
-das|Schwein|свинья|Das Schwein ist im Stall.|Свинья в хлеву.
-die|Maus|мышь|Die Maus läuft in die Küche.|Мышь бежит на кухню.
-der|Hase|заяц|Der Hase springt über das Feld.|Заяц прыгает через поле.
-das|Tier|животное|Jedes Tier braucht Wasser.|Каждому животному нужна вода.
-# Досуг
-das|Hobby|хобби|Mein Hobby ist Fotografieren.|Моё хобби — фотографировать.
-die|Musik|музыка|Ich höre gern Musik.|Я люблю слушать музыку.
-der|Film|фильм|Der Film beginnt um acht Uhr.|Фильм начинается в восемь часов.
-das|Spiel|игра|Das Spiel macht viel Spaß.|Игра очень весёлая.
-der|Sport|спорт|Ich mache jeden Tag Sport.|Я каждый день занимаюсь спортом.
-der|Fußball|футбол|Am Samstag spielen wir Fußball.|В субботу мы играем в футбол.
-das|Konzert|концерт|Das Konzert war wunderbar.|Концерт был замечательным.
-die|Party|вечеринка|Die Party beginnt um neun.|Вечеринка начинается в девять.
-das|Kino|кино (кинотеатр)|Wir gehen heute ins Kino.|Сегодня мы идём в кино.
-der|Ausflug|экскурсия, поездка|Am Sonntag machen wir einen Ausflug.|В воскресенье мы едем на экскурсию.
-# Путешествия
-die|Reise|поездка|Die Reise nach Wien dauert vier Stunden.|Поездка в Вену занимает четыре часа.
-das|Hotel|отель|Das Hotel liegt direkt am Strand.|Отель находится прямо на пляже.
-der|Koffer|чемодан|Mein Koffer ist sehr schwer.|Мой чемодан очень тяжёлый.
-das|Ticket|билет|Ich habe das Ticket online gekauft.|Я купил билет онлайн.
-der|Strand|пляж|Am Strand ist es heute voll.|На пляже сегодня многолюдно.
-das|Meer|море|Das Meer ist heute ruhig.|Море сегодня спокойное.
-das|Zelt|палатка|Wir schlafen im Zelt.|Мы спим в палатке.
-die|Karte|карта; открытка|Hast du eine Karte von der Stadt?|У тебя есть карта города?
-der|Pass|паспорт|Vergiss deinen Pass nicht.|Не забудь свой паспорт.
-das|Gepäck|багаж|Das Gepäck ist schon im Auto.|Багаж уже в машине.
-# Связь и медиа
-das|Telefon|телефон|Das Telefon klingelt.|Телефон звонит.
-das|Handy|мобильный телефон|Mein Handy ist leer.|Мой телефон разряжен.
-die|Nachricht|сообщение|Ich schicke dir eine Nachricht.|Я пришлю тебе сообщение.
-der|Brief|письмо|Ich schreibe meiner Oma einen Brief.|Я пишу бабушке письмо.
-die|E-Mail|электронное письмо|Ich habe deine E-Mail gelesen.|Я прочитал твоё письмо.
-das|Internet|интернет|Das Internet funktioniert nicht.|Интернет не работает.
-die|Zeitung|газета|In der Zeitung steht ein interessanter Artikel.|В газете есть интересная статья.
-das|Foto|фото|Das Foto ist sehr schön.|Фото очень красивое.
-der|Fernseher|телевизор|Der Fernseher steht im Wohnzimmer.|Телевизор стоит в гостиной.
-die|Adresse|адрес|Wie ist deine Adresse?|Какой у тебя адрес?
-# Чувства и мысли
-die|Freude|радость|Es ist eine Freude, dich zu sehen.|Рад тебя видеть.
-die|Angst|страх|Ich habe Angst vor Hunden.|Я боюсь собак.
-die|Liebe|любовь|Die Liebe zur Musik verbindet uns.|Любовь к музыке нас объединяет.
-das|Glück|счастье, удача|Viel Glück bei der Prüfung!|Удачи на экзамене!
-das|Problem|проблема|Ich habe ein Problem mit meinem Handy.|У меня проблема с телефоном.
-die|Idee|идея|Das ist eine gute Idee.|Это хорошая идея.
-die|Meinung|мнение|Was ist deine Meinung?|Каково твоё мнение?
-die|Hilfe|помощь|Danke für deine Hilfe.|Спасибо за твою помощь.
-der|Traum|мечта, сон|Mein Traum ist eine Reise um die Welt.|Моя мечта — путешествие вокруг света.
-der|Fehler|ошибка|Das ist ein kleiner Fehler.|Это маленькая ошибка.
-# Страны и места
-das|Land|страна|Deutschland ist ein großes Land.|Германия — большая страна.
-das|Dorf|деревня|Meine Oma wohnt in einem Dorf.|Моя бабушка живёт в деревне.
-der|Ort|место, населённый пункт|Das ist ein ruhiger Ort.|Это тихое место.
-die|Grenze|граница|Die Grenze ist nur zehn Kilometer entfernt.|Граница всего в десяти километрах.
-die|Welt|мир|Er reist um die Welt.|Он путешествует по всему миру.
-das|Ausland|заграница|Mein Bruder arbeitet im Ausland.|Мой брат работает за границей.
+der|Bahnhof|вокзал|Der Bahnhof ist nicht weit von hier.|Вокзал недалеко отсюда.
+der|Flughafen|аэропорт|Wir fahren zum Flughafen.|Мы едем в аэропорт.
+die|Haltestelle|остановка|Die Haltestelle ist neben der Schule.|Остановка рядом со школой.
+die|Fahrkarte|билет|Ich brauche eine Fahrkarte nach Hamburg.|Мне нужен билет до Гамбурга.
+die|Abfahrt|отправление|Die Abfahrt ist um zehn Uhr.|Отправление в десять часов.
+die|Ankunft|прибытие|Die Ankunft ist um zwölf Uhr.|Прибытие в двенадцать часов.
+die|Verspätung|опоздание|Der Zug hat zehn Minuten Verspätung.|Поезд опаздывает на десять минут.
+die|Strecke|маршрут, отрезок пути|Die Strecke ist sehr lang.|Маршрут очень длинный.
+die|Richtung|направление|In welche Richtung fährt der Bus?|В каком направлении едет автобус?
+die|Kreuzung|перекрёсток|An der Kreuzung musst du links abbiegen.|На перекрёстке нужно повернуть налево.
+# Город и родина
+die|Brücke|мост|Wir gehen über die Brücke.|Мы идём через мост.
+der|Platz|площадь, место|Auf dem Platz ist ein Markt.|На площади рынок.
+die|Straße|улица|Wie heißt diese Straße?|Как называется эта улица?
+der|Weg|путь, дорога|Ich kenne den Weg nicht.|Я не знаю дороги.
+das|Viertel|квартал|Er wohnt in einem ruhigen Viertel.|Он живёт в тихом квартале.
+die|Nachbarschaft|соседство|In der Nachbarschaft gibt es einen Supermarkt.|По соседству есть супермаркет.
 die|Heimat|родина|Ich vermisse meine Heimat.|Я скучаю по родине.
-die|Hauptstadt|столица|Berlin ist die Hauptstadt von Deutschland.|Берлин — столица Германии.
+das|Ausland|заграница|Sie arbeitet im Ausland.|Она работает за границей.
+die|Grenze|граница|Die Grenze ist nur zehn Kilometer entfernt.|Граница всего в десяти километрах.
+die|Reise|путешествие|Die Reise nach Italien war wunderbar.|Поездка в Италию была чудесной.
+# Путешествия
+der|Ausflug|экскурсия, поездка|Am Sonntag machen wir einen Ausflug.|В воскресенье мы поедем на экскурсию.
+das|Gepäck|багаж|Mein Gepäck ist sehr schwer.|Мой багаж очень тяжёлый.
+der|Koffer|чемодан|Ich trage deinen Koffer nach oben.|Я несу твой чемодан наверх.
+die|Unterkunft|жильё|Wir suchen eine billige Unterkunft.|Мы ищем недорогое жильё.
+die|Buchung|бронирование|Ihre Buchung ist bestätigt.|Ваше бронирование подтверждено.
+die|Sehenswürdigkeit|достопримечательность|Berlin hat viele Sehenswürdigkeiten.|В Берлине много достопримечательностей.
+der|Reiseführer|путеводитель|Im Reiseführer steht die Adresse.|В путеводителе указан адрес.
+die|Versicherung|страховка|Die Versicherung zahlt den Schaden.|Страховка оплачивает ущерб.
+der|Pass|паспорт|Ohne Pass darfst du nicht fliegen.|Без паспорта ты не можешь лететь.
+der|Zoll|таможня|Am Zoll muss man den Koffer öffnen.|На таможне нужно открыть чемодан.
+# В пути
+verb|ankommen|прибывать|Der Zug soll um acht Uhr ankommen.|Поезд должен прибыть в восемь часов.
+verb|abfahren|уезжать (о транспорте)|Der Bus will gleich abfahren.|Автобус сейчас отправится.
+verb|umsteigen|пересаживаться|In Köln müssen wir umsteigen.|В Кёльне нам нужно пересесть.
+verb|einsteigen|садиться (в транспорт)|Du kannst hier in den Bus einsteigen.|Ты можешь сесть в автобус здесь.
+verb|aussteigen|выходить (из транспорта)|Wir müssen an der nächsten Haltestelle aussteigen.|Нам нужно выйти на следующей остановке.
+verb|buchen|бронировать|Ich möchte ein Hotelzimmer buchen.|Я хочу забронировать номер в отеле.
+verb|packen|паковать|Ich muss noch den Koffer packen.|Мне ещё нужно собрать чемодан.
+verb|reisen|путешествовать|Wir wollen im Sommer nach Spanien reisen.|Летом мы хотим поехать в Испанию.
+verb|suchen|искать|Ich muss meinen Schlüssel suchen.|Мне нужно поискать мой ключ.
+verb|finden|находить|Ich kann meine Brille nicht finden.|Я не могу найти свои очки.
+# Дорога
+verb|verlieren|терять|Ich will meinen Schlüssel nicht verlieren.|Я не хочу потерять свой ключ.
+verb|erreichen|достигать|Wir wollen den Zug noch erreichen.|Мы хотим ещё успеть на поезд.
+verb|führen|вести|Dieser Weg soll zum See führen.|Эта дорога должна вести к озеру.
+verb|folgen|следовать|Du musst nur dem Weg folgen.|Тебе нужно просто следовать по дороге.
+verb|begleiten|сопровождать|Darf ich dich nach Hause begleiten?|Можно мне проводить тебя домой?
+verb|treffen|встречать|Ich will meine Freunde im Park treffen.|Я хочу встретить своих друзей в парке.
+verb|verabschieden|прощаться|Wir müssen uns jetzt verabschieden.|Нам пора прощаться.
+verb|verlassen|покидать|Er will die Stadt verlassen.|Он хочет покинуть город.
+verb|anhalten|останавливать|Der Fahrer muss hier anhalten.|Водитель должен здесь остановиться.
+verb|parken|парковать|Hier darf man nicht parken.|Здесь нельзя парковаться.
+# Квартира
+die|Wohnung|квартира|Unsere Wohnung hat drei Zimmer.|В нашей квартире три комнаты.
+das|Zimmer|комната|Das Zimmer ist hell und groß.|Комната светлая и большая.
+die|Küche|кухня|In der Küche steht ein neuer Tisch.|На кухне стоит новый стол.
+das|Badezimmer|ванная|Das Badezimmer ist leider sehr klein.|Ванная, к сожалению, очень маленькая.
+der|Flur|прихожая|Die Schuhe stehen im Flur.|Обувь стоит в прихожей.
+der|Balkon|балкон|Im Sommer sitzen wir auf dem Balkon.|Летом мы сидим на балконе.
+der|Keller|подвал|Das Fahrrad steht im Keller.|Велосипед стоит в подвале.
+das|Dach|крыша|Das Dach ist schon sehr alt.|Крыша уже очень старая.
+die|Möbel|мебель|Wir kaufen neue Möbel.|Мы покупаем новую мебель.
+der|Schrank|шкаф|Die Jacke hängt im Schrank.|Куртка висит в шкафу.
+# Мебель и быт
+das|Regal|полка|Die Bücher stehen im Regal.|Книги стоят на полке.
+der|Teppich|ковёр|Der Teppich ist sehr weich.|Ковёр очень мягкий.
+der|Spiegel|зеркало|Im Flur hängt ein großer Spiegel.|В прихожей висит большое зеркало.
+die|Lampe|лампа|Die Lampe auf dem Tisch ist kaputt.|Лампа на столе сломана.
+der|Schlüssel|ключ|Ich finde meinen Schlüssel nicht.|Я не могу найти свой ключ.
+die|Miete|арендная плата|Wir zahlen jeden Monat die Miete.|Мы каждый месяц платим арендную плату.
+der|Vermieter|арендодатель|Der Vermieter ist sehr freundlich.|Арендодатель очень дружелюбный.
+der|Haushalt|домашнее хозяйство|Im Haushalt gibt es immer viel zu tun.|В домашнем хозяйстве всегда много дел.
+der|Müll|мусор|Bitte bring den Müll raus.|Пожалуйста, вынеси мусор.
+die|Wäsche|бельё, стирка|Die Wäsche ist noch nass.|Бельё ещё мокрое.
+# Еда и здоровье
+das|Geschirr|посуда|Nach dem Essen spüle ich das Geschirr.|После еды я мою посуду.
+das|Rezept|рецепт|Ich suche ein einfaches Rezept für Suppe.|Я ищу простой рецепт супа.
+die|Zutat|ингредиент|Für den Kuchen brauchen wir fünf Zutaten.|Для пирога нам нужно пять ингредиентов.
+das|Gericht|блюдо|Dieses Gericht schmeckt wunderbar.|Это блюдо очень вкусное.
+die|Portion|порция|Eine Portion reicht für mich.|Мне хватит одной порции.
+der|Geschmack|вкус|Der Geschmack ist wirklich sehr gut.|Вкус действительно очень хороший.
+die|Gesundheit|здоровье|Gesundheit ist das Wichtigste im Leben.|Здоровье — самое важное в жизни.
+die|Krankheit|болезнь|Seine Krankheit dauert schon eine Woche.|Его болезнь длится уже неделю.
+die|Erkältung|простуда|Ich habe eine starke Erkältung.|У меня сильная простуда.
+die|Schmerzen|боли|Ich habe seit gestern Schmerzen im Rücken.|Со вчерашнего дня у меня боли в спине.
+# У врача
+das|Fieber|температура|Das Kind hat hohes Fieber.|У ребёнка высокая температура.
+die|Apotheke|аптека|Die Apotheke ist neben der Bank.|Аптека рядом с банком.
+das|Medikament|лекарство|Er muss dreimal täglich das Medikament nehmen.|Ему нужно принимать лекарство три раза в день.
+die|Praxis|кабинет врача|Die Praxis öffnet um acht Uhr.|Кабинет врача открывается в восемь часов.
+die|Untersuchung|обследование|Die Untersuchung dauert nur kurz.|Обследование длится недолго.
+die|Verletzung|травма|Die Verletzung ist nicht gefährlich.|Травма не опасна.
+die|Erholung|отдых, восстановление|Nach der Arbeit brauche ich Erholung.|После работы мне нужен отдых.
+die|Bewegung|движение|Bewegung ist gut für die Gesundheit.|Движение полезно для здоровья.
+die|Ernährung|питание|Gesunde Ernährung ist sehr wichtig.|Здоровое питание очень важно.
+die|Routine|распорядок|Meine Routine am Morgen ist immer gleich.|Мой утренний распорядок всегда одинаков.
+# Дом и кухня
+verb|aufräumen|убирать|Ich muss mein Zimmer aufräumen.|Мне нужно убрать свою комнату.
+verb|putzen|чистить, мыть|Am Samstag wollen wir die Wohnung putzen.|В субботу мы хотим убрать квартиру.
+verb|kochen|готовить|Ich kann gut kochen.|Я хорошо умею готовить.
+verb|braten|жарить|Du musst das Fleisch zehn Minuten braten.|Мясо нужно жарить десять минут.
+verb|backen|печь|Ich möchte einen Kuchen backen.|Я хочу испечь пирог.
+verb|schneiden|резать|Kannst du bitte das Brot schneiden?|Можешь, пожалуйста, нарезать хлеб?
+verb|probieren|пробовать|Willst du die Suppe probieren?|Хочешь попробовать суп?
+verb|schmecken|быть вкусным|Die Suppe soll gut schmecken.|Суп должен быть вкусным.
+verb|sparen|экономить|Wir wollen Geld sparen.|Мы хотим экономить деньги.
+verb|ausgeben|тратить|Ich will nicht zu viel Geld ausgeben.|Я не хочу тратить слишком много денег.
+# Общество
+die|Gesellschaft|общество|Die Gesellschaft verändert sich schnell.|Общество быстро меняется.
+die|Gemeinschaft|сообщество|In der Gemeinschaft helfen alle einander.|В сообществе все помогают друг другу.
+die|Bevölkerung|население|Die Bevölkerung wächst jedes Jahr.|Население растёт каждый год.
 der|Einwohner|житель|Die Stadt hat zwei Millionen Einwohner.|В городе два миллиона жителей.
-die|Nachbarschaft|район, соседи|In meiner Nachbarschaft gibt es einen Park.|В моём районе есть парк.
-# Вещи
-der|Schlüssel|ключ|Wo ist mein Schlüssel?|Где мой ключ?
-die|Tasche|сумка|Meine Tasche ist zu schwer.|Моя сумка слишком тяжёлая.
-die|Brille|очки|Ich brauche eine neue Brille.|Мне нужны новые очки.
-der|Regenschirm|зонт|Nimm bitte den Regenschirm mit.|Возьми, пожалуйста, зонт.
-der|Geldbeutel|кошелёк|Mein Geldbeutel liegt zu Hause.|Мой кошелёк лежит дома.
-das|Handtuch|полотенце|Das Handtuch ist nass.|Полотенце мокрое.
-die|Seife|мыло|Hast du noch Seife?|У тебя ещё есть мыло?
-die|Zahnbürste|зубная щётка|Vergiss deine Zahnbürste nicht.|Не забудь свою зубную щётку.
-die|Kerze|свеча|Die Kerze brennt auf dem Tisch.|Свеча горит на столе.
-die|Schere|ножницы|Ich brauche eine Schere.|Мне нужны ножницы.
-# Техника
-der|Drucker|принтер|Der Drucker hat kein Papier.|В принтере нет бумаги.
-die|Kamera|камера|Die Kamera ist neu.|Камера новая.
-die|Batterie|батарейка|Die Batterie ist schon wieder leer.|Батарейка уже снова села.
-das|Kabel|кабель|Ich suche ein Kabel für mein Handy.|Я ищу кабель для моего телефона.
-der|Bildschirm|экран|Der Bildschirm ist sehr hell.|Экран очень яркий.
-die|Tastatur|клавиатура|Die Tastatur ist kaputt.|Клавиатура сломана.
-das|Werkzeug|инструмент|Mein Vater hat gutes Werkzeug.|У моего отца хороший инструмент.
-der|Hammer|молоток|Gib mir bitte den Hammer.|Дай мне, пожалуйста, молоток.
-die|Maschine|машина, аппарат|Die Maschine läuft nicht mehr.|Машина больше не работает.
-das|Licht|свет|Mach bitte das Licht an.|Включи, пожалуйста, свет.
-# Учреждения
-das|Amt|ведомство, учреждение|Das Amt ist nur vormittags geöffnet.|Учреждение открыто только до обеда.
-das|Formular|бланк, форма|Bitte füllen Sie das Formular aus.|Пожалуйста, заполните бланк.
-der|Antrag|заявление|Ich muss einen Antrag stellen.|Мне нужно подать заявление.
-der|Vertrag|договор|Der Vertrag läuft ein Jahr.|Договор действует один год.
-die|Miete|арендная плата|Die Miete ist sehr hoch.|Арендная плата очень высокая.
-die|Versicherung|страховка|Ich habe eine Versicherung für mein Auto.|У меня есть страховка на машину.
-die|Polizei|полиция|Die Polizei kommt sofort.|Полиция приедет сразу.
-der|Ausweis|удостоверение личности|Haben Sie Ihren Ausweis dabei?|У вас с собой удостоверение личности?
-die|Unterschrift|подпись|Hier fehlt noch Ihre Unterschrift.|Здесь ещё не хватает вашей подписи.
-die|Regel|правило|Das ist eine wichtige Regel.|Это важное правило.
-# Праздники и культура
-das|Fest|праздник|Das Fest beginnt am Abend.|Праздник начинается вечером.
-das|Geschenk|подарок|Das Geschenk ist für dich.|Подарок для тебя.
-die|Einladung|приглашение|Danke für die Einladung.|Спасибо за приглашение.
-die|Hochzeit|свадьба|Die Hochzeit ist im Mai.|Свадьба в мае.
-das|Weihnachten|Рождество|Zu Weihnachten besuchen wir meine Eltern.|На Рождество мы навещаем моих родителей.
-die|Tradition|традиция|Das ist bei uns eine alte Tradition.|У нас это старая традиция.
-das|Museum|музей|Das Museum ist montags geschlossen.|Музей закрыт по понедельникам.
-das|Theater|театр|Wir gehen heute ins Theater.|Сегодня мы идём в театр.
-das|Bild|картина, изображение|An der Wand hängt ein großes Bild.|На стене висит большая картина.
-der|Gruß|привет|Ich schicke dir einen herzlichen Gruß.|Я посылаю тебе сердечный привет.
-# Язык и общение
-der|Grund|причина|Was ist der Grund dafür?|В чём причина этого?
-das|Beispiel|пример|Gib mir bitte ein Beispiel.|Приведи мне, пожалуйста, пример.
-die|Frage|вопрос|Ich habe eine Frage.|У меня есть вопрос.
-die|Antwort|ответ|Die Antwort ist richtig.|Ответ правильный.
-die|Sprache|язык|Deutsch ist eine schöne Sprache.|Немецкий — красивый язык.
-das|Wort|слово|Dieses Wort kenne ich nicht.|Это слово я не знаю.
-der|Satz|предложение|Bitte schreibe einen Satz.|Пожалуйста, напиши предложение.
-die|Information|информация|Ich brauche mehr Information.|Мне нужно больше информации.
-der|Unterschied|разница|Was ist der Unterschied?|В чём разница?
-die|Erfahrung|опыт|Ich habe viel Erfahrung.|У меня большой опыт.
+der|Nachbar|сосед|Unser Nachbar ist sehr nett.|Наш сосед очень приятный.
+der|Gast|гость|Heute Abend kommt ein Gast zu uns.|Сегодня вечером к нам придёт гость.
+der|Bekannte|знакомый|Der Bekannte meiner Schwester wohnt in Köln.|Знакомый моей сестры живёт в Кёльне.
+der|Freund|друг|Mein bester Freund wohnt in Wien.|Мой лучший друг живёт в Вене.
+die|Verwandte|родственница|Meine Verwandte kommt zu Besuch.|Моя родственница приезжает в гости.
+die|Familie|семья|Meine Familie ist nicht groß.|Моя семья небольшая.
+# Семья и эмоции
+die|Ehe|брак|Ihre Ehe ist sehr glücklich.|Их брак очень счастливый.
+die|Kindheit|детство|Meine Kindheit war sehr schön.|Моё детство было очень счастливым.
+die|Jugend|молодёжь|Die Jugend trifft sich im Park.|Молодёжь встречается в парке.
+das|Alter|возраст|Im Alter von zehn Jahren lernt man schnell.|В возрасте десяти лет учатся быстро.
+der|Charakter|характер|Sie hat einen starken Charakter.|У неё сильный характер.
+die|Eigenschaft|качество, черта|Geduld ist eine gute Eigenschaft.|Терпение — хорошее качество.
+die|Stimmung|настроение|Die Stimmung auf der Party ist super.|Настроение на вечеринке супер.
+die|Freude|радость|Die Kinder haben viel Freude.|У детей много радости.
+die|Angst|страх|Ich habe keine Angst vor Hunden.|Я не боюсь собак.
+die|Sorge|забота, тревога|Die Sorge um die Kinder ist groß.|Тревога за детей велика.
+# Чувства и качества
+die|Hoffnung|надежда|Wir haben noch Hoffnung.|У нас ещё есть надежда.
+die|Ruhe|спокойствие|Am Abend brauche ich Ruhe.|Вечером мне нужно спокойствие.
+der|Stress|стресс|Im Job habe ich viel Stress.|На работе у меня много стресса.
+der|Ärger|злость, досада|Mein Ärger ist schnell vorbei.|Моя злость быстро проходит.
+die|Geduld|терпение|Mit Kindern braucht man viel Geduld.|С детьми нужно много терпения.
+der|Mut|смелость|Du hast sehr viel Mut.|У тебя очень много смелости.
+der|Respekt|уважение|Man muss alte Menschen mit Respekt behandeln.|К пожилым людям нужно относиться с уважением.
+das|Vertrauen|доверие|Ich habe großes Vertrauen zu ihr.|У меня большое доверие к ней.
+die|Freundlichkeit|дружелюбие|Seine Freundlichkeit gefällt mir.|Мне нравится его дружелюбие.
+die|Höflichkeit|вежливость|Höflichkeit ist im Alltag wichtig.|Вежливость важна в повседневной жизни.
+# Поддержка
+verb|vertrauen|доверять|Du kannst mir vertrauen.|Ты можешь мне доверять.
+verb|misstrauen|не доверять|Ich will niemandem misstrauen.|Я не хочу никому не доверять.
+verb|unterstützen|поддерживать|Meine Eltern wollen mich unterstützen.|Мои родители хотят меня поддерживать.
+verb|helfen|помогать|Kannst du mir bitte helfen?|Можешь мне, пожалуйста, помочь?
+verb|schützen|защищать|Der Helm soll dich schützen.|Шлем должен тебя защищать.
+verb|warnen|предупреждать|Ich muss dich vor dem Hund warnen.|Я должен предупредить тебя о собаке.
+verb|trösten|утешать|Sie will ihren Sohn trösten.|Она хочет утешить своего сына.
+verb|loben|хвалить|Der Lehrer will die Schüler loben.|Учитель хочет похвалить учеников.
+verb|kritisieren|критиковать|Man darf nicht alles kritisieren.|Нельзя всё критиковать.
+verb|streiten|спорить|Wir wollen nicht mehr streiten.|Мы больше не хотим спорить.
+# Отношения
+verb|versöhnen|мирить|Wir wollen die beiden Freunde versöhnen.|Мы хотим помирить двух друзей.
+verb|sich kümmern|заботиться|Ich muss mich um die Kinder kümmern.|Мне нужно заботиться о детях.
+verb|sich freuen|радоваться|Ich werde mich sehr über deinen Besuch freuen.|Я очень обрадуюсь твоему визиту.
+verb|sich ärgern|злиться|Du sollst dich nicht über Kleinigkeiten ärgern.|Не стоит злиться из-за мелочей.
+verb|sich Sorgen machen|беспокоиться|Du musst dir keine Sorgen machen.|Тебе не нужно беспокоиться.
+verb|sich fühlen|чувствовать себя|Ich möchte mich hier wie zu Hause fühlen.|Я хочу чувствовать себя здесь как дома.
+verb|sich verhalten|вести себя|Wie soll man sich im Notfall verhalten?|Как нужно вести себя в экстренной ситуации?
+verb|sich gewöhnen|привыкать|Ich muss mich an das Wetter gewöhnen.|Мне нужно привыкнуть к погоде.
+verb|sich interessieren|интересоваться|Ich will mich mehr für Politik interessieren.|Я хочу больше интересоваться политикой.
+verb|sich entwickeln|развиваться|Das Kind soll sich gut entwickeln.|Ребёнок должен хорошо развиваться.
+# Прилагательные
+adj|wichtig|важный|Das ist heute sehr wichtig.|Это сегодня очень важно.
+adj|nötig|нужный|Eine Anmeldung ist nicht nötig.|Регистрация не нужна.
+adj|möglich|возможный|Ist das heute noch möglich?|Это ещё возможно сегодня?
+adj|typisch|типичный|Das ist ein typisches Gericht aus Bayern.|Это типичное блюдо из Баварии.
+adj|deutlich|чёткий, явный|Bitte sprich ein bisschen deutlicher.|Пожалуйста, говори немного чётче.
+adj|genau|точный|Ich weiß es leider nicht genau.|К сожалению, я не знаю точно.
+adj|ähnlich|похожий|Die beiden Brüder sehen sich ähnlich.|Два брата похожи друг на друга.
+adj|unterschiedlich|разный|Wir haben unterschiedliche Meinungen.|У нас разные мнения.
+adj|bekannt|известный|Dieser Sänger ist sehr bekannt.|Этот певец очень известен.
+adj|fremd|чужой, незнакомый|In einer fremden Stadt ist alles neu.|В чужом городе всё ново.
+# Описание
+adj|sicher|надёжный, уверенный|Dieses Auto ist sehr sicher.|Эта машина очень надёжная.
+adj|gefährlich|опасный|Die Straße ist nachts gefährlich.|Ночью эта улица опасна.
+adj|nützlich|полезный|Das Wörterbuch ist sehr nützlich.|Словарь очень полезен.
+adj|schädlich|вредный|Rauchen ist schädlich für die Gesundheit.|Курение вредно для здоровья.
+adj|erfolgreich|успешный|Sie ist eine erfolgreiche Ärztin.|Она успешный врач.
+adj|schwierig|сложный|Die Aufgabe ist ziemlich schwierig.|Задание довольно сложное.
+adj|einfach|простой|Das Rezept ist ganz einfach.|Рецепт очень простой.
+adj|schnell|быстрый|Der Zug fährt sehr schnell.|Поезд едет очень быстро.
+adj|langsam|медленный|Bitte sprechen Sie etwas langsamer.|Пожалуйста, говорите немного медленнее.
+adv|sofort|сразу|Ich komme sofort zu dir.|Я сразу к тебе приду.
+# Наречия
+adv|bald|скоро|Wir sehen uns bald wieder.|Мы скоро снова увидимся.
+adv|bisher|до сих пор|Bisher habe ich keine Probleme gehabt.|До сих пор у меня не было проблем.
+adv|bereits|уже|Ich habe die Aufgabe bereits gemacht.|Я уже сделал это задание.
+adv|noch|ещё|Ich habe noch keine Antwort bekommen.|Я ещё не получил ответа.
+adv|kaum|едва|Ich habe heute kaum Zeit.|Сегодня у меня почти нет времени.
+adv|fast|почти|Der Kuchen ist fast fertig.|Пирог почти готов.
+adv|etwa|примерно|Der Weg dauert etwa zehn Minuten.|Дорога занимает примерно десять минут.
+adv|überhaupt|вообще|Ich habe überhaupt keine Zeit.|У меня вообще нет времени.
+adv|zumindest|по крайней мере|Ruf mich zumindest kurz an.|Позвони мне хотя бы ненадолго.
+adv|außerdem|кроме того|Außerdem habe ich keinen Hunger.|Кроме того, я не голоден.
+# Связки
+adv|deshalb|поэтому|Es regnet, deshalb bleiben wir zu Hause.|Идёт дождь, поэтому мы остаёмся дома.
+adv|trotzdem|несмотря на это|Ich bin müde, aber ich gehe trotzdem arbeiten.|Я устал, но всё равно иду на работу.
+adv|allerdings|правда, однако|Das Hotel ist schön, allerdings ist es teuer.|Отель красивый, однако он дорогой.
+adv|nämlich|а именно|Ich kann nicht kommen, ich bin nämlich krank.|Я не могу прийти, я ведь болен.
+adv|eigentlich|вообще-то, на самом деле|Eigentlich wollte ich heute früh schlafen gehen.|Вообще-то я хотел сегодня лечь пораньше.
+adv|vermutlich|вероятно|Er kommt vermutlich etwas später.|Он, вероятно, придёт чуть позже.
+adv|wahrscheinlich|вероятно|Morgen regnet es wahrscheinlich.|Завтра, вероятно, будет дождь.
+adv|tatsächlich|действительно|Das ist tatsächlich passiert.|Это действительно произошло.
+adv|zufällig|случайно|Ich habe sie zufällig im Park getroffen.|Я случайно встретил её в парке.
+adv|absichtlich|специально|Er hat das nicht absichtlich gemacht.|Он сделал это не специально.
+# Оценки
+adj|gemeinsam|совместно|Wir kochen heute gemeinsam.|Сегодня мы готовим вместе.
+adj|einzeln|по отдельности|Die Schüler kommen einzeln in den Raum.|Ученики заходят в комнату по одному.
+adj|öffentlich|общественный|Der Bus ist ein öffentliches Verkehrsmittel.|Автобус — общественный транспорт.
+adj|privat|личный|Das ist eine private Frage.|Это личный вопрос.
+adj|kostenlos|бесплатный|Der Eintritt ist heute kostenlos.|Вход сегодня бесплатный.
+adj|wertvoll|ценный|Dieser Ring ist sehr wertvoll.|Это кольцо очень ценное.
+adj|modern|современный|Das Hotel ist neu und modern.|Отель новый и современный.
+adj|traditionell|традиционный|Wir essen traditionell Fisch zu Weihnachten.|На Рождество мы по традиции едим рыбу.
+adj|vernünftig|разумный|Das ist eine vernünftige Idee.|Это разумная идея.
+adj|zufrieden|довольный|Ich bin mit dem Ergebnis zufrieden.|Я доволен результатом.

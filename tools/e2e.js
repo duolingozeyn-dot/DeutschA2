@@ -48,7 +48,7 @@ function check(name, cond, extra) {
       const all = []; LEVELS.forEach(L => L.words.forEach(w => all.push(w)));
       let right;
       if (prompt.startsWith('Какой артикль')) right = all.find(w => w.w === big.replace('___ ', '')).a;
-      else right = all.find(w => w.w === big.split(' ').slice(1).join(' ')).ru;
+      else right = all.find(w => w.w === big || w.w === big.split(' ').slice(1).join(' ')).ru;
       return { opts, right };
     });
     const target = correct ? info.right : info.opts.find(o => o !== info.right);
@@ -58,17 +58,18 @@ function check(name, cond, extra) {
 
   // 3. тест: одна ошибка = провал, 20 вопросов
   await page.locator('button:has-text("Выучил")').click();
-  check('test has 20 questions', (await page.locator('.progress span').first().textContent()).includes('из 20'));
+  const NQ = await page.evaluate(() => LEVELS[0].words.length + LEVELS[0].words.filter(w => ['der','die','das'].includes(w.a)).length);
+  check('test has 18 questions (10 tr + 8 nouns)', NQ === 18 && (await page.locator('.progress span').first().textContent()).includes('из 18'));
   await answerQuestion(false);
-  for (let i = 0; i < 19; i++) await answerQuestion(true);
+  for (let i = 0; i < NQ - 1; i++) await answerQuestion(true);
   check('failed with a single mistake', (await page.locator('.result .ns').textContent()) === 'Есть ошибки');
-  check('score 19/20', (await page.locator('.score').textContent()) === '19 / 20');
+  check('score 17/18', (await page.locator('.score').textContent()) === '17 / 18');
   check('missed word listed', (await page.locator('.mw').count()) === 1);
   check('not passed after fail', !(await state()).passed['1']);
   await page.screenshot({ path: '/tmp/p_fail.png' });
   await page.locator('button:has-text("Пройти тест ещё раз")').click();
   await page.screenshot({ path: '/tmp/p_test.png' });
-  for (let i = 0; i < 20; i++) await answerQuestion(true);
+  for (let i = 0; i < NQ; i++) await answerQuestion(true);
   check('passed with zero errors', (await page.locator('.result .ns').textContent()) === 'День пройден');
   check('passed saved', (await state()).passed['1'] === true);
   check('words learned after pass', Object.keys((await state()).learned).length === 10);
@@ -150,7 +151,7 @@ function check(name, cond, extra) {
   await page.evaluate(() => localStorage.setItem('deutscha2_v1', JSON.stringify({ start: '2020-01-01', studied: { 1: true, 2: true }, passed: { 1: true }, streak: 0, best: 5 })));
   await page.reload();
   st = await state();
-  check('migration studied -> learned', Object.keys(st.learned).length === 20 && !st.studied && st.best === 5, Object.keys(st.learned).length);
+  check('old progress reset for new word set', Object.keys(st.learned).length === 0 && st.v === 2 && st.best === 0, st);
 
   // 9. планшет, альбомная ориентация
   const tab2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });

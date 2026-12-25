@@ -1,880 +1,770 @@
 const LEVELS = [
  {
-  "title": "Семья",
+  "title": "Опыт и решения",
   "words": [
    {
-    "a": "der",
-    "w": "Vater",
-    "ru": "отец",
-    "s": "Mein Vater arbeitet in einer Bank.",
-    "sr": "Мой отец работает в банке."
+    "a": "die",
+    "w": "Erfahrung",
+    "ru": "опыт",
+    "s": "Ich habe viel Erfahrung mit Kindern.",
+    "sr": "У меня много опыта работы с детьми."
    },
    {
     "a": "die",
-    "w": "Mutter",
-    "ru": "мать",
-    "s": "Meine Mutter kocht jeden Abend.",
-    "sr": "Моя мама готовит каждый вечер."
-   },
-   {
-    "a": "der",
-    "w": "Bruder",
-    "ru": "брат",
-    "s": "Mein Bruder spielt gern Fußball.",
-    "sr": "Мой брат любит играть в футбол."
+    "w": "Entscheidung",
+    "ru": "решение",
+    "s": "Das ist eine schwere Entscheidung.",
+    "sr": "Это тяжёлое решение."
    },
    {
     "a": "die",
-    "w": "Schwester",
-    "ru": "сестра",
-    "s": "Meine Schwester wohnt in Berlin.",
-    "sr": "Моя сестра живёт в Берлине."
-   },
-   {
-    "a": "das",
-    "w": "Kind",
-    "ru": "ребёнок",
-    "s": "Das Kind spielt im Garten.",
-    "sr": "Ребёнок играет в саду."
-   },
-   {
-    "a": "der",
-    "w": "Sohn",
-    "ru": "сын",
-    "s": "Ihr Sohn geht schon zur Schule.",
-    "sr": "Её сын уже ходит в школу."
+    "w": "Umgebung",
+    "ru": "окружение",
+    "s": "Die Umgebung der Stadt ist sehr schön.",
+    "sr": "Окрестности города очень красивы."
    },
    {
     "a": "die",
-    "w": "Tochter",
-    "ru": "дочь",
-    "s": "Seine Tochter ist fünf Jahre alt.",
-    "sr": "Его дочери пять лет."
+    "w": "Möglichkeit",
+    "ru": "возможность",
+    "s": "Ich habe heute keine Möglichkeit zu kommen.",
+    "sr": "Сегодня у меня нет возможности прийти."
    },
    {
     "a": "die",
-    "w": "Oma",
-    "ru": "бабушка",
-    "s": "Meine Oma backt sehr gute Kuchen.",
-    "sr": "Моя бабушка печёт очень вкусные пироги."
+    "w": "Meinung",
+    "ru": "мнение",
+    "s": "Was ist deine Meinung dazu?",
+    "sr": "Какое у тебя мнение об этом?"
    },
    {
     "a": "der",
-    "w": "Opa",
-    "ru": "дедушка",
-    "s": "Mein Opa liest jeden Tag die Zeitung.",
-    "sr": "Мой дедушка каждый день читает газету."
+    "w": "Vorschlag",
+    "ru": "предложение",
+    "s": "Ich habe einen guten Vorschlag für dich.",
+    "sr": "У меня есть хорошее предложение для тебя."
    },
    {
     "a": "der",
-    "w": "Onkel",
-    "ru": "дядя",
-    "s": "Mein Onkel besucht uns am Sonntag.",
-    "sr": "Мой дядя навещает нас в воскресенье."
+    "w": "Grund",
+    "ru": "причина",
+    "s": "Was ist der Grund für deine Frage?",
+    "sr": "В чём причина твоего вопроса?"
+   },
+   {
+    "a": "der",
+    "w": "Erfolg",
+    "ru": "успех",
+    "s": "Viel Erfolg bei der Prüfung!",
+    "sr": "Успехов на экзамене!"
+   },
+   {
+    "a": "verb",
+    "w": "vergleichen",
+    "ru": "сравнивать",
+    "s": "Ich möchte die Preise vergleichen.",
+    "sr": "Я хочу сравнить цены."
+   },
+   {
+    "a": "verb",
+    "w": "sich erinnern",
+    "ru": "вспоминать",
+    "s": "Ich kann mich nicht an seinen Namen erinnern.",
+    "sr": "Я не могу вспомнить его имя."
    }
   ]
  },
  {
-  "title": "Люди",
+  "title": "Задачи и помощь",
   "words": [
    {
     "a": "die",
-    "w": "Tante",
-    "ru": "тётя",
-    "s": "Meine Tante ist Lehrerin.",
-    "sr": "Моя тётя — учительница."
-   },
-   {
-    "a": "der",
-    "w": "Freund",
-    "ru": "друг",
-    "s": "Mein Freund kommt heute Abend.",
-    "sr": "Мой друг придёт сегодня вечером."
+    "w": "Lösung",
+    "ru": "решение (задачи)",
+    "s": "Wir suchen eine Lösung für das Problem.",
+    "sr": "Мы ищем решение этой проблемы."
    },
    {
     "a": "die",
-    "w": "Freundin",
-    "ru": "подруга",
-    "s": "Meine Freundin spricht gut Deutsch.",
-    "sr": "Моя подруга хорошо говорит по-немецки."
-   },
-   {
-    "a": "der",
-    "w": "Nachbar",
-    "ru": "сосед",
-    "s": "Unser Nachbar ist sehr freundlich.",
-    "sr": "Наш сосед очень дружелюбный."
-   },
-   {
-    "a": "der",
-    "w": "Gast",
-    "ru": "гость",
-    "s": "Der Gast bestellt einen Kaffee.",
-    "sr": "Гость заказывает кофе."
-   },
-   {
-    "a": "das",
-    "w": "Baby",
-    "ru": "младенец",
-    "s": "Das Baby schläft im Bett.",
-    "sr": "Малыш спит в кроватке."
-   },
-   {
-    "a": "der",
-    "w": "Mann",
-    "ru": "мужчина",
-    "s": "Der Mann wartet an der Haltestelle.",
-    "sr": "Мужчина ждёт на остановке."
+    "w": "Aufgabe",
+    "ru": "задание",
+    "s": "Die Aufgabe ist nicht sehr schwer.",
+    "sr": "Задание не очень сложное."
    },
    {
     "a": "die",
-    "w": "Frau",
-    "ru": "женщина",
-    "s": "Die Frau liest ein Buch.",
-    "sr": "Женщина читает книгу."
+    "w": "Hilfe",
+    "ru": "помощь",
+    "s": "Danke für deine Hilfe!",
+    "sr": "Спасибо за твою помощь!"
+   },
+   {
+    "a": "die",
+    "w": "Nachricht",
+    "ru": "сообщение",
+    "s": "Ich habe eine Nachricht von Anna bekommen.",
+    "sr": "Я получил сообщение от Анны."
    },
    {
     "a": "der",
-    "w": "Junge",
-    "ru": "мальчик",
-    "s": "Der Junge trägt eine rote Mütze.",
-    "sr": "Мальчик носит красную шапку."
+    "w": "Fehler",
+    "ru": "ошибка",
+    "s": "In deinem Text ist ein Fehler.",
+    "sr": "В твоём тексте есть ошибка."
+   },
+   {
+    "a": "der",
+    "w": "Auftrag",
+    "ru": "заказ, поручение",
+    "s": "Die Firma hat einen neuen Auftrag.",
+    "sr": "У фирмы новый заказ."
    },
    {
     "a": "das",
-    "w": "Mädchen",
-    "ru": "девочка",
-    "s": "Das Mädchen malt ein Bild.",
-    "sr": "Девочка рисует картину."
+    "w": "Gefühl",
+    "ru": "чувство",
+    "s": "Ich habe ein gutes Gefühl.",
+    "sr": "У меня хорошее ощущение."
+   },
+   {
+    "a": "das",
+    "w": "Ziel",
+    "ru": "цель",
+    "s": "Mein Ziel ist ein guter Job.",
+    "sr": "Моя цель — хорошая работа."
+   },
+   {
+    "a": "verb",
+    "w": "erklären",
+    "ru": "объяснять",
+    "s": "Kannst du mir das bitte erklären?",
+    "sr": "Можешь мне это объяснить?"
+   },
+   {
+    "a": "verb",
+    "w": "entscheiden",
+    "ru": "решать",
+    "s": "Wir müssen bis morgen entscheiden.",
+    "sr": "Мы должны решить до завтра."
    }
   ]
  },
  {
-  "title": "Жильё",
+  "title": "Намерения и ответы",
   "words": [
    {
-    "a": "das",
-    "w": "Haus",
-    "ru": "дом",
-    "s": "Wir haben ein kleines Haus am Rand der Stadt.",
-    "sr": "У нас маленький дом на окраине города."
+    "a": "die",
+    "w": "Absicht",
+    "ru": "намерение",
+    "s": "Das war keine böse Absicht.",
+    "sr": "Это было без злого умысла."
    },
    {
     "a": "die",
-    "w": "Wohnung",
-    "ru": "квартира",
-    "s": "Die Wohnung hat drei Zimmer.",
-    "sr": "В квартире три комнаты."
-   },
-   {
-    "a": "das",
-    "w": "Zimmer",
-    "ru": "комната",
-    "s": "Mein Zimmer ist nicht sehr groß.",
-    "sr": "Моя комната не очень большая."
+    "w": "Antwort",
+    "ru": "ответ",
+    "s": "Ich warte auf deine Antwort.",
+    "sr": "Я жду твоего ответа."
    },
    {
     "a": "die",
-    "w": "Küche",
-    "ru": "кухня",
-    "s": "In der Küche steht ein neuer Herd.",
-    "sr": "На кухне стоит новая плита."
-   },
-   {
-    "a": "das",
-    "w": "Bad",
-    "ru": "ванная",
-    "s": "Das Bad ist neben dem Schlafzimmer.",
-    "sr": "Ванная рядом со спальней."
-   },
-   {
-    "a": "das",
-    "w": "Schlafzimmer",
-    "ru": "спальня",
-    "s": "Das Schlafzimmer ist ruhig und dunkel.",
-    "sr": "Спальня тихая и тёмная."
-   },
-   {
-    "a": "das",
-    "w": "Wohnzimmer",
-    "ru": "гостиная",
-    "s": "Wir sehen im Wohnzimmer fern.",
-    "sr": "Мы смотрим телевизор в гостиной."
+    "w": "Anfrage",
+    "ru": "запрос",
+    "s": "Wir haben Ihre Anfrage bekommen.",
+    "sr": "Мы получили ваш запрос."
    },
    {
     "a": "der",
-    "w": "Balkon",
-    "ru": "балкон",
-    "s": "Auf dem Balkon wachsen Blumen.",
-    "sr": "На балконе растут цветы."
-   },
-   {
-    "a": "der",
-    "w": "Garten",
-    "ru": "сад",
-    "s": "Der Garten ist im Sommer wunderschön.",
-    "sr": "Сад летом прекрасен."
+    "w": "Anspruch",
+    "ru": "притязание, право",
+    "s": "Jeder Mitarbeiter hat Anspruch auf Urlaub.",
+    "sr": "Каждый сотрудник имеет право на отпуск."
    },
    {
     "a": "die",
-    "w": "Tür",
-    "ru": "дверь",
-    "s": "Bitte mach die Tür zu.",
-    "sr": "Пожалуйста, закрой дверь."
+    "w": "Ausnahme",
+    "ru": "исключение",
+    "s": "Heute machen wir eine Ausnahme.",
+    "sr": "Сегодня мы сделаем исключение."
+   },
+   {
+    "a": "die",
+    "w": "Bedeutung",
+    "ru": "значение",
+    "s": "Was ist die Bedeutung dieses Wortes?",
+    "sr": "Какое значение у этого слова?"
+   },
+   {
+    "a": "die",
+    "w": "Bedingung",
+    "ru": "условие",
+    "s": "Eine Bedingung ist, dass du pünktlich bist.",
+    "sr": "Одно условие — чтобы ты был пунктуален."
+   },
+   {
+    "a": "die",
+    "w": "Behauptung",
+    "ru": "утверждение",
+    "s": "Diese Behauptung ist nicht richtig.",
+    "sr": "Это утверждение неверно."
+   },
+   {
+    "a": "der",
+    "w": "Beitrag",
+    "ru": "вклад, статья",
+    "s": "Ich habe einen interessanten Beitrag gelesen.",
+    "sr": "Я прочитал интересную статью."
+   },
+   {
+    "a": "die",
+    "w": "Beratung",
+    "ru": "консультация",
+    "s": "Die Beratung ist heute kostenlos.",
+    "sr": "Консультация сегодня бесплатна."
    }
   ]
  },
  {
-  "title": "Мебель",
+  "title": "Отчёты и отношения",
   "words": [
    {
     "a": "der",
-    "w": "Tisch",
-    "ru": "стол",
-    "s": "Der Tisch steht in der Mitte.",
-    "sr": "Стол стоит посередине."
-   },
-   {
-    "a": "der",
-    "w": "Stuhl",
-    "ru": "стул",
-    "s": "Dieser Stuhl ist sehr bequem.",
-    "sr": "Этот стул очень удобный."
-   },
-   {
-    "a": "das",
-    "w": "Bett",
-    "ru": "кровать",
-    "s": "Mein Bett ist zu klein.",
-    "sr": "Моя кровать слишком маленькая."
-   },
-   {
-    "a": "der",
-    "w": "Schrank",
-    "ru": "шкаф",
-    "s": "Die Jacke hängt im Schrank.",
-    "sr": "Куртка висит в шкафу."
-   },
-   {
-    "a": "das",
-    "w": "Sofa",
-    "ru": "диван",
-    "s": "Die Katze schläft auf dem Sofa.",
-    "sr": "Кошка спит на диване."
+    "w": "Bericht",
+    "ru": "отчёт",
+    "s": "Ich schreibe heute den Bericht.",
+    "sr": "Сегодня я пишу отчёт."
    },
    {
     "a": "die",
-    "w": "Lampe",
-    "ru": "лампа",
-    "s": "Die Lampe ist kaputt.",
-    "sr": "Лампа сломана."
+    "w": "Beschwerde",
+    "ru": "жалоба",
+    "s": "Er hat eine Beschwerde geschrieben.",
+    "sr": "Он написал жалобу."
    },
    {
-    "a": "das",
-    "w": "Regal",
-    "ru": "полка",
-    "s": "Im Regal stehen viele Bücher.",
-    "sr": "На полке стоит много книг."
+    "a": "die",
+    "w": "Beziehung",
+    "ru": "отношение, связь",
+    "s": "Wir haben eine gute Beziehung zu den Nachbarn.",
+    "sr": "У нас хорошие отношения с соседями."
    },
    {
-    "a": "der",
-    "w": "Teppich",
-    "ru": "ковёр",
-    "s": "Der Teppich ist weich und warm.",
-    "sr": "Ковёр мягкий и тёплый."
-   },
-   {
-    "a": "das",
-    "w": "Fenster",
-    "ru": "окно",
-    "s": "Mach bitte das Fenster auf.",
-    "sr": "Открой, пожалуйста, окно."
+    "a": "die",
+    "w": "Bitte",
+    "ru": "просьба",
+    "s": "Ich habe eine Bitte an dich.",
+    "sr": "У меня к тебе просьба."
    },
    {
     "a": "der",
-    "w": "Spiegel",
-    "ru": "зеркало",
-    "s": "Im Bad hängt ein großer Spiegel.",
-    "sr": "В ванной висит большое зеркало."
+    "w": "Eindruck",
+    "ru": "впечатление",
+    "s": "Du hast einen guten Eindruck gemacht.",
+    "sr": "Ты произвёл хорошее впечатление."
+   },
+   {
+    "a": "der",
+    "w": "Einfluss",
+    "ru": "влияние",
+    "s": "Das Wetter hat Einfluss auf meine Stimmung.",
+    "sr": "Погода влияет на моё настроение."
+   },
+   {
+    "a": "die",
+    "w": "Einladung",
+    "ru": "приглашение",
+    "s": "Danke für die Einladung zur Party!",
+    "sr": "Спасибо за приглашение на вечеринку!"
+   },
+   {
+    "a": "die",
+    "w": "Einstellung",
+    "ru": "отношение, установка",
+    "s": "Seine Einstellung zur Arbeit ist sehr positiv.",
+    "sr": "У него очень позитивное отношение к работе."
+   },
+   {
+    "a": "die",
+    "w": "Entschuldigung",
+    "ru": "извинение",
+    "s": "Bitte nimm meine Entschuldigung an.",
+    "sr": "Пожалуйста, прими моё извинение."
+   },
+   {
+    "a": "die",
+    "w": "Entwicklung",
+    "ru": "развитие",
+    "s": "Die Entwicklung der Stadt geht schnell.",
+    "sr": "Развитие города идёт быстро."
    }
   ]
  },
  {
-  "title": "Кухня",
+  "title": "Результаты и мысли",
   "words": [
    {
-    "a": "der",
-    "w": "Kühlschrank",
-    "ru": "холодильник",
-    "s": "Die Milch steht im Kühlschrank.",
-    "sr": "Молоко стоит в холодильнике."
+    "a": "das",
+    "w": "Ergebnis",
+    "ru": "результат",
+    "s": "Das Ergebnis kommt erst morgen.",
+    "sr": "Результат будет только завтра."
+   },
+   {
+    "a": "die",
+    "w": "Erlaubnis",
+    "ru": "разрешение",
+    "s": "Ohne Erlaubnis darfst du hier nicht parken.",
+    "sr": "Без разрешения здесь нельзя парковаться."
+   },
+   {
+    "a": "die",
+    "w": "Erwartung",
+    "ru": "ожидание",
+    "s": "Meine Erwartungen sind nicht hoch.",
+    "sr": "Мои ожидания невысоки."
+   },
+   {
+    "a": "die",
+    "w": "Fähigkeit",
+    "ru": "способность",
+    "s": "Er hat die Fähigkeit, schnell zu lernen.",
+    "sr": "У него есть способность быстро учиться."
+   },
+   {
+    "a": "die",
+    "w": "Forderung",
+    "ru": "требование",
+    "s": "Die Forderung der Kunden ist klar.",
+    "sr": "Требование клиентов ясно."
+   },
+   {
+    "a": "die",
+    "w": "Frage",
+    "ru": "вопрос",
+    "s": "Darf ich eine Frage stellen?",
+    "sr": "Можно задать вопрос?"
    },
    {
     "a": "der",
-    "w": "Herd",
-    "ru": "плита",
-    "s": "Der Herd ist noch heiß.",
-    "sr": "Плита ещё горячая."
-   },
-   {
-    "a": "der",
-    "w": "Teller",
-    "ru": "тарелка",
-    "s": "Ich brauche noch einen Teller.",
-    "sr": "Мне нужна ещё одна тарелка."
+    "w": "Gedanke",
+    "ru": "мысль",
+    "s": "Das ist ein guter Gedanke.",
+    "sr": "Это хорошая мысль."
    },
    {
     "a": "das",
-    "w": "Glas",
-    "ru": "стакан",
-    "s": "Ich trinke ein Glas Wasser.",
-    "sr": "Я пью стакан воды."
+    "w": "Gespräch",
+    "ru": "разговор",
+    "s": "Das Gespräch dauert eine Stunde.",
+    "sr": "Разговор длится час."
+   },
+   {
+    "a": "die",
+    "w": "Gewohnheit",
+    "ru": "привычка",
+    "s": "Kaffee am Morgen ist eine alte Gewohnheit.",
+    "sr": "Кофе по утрам — старая привычка."
    },
    {
     "a": "der",
-    "w": "Löffel",
-    "ru": "ложка",
-    "s": "Er isst die Suppe mit einem Löffel.",
-    "sr": "Он ест суп ложкой."
-   },
-   {
-    "a": "das",
-    "w": "Messer",
-    "ru": "нож",
-    "s": "Das Messer ist sehr scharf.",
-    "sr": "Нож очень острый."
-   },
-   {
-    "a": "die",
-    "w": "Gabel",
-    "ru": "вилка",
-    "s": "Hast du eine Gabel für mich?",
-    "sr": "У тебя есть для меня вилка?"
-   },
-   {
-    "a": "die",
-    "w": "Tasse",
-    "ru": "чашка",
-    "s": "Möchtest du eine Tasse Tee?",
-    "sr": "Хочешь чашку чая?"
-   },
-   {
-    "a": "die",
-    "w": "Flasche",
-    "ru": "бутылка",
-    "s": "Die Flasche ist leer.",
-    "sr": "Бутылка пуста."
-   },
-   {
-    "a": "der",
-    "w": "Topf",
-    "ru": "кастрюля",
-    "s": "Im Topf kocht das Wasser.",
-    "sr": "В кастрюле кипит вода."
+    "w": "Hinweis",
+    "ru": "указание, подсказка",
+    "s": "Danke für den Hinweis!",
+    "sr": "Спасибо за подсказку!"
    }
   ]
  },
  {
-  "title": "Еда",
+  "title": "Учёба",
   "words": [
    {
-    "a": "das",
-    "w": "Brot",
-    "ru": "хлеб",
-    "s": "Ich kaufe jeden Morgen frisches Brot.",
-    "sr": "Я каждое утро покупаю свежий хлеб."
-   },
-   {
-    "a": "das",
-    "w": "Brötchen",
-    "ru": "булочка",
-    "s": "Zum Frühstück esse ich ein Brötchen.",
-    "sr": "На завтрак я ем булочку."
+    "a": "die",
+    "w": "Ausbildung",
+    "ru": "обучение",
+    "s": "Nach der Schule beginnt er eine Ausbildung.",
+    "sr": "После школы он начинает профессиональное обучение."
    },
    {
     "a": "die",
-    "w": "Butter",
-    "ru": "сливочное масло",
-    "s": "Die Butter liegt auf dem Tisch.",
-    "sr": "Масло лежит на столе."
+    "w": "Prüfung",
+    "ru": "экзамен",
+    "s": "Morgen habe ich eine wichtige Prüfung.",
+    "sr": "Завтра у меня важный экзамен."
    },
    {
     "a": "der",
-    "w": "Käse",
-    "ru": "сыр",
-    "s": "Der Käse schmeckt sehr gut.",
-    "sr": "Сыр очень вкусный."
+    "w": "Unterricht",
+    "ru": "урок",
+    "s": "Der Unterricht beginnt um acht Uhr.",
+    "sr": "Урок начинается в восемь часов."
    },
    {
     "a": "die",
-    "w": "Wurst",
-    "ru": "колбаса",
-    "s": "Ich esse keine Wurst.",
-    "sr": "Я не ем колбасу."
+    "w": "Vorlesung",
+    "ru": "лекция",
+    "s": "Die Vorlesung ist sehr interessant.",
+    "sr": "Лекция очень интересная."
+   },
+   {
+    "a": "die",
+    "w": "Kenntnis",
+    "ru": "знание",
+    "s": "Ich habe gute Kenntnisse in Mathe.",
+    "sr": "У меня хорошие знания по математике."
+   },
+   {
+    "a": "die",
+    "w": "Methode",
+    "ru": "метод",
+    "s": "Das ist eine einfache Methode.",
+    "sr": "Это простой метод."
+   },
+   {
+    "a": "die",
+    "w": "Note",
+    "ru": "оценка",
+    "s": "Ich habe eine gute Note bekommen.",
+    "sr": "Я получил хорошую оценку."
+   },
+   {
+    "a": "die",
+    "w": "Theorie",
+    "ru": "теория",
+    "s": "Die Theorie ist nicht schwer.",
+    "sr": "Теория нетрудная."
+   },
+   {
+    "a": "die",
+    "w": "Übung",
+    "ru": "упражнение",
+    "s": "Diese Übung ist für morgen.",
+    "sr": "Это упражнение на завтра."
    },
    {
     "a": "das",
-    "w": "Ei",
-    "ru": "яйцо",
-    "s": "Ich möchte ein Ei zum Frühstück.",
-    "sr": "Я хочу яйцо на завтрак."
-   },
-   {
-    "a": "der",
-    "w": "Reis",
-    "ru": "рис",
-    "s": "Heute gibt es Reis mit Gemüse.",
-    "sr": "Сегодня рис с овощами."
-   },
-   {
-    "a": "die",
-    "w": "Suppe",
-    "ru": "суп",
-    "s": "Die Suppe ist noch zu heiß.",
-    "sr": "Суп ещё слишком горячий."
-   },
-   {
-    "a": "der",
-    "w": "Salat",
-    "ru": "салат",
-    "s": "Zum Fisch gibt es einen Salat.",
-    "sr": "К рыбе подаётся салат."
-   },
-   {
-    "a": "der",
-    "w": "Kuchen",
-    "ru": "пирог, торт",
-    "s": "Der Kuchen war ein Geschenk.",
-    "sr": "Торт был подарком."
+    "w": "Wissen",
+    "ru": "знания",
+    "s": "Mein Wissen über Geschichte ist nicht groß.",
+    "sr": "Мои знания по истории невелики."
    }
   ]
  },
  {
-  "title": "Фрукты и овощи",
+  "title": "Медиа и тексты",
   "words": [
    {
     "a": "der",
-    "w": "Apfel",
-    "ru": "яблоко",
-    "s": "Ein Apfel am Tag ist gesund.",
-    "sr": "Яблоко в день — это полезно."
+    "w": "Artikel",
+    "ru": "статья, артикль",
+    "s": "Ich lese einen Artikel über Berlin.",
+    "sr": "Я читаю статью о Берлине."
    },
    {
     "a": "die",
-    "w": "Banane",
-    "ru": "банан",
-    "s": "Die Banane ist noch grün.",
-    "sr": "Банан ещё зелёный."
+    "w": "Reportage",
+    "ru": "репортаж",
+    "s": "Gestern habe ich eine Reportage im Fernsehen gesehen.",
+    "sr": "Вчера я посмотрел по телевизору репортаж."
+   },
+   {
+    "a": "das",
+    "w": "Buch",
+    "ru": "книга",
+    "s": "Dieses Buch ist sehr spannend.",
+    "sr": "Эта книга очень захватывающая."
    },
    {
     "a": "die",
-    "w": "Orange",
-    "ru": "апельсин",
-    "s": "Die Orange ist süß und saftig.",
-    "sr": "Апельсин сладкий и сочный."
+    "w": "Datei",
+    "ru": "файл",
+    "s": "Ich schicke dir die Datei per E-Mail.",
+    "sr": "Я пришлю тебе файл по почте."
    },
    {
     "a": "die",
-    "w": "Tomate",
-    "ru": "помидор",
-    "s": "Für den Salat brauche ich eine Tomate.",
-    "sr": "Для салата мне нужен помидор."
+    "w": "Folge",
+    "ru": "серия, последствие",
+    "s": "Heute sehe ich die neue Folge.",
+    "sr": "Сегодня я смотрю новую серию."
    },
    {
     "a": "die",
-    "w": "Kartoffel",
-    "ru": "картофель",
-    "s": "Die Kartoffel muss noch zehn Minuten kochen.",
-    "sr": "Картофелину нужно варить ещё десять минут."
+    "w": "Geschichte",
+    "ru": "история",
+    "s": "Opa erzählt eine lustige Geschichte.",
+    "sr": "Дедушка рассказывает смешную историю."
    },
    {
     "a": "die",
-    "w": "Karotte",
-    "ru": "морковь",
-    "s": "Die Karotte ist hart und frisch.",
-    "sr": "Морковь твёрдая и свежая."
+    "w": "Information",
+    "ru": "информация",
+    "s": "Ich brauche mehr Informationen.",
+    "sr": "Мне нужно больше информации."
    },
    {
     "a": "die",
-    "w": "Zwiebel",
-    "ru": "лук",
-    "s": "Beim Schneiden der Zwiebel weine ich immer.",
-    "sr": "Когда режу лук, я всегда плачу."
+    "w": "Karte",
+    "ru": "карта, билет",
+    "s": "Hast du eine Karte von der Stadt?",
+    "sr": "У тебя есть карта города?"
    },
    {
     "a": "die",
-    "w": "Gurke",
-    "ru": "огурец",
-    "s": "Die Gurke kommt in den Salat.",
-    "sr": "Огурец идёт в салат."
+    "w": "Quelle",
+    "ru": "источник",
+    "s": "Die Quelle dieser Nachricht ist unklar.",
+    "sr": "Источник этого сообщения неясен."
    },
    {
     "a": "die",
-    "w": "Erdbeere",
-    "ru": "клубника",
-    "s": "Die Erdbeere schmeckt süß.",
-    "sr": "Клубника сладкая на вкус."
-   },
-   {
-    "a": "die",
-    "w": "Birne",
-    "ru": "груша",
-    "s": "Die Birne ist reif.",
-    "sr": "Груша спелая."
+    "w": "Rede",
+    "ru": "речь",
+    "s": "Seine Rede war sehr kurz.",
+    "sr": "Его речь была очень короткой."
    }
   ]
  },
  {
-  "title": "Напитки и еда",
+  "title": "Чтение и язык",
   "words": [
    {
-    "a": "das",
-    "w": "Wasser",
-    "ru": "вода",
-    "s": "Ich trinke viel Wasser.",
-    "sr": "Я пью много воды."
+    "a": "die",
+    "w": "Seite",
+    "ru": "страница, сторона",
+    "s": "Lies bitte die erste Seite.",
+    "sr": "Прочитай, пожалуйста, первую страницу."
    },
    {
     "a": "die",
-    "w": "Milch",
-    "ru": "молоко",
-    "s": "Möchtest du Milch im Kaffee?",
-    "sr": "Хочешь молоко в кофе?"
+    "w": "Sendung",
+    "ru": "передача",
+    "s": "Meine Lieblingssendung beginnt um acht.",
+    "sr": "Моя любимая передача начинается в восемь."
    },
    {
-    "a": "der",
-    "w": "Kaffee",
-    "ru": "кофе",
-    "s": "Mein Kaffee ist noch zu heiß.",
-    "sr": "Мой кофе ещё слишком горячий."
-   },
-   {
-    "a": "der",
-    "w": "Tee",
-    "ru": "чай",
-    "s": "Am Abend trinke ich gern Tee.",
-    "sr": "Вечером я охотно пью чай."
-   },
-   {
-    "a": "der",
-    "w": "Saft",
-    "ru": "сок",
-    "s": "Die Kinder trinken Saft.",
-    "sr": "Дети пьют сок."
+    "a": "die",
+    "w": "Sprache",
+    "ru": "язык",
+    "s": "Ich lerne gern neue Sprachen.",
+    "sr": "Я люблю изучать новые языки."
    },
    {
     "a": "das",
-    "w": "Bier",
-    "ru": "пиво",
-    "s": "Mein Vater trinkt ein Bier.",
-    "sr": "Мой отец пьёт пиво."
-   },
-   {
-    "a": "der",
-    "w": "Wein",
-    "ru": "вино",
-    "s": "Zum Essen gibt es Wein.",
-    "sr": "К еде подают вино."
+    "w": "Thema",
+    "ru": "тема",
+    "s": "Das Thema ist heute sehr interessant.",
+    "sr": "Тема сегодня очень интересная."
    },
    {
     "a": "das",
-    "w": "Frühstück",
-    "ru": "завтрак",
-    "s": "Das Frühstück beginnt um sieben Uhr.",
-    "sr": "Завтрак начинается в семь часов."
+    "w": "Wörterbuch",
+    "ru": "словарь",
+    "s": "Ich suche das Wort im Wörterbuch.",
+    "sr": "Я ищу слово в словаре."
    },
    {
-    "a": "das",
-    "w": "Mittagessen",
-    "ru": "обед",
-    "s": "Das Mittagessen ist fertig.",
-    "sr": "Обед готов."
+    "a": "die",
+    "w": "Zeitschrift",
+    "ru": "журнал",
+    "s": "Sie liest eine Zeitschrift im Zug.",
+    "sr": "Она читает журнал в поезде."
    },
    {
-    "a": "das",
-    "w": "Abendessen",
-    "ru": "ужин",
-    "s": "Wir machen das Abendessen zusammen.",
-    "sr": "Мы вместе готовим ужин."
+    "a": "die",
+    "w": "Zeitung",
+    "ru": "газета",
+    "s": "Mein Vater liest jeden Morgen die Zeitung.",
+    "sr": "Мой папа каждое утро читает газету."
+   },
+   {
+    "a": "verb",
+    "w": "lesen",
+    "ru": "читать",
+    "s": "Ich möchte dieses Buch lesen.",
+    "sr": "Я хочу прочитать эту книгу."
+   },
+   {
+    "a": "verb",
+    "w": "schreiben",
+    "ru": "писать",
+    "s": "Ich muss noch einen Brief schreiben.",
+    "sr": "Мне ещё нужно написать письмо."
+   },
+   {
+    "a": "verb",
+    "w": "verstehen",
+    "ru": "понимать",
+    "s": "Ich kann dich schlecht verstehen.",
+    "sr": "Я плохо тебя понимаю."
    }
   ]
  },
  {
-  "title": "Одежда",
+  "title": "Учить и запоминать",
   "words": [
    {
-    "a": "das",
-    "w": "Hemd",
-    "ru": "рубашка",
-    "s": "Das Hemd ist zu klein.",
-    "sr": "Рубашка слишком мала."
+    "a": "verb",
+    "w": "übersetzen",
+    "ru": "переводить",
+    "s": "Kannst du diesen Satz übersetzen?",
+    "sr": "Можешь перевести это предложение?"
    },
    {
-    "a": "die",
-    "w": "Hose",
-    "ru": "брюки",
-    "s": "Die Hose passt mir nicht.",
-    "sr": "Брюки мне не подходят."
+    "a": "verb",
+    "w": "üben",
+    "ru": "тренировать",
+    "s": "Wir müssen jeden Tag üben.",
+    "sr": "Мы должны тренироваться каждый день."
    },
    {
-    "a": "die",
-    "w": "Jacke",
-    "ru": "куртка",
-    "s": "Nimm deine Jacke mit.",
-    "sr": "Возьми свою куртку с собой."
+    "a": "verb",
+    "w": "wiederholen",
+    "ru": "повторять",
+    "s": "Können Sie die Frage bitte wiederholen?",
+    "sr": "Можете повторить вопрос, пожалуйста?"
    },
    {
-    "a": "der",
-    "w": "Mantel",
-    "ru": "пальто",
-    "s": "Im Winter trage ich einen Mantel.",
-    "sr": "Зимой я ношу пальто."
+    "a": "verb",
+    "w": "prüfen",
+    "ru": "проверять",
+    "s": "Der Lehrer will die Hausaufgaben prüfen.",
+    "sr": "Учитель хочет проверить домашнее задание."
    },
    {
-    "a": "das",
-    "w": "Kleid",
-    "ru": "платье",
-    "s": "Das Kleid ist sehr schön.",
-    "sr": "Платье очень красивое."
+    "a": "verb",
+    "w": "lernen",
+    "ru": "учить",
+    "s": "Ich will heute zwanzig Wörter lernen.",
+    "sr": "Я хочу сегодня выучить двадцать слов."
    },
    {
-    "a": "der",
-    "w": "Rock",
-    "ru": "юбка",
-    "s": "Sie trägt einen kurzen Rock.",
-    "sr": "Она носит короткую юбку."
+    "a": "verb",
+    "w": "merken",
+    "ru": "запоминать",
+    "s": "Ich kann mir die Namen nicht merken.",
+    "sr": "Я не могу запомнить имена."
    },
    {
-    "a": "der",
-    "w": "Schuh",
-    "ru": "туфля, ботинок",
-    "s": "Mein linker Schuh ist nass.",
-    "sr": "Мой левый ботинок мокрый."
+    "a": "verb",
+    "w": "nutzen",
+    "ru": "использовать",
+    "s": "Du kannst mein Wörterbuch nutzen.",
+    "sr": "Ты можешь пользоваться моим словарём."
    },
    {
-    "a": "die",
-    "w": "Mütze",
-    "ru": "шапка",
-    "s": "Setz bitte deine Mütze auf.",
-    "sr": "Надень, пожалуйста, шапку."
+    "a": "verb",
+    "w": "beschreiben",
+    "ru": "описывать",
+    "s": "Kannst du den Weg beschreiben?",
+    "sr": "Можешь описать дорогу?"
    },
    {
-    "a": "der",
-    "w": "Pullover",
-    "ru": "свитер",
-    "s": "Dieser Pullover ist sehr warm.",
-    "sr": "Этот свитер очень тёплый."
+    "a": "verb",
+    "w": "berichten",
+    "ru": "сообщать",
+    "s": "Die Zeitung will darüber berichten.",
+    "sr": "Газета хочет об этом сообщить."
    },
    {
-    "a": "die",
-    "w": "Socke",
-    "ru": "носок",
-    "s": "Ich finde meine Socke nicht.",
-    "sr": "Я не могу найти свой носок."
+    "a": "verb",
+    "w": "behaupten",
+    "ru": "утверждать",
+    "s": "Man kann das nicht einfach behaupten.",
+    "sr": "Это нельзя просто утверждать."
    }
   ]
  },
  {
-  "title": "Тело",
+  "title": "Мнения и обсуждения",
   "words": [
    {
-    "a": "der",
-    "w": "Kopf",
-    "ru": "голова",
-    "s": "Mein Kopf tut weh.",
-    "sr": "У меня болит голова."
+    "a": "verb",
+    "w": "empfehlen",
+    "ru": "рекомендовать",
+    "s": "Ich kann dir dieses Restaurant empfehlen.",
+    "sr": "Я могу порекомендовать тебе этот ресторан."
    },
    {
-    "a": "das",
-    "w": "Auge",
-    "ru": "глаз",
-    "s": "Mein rechtes Auge ist rot.",
-    "sr": "Мой правый глаз красный."
+    "a": "verb",
+    "w": "entdecken",
+    "ru": "открывать",
+    "s": "Wir wollen die Stadt entdecken.",
+    "sr": "Мы хотим открыть для себя город."
    },
    {
-    "a": "das",
-    "w": "Ohr",
-    "ru": "ухо",
-    "s": "Das linke Ohr tut mir weh.",
-    "sr": "У меня болит левое ухо."
+    "a": "verb",
+    "w": "erkennen",
+    "ru": "узнавать",
+    "s": "Ich kann ihn nicht erkennen.",
+    "sr": "Я не могу его узнать."
    },
    {
-    "a": "die",
-    "w": "Nase",
-    "ru": "нос",
-    "s": "Ich habe eine kalte Nase.",
-    "sr": "У меня холодный нос."
+    "a": "verb",
+    "w": "erwähnen",
+    "ru": "упоминать",
+    "s": "Das habe ich vergessen zu erwähnen.",
+    "sr": "Я забыл это упомянуть."
    },
    {
-    "a": "der",
-    "w": "Mund",
-    "ru": "рот",
-    "s": "Mach bitte den Mund auf.",
-    "sr": "Открой, пожалуйста, рот."
+    "a": "verb",
+    "w": "untersuchen",
+    "ru": "исследовать",
+    "s": "Der Arzt will mich untersuchen.",
+    "sr": "Врач хочет меня обследовать."
    },
    {
-    "a": "die",
-    "w": "Hand",
-    "ru": "рука (кисть)",
-    "s": "Gib mir deine Hand.",
-    "sr": "Дай мне свою руку."
+    "a": "verb",
+    "w": "zweifeln",
+    "ru": "сомневаться",
+    "s": "Du musst nicht an mir zweifeln.",
+    "sr": "Тебе не нужно во мне сомневаться."
    },
    {
-    "a": "der",
-    "w": "Fuß",
-    "ru": "нога (стопа)",
-    "s": "Mein Fuß tut nach dem Laufen weh.",
-    "sr": "Моя нога болит после бега."
+    "a": "verb",
+    "w": "zustimmen",
+    "ru": "соглашаться",
+    "s": "Ich kann dir nur zustimmen.",
+    "sr": "Я могу только согласиться с тобой."
    },
    {
-    "a": "der",
-    "w": "Arm",
-    "ru": "рука (от плеча)",
-    "s": "Er hat sich den Arm gebrochen.",
-    "sr": "Он сломал руку."
+    "a": "verb",
+    "w": "widersprechen",
+    "ru": "возражать",
+    "s": "Du darfst dem Lehrer nicht widersprechen.",
+    "sr": "Ты не должен возражать учителю."
    },
    {
-    "a": "das",
-    "w": "Bein",
-    "ru": "нога",
-    "s": "Nach dem Sport tut mir das Bein weh.",
-    "sr": "После спорта у меня болит нога."
+    "a": "verb",
+    "w": "zusammenfassen",
+    "ru": "резюмировать",
+    "s": "Kannst du den Text kurz zusammenfassen?",
+    "sr": "Можешь коротко пересказать текст?"
    },
    {
-    "a": "der",
-    "w": "Bauch",
-    "ru": "живот",
-    "s": "Ich habe Hunger und mein Bauch knurrt.",
-    "sr": "Я голоден, и у меня урчит в животе."
+    "a": "verb",
+    "w": "diskutieren",
+    "ru": "обсуждать",
+    "s": "Wir wollen morgen darüber diskutieren.",
+    "sr": "Мы хотим завтра это обсудить."
    }
   ]
  },
  {
-  "title": "Здоровье",
+  "title": "Транспорт",
   "words": [
-   {
-    "a": "der",
-    "w": "Arzt",
-    "ru": "врач",
-    "s": "Ich gehe morgen zum Arzt.",
-    "sr": "Завтра я иду к врачу."
-   },
-   {
-    "a": "das",
-    "w": "Krankenhaus",
-    "ru": "больница",
-    "s": "Er liegt im Krankenhaus.",
-    "sr": "Он лежит в больнице."
-   },
-   {
-    "a": "das",
-    "w": "Medikament",
-    "ru": "лекарство",
-    "s": "Nimm das Medikament dreimal am Tag.",
-    "sr": "Принимай лекарство три раза в день."
-   },
-   {
-    "a": "das",
-    "w": "Fieber",
-    "ru": "температура (жар)",
-    "s": "Das Kind hat Fieber.",
-    "sr": "У ребёнка температура."
-   },
-   {
-    "a": "der",
-    "w": "Schmerz",
-    "ru": "боль",
-    "s": "Der Schmerz ist sehr stark.",
-    "sr": "Боль очень сильная."
-   },
-   {
-    "a": "der",
-    "w": "Husten",
-    "ru": "кашель",
-    "s": "Ich habe seit drei Tagen Husten.",
-    "sr": "У меня кашель уже три дня."
-   },
-   {
-    "a": "die",
-    "w": "Apotheke",
-    "ru": "аптека",
-    "s": "Die Apotheke ist gleich um die Ecke.",
-    "sr": "Аптека прямо за углом."
-   },
-   {
-    "a": "der",
-    "w": "Rücken",
-    "ru": "спина",
-    "s": "Mein Rücken tut nach der Arbeit weh.",
-    "sr": "У меня болит спина после работы."
-   },
-   {
-    "a": "die",
-    "w": "Erkältung",
-    "ru": "простуда",
-    "s": "Ich habe eine Erkältung.",
-    "sr": "У меня простуда."
-   },
-   {
-    "a": "der",
-    "w": "Termin",
-    "ru": "приём, назначенная встреча",
-    "s": "Ich habe morgen einen Termin beim Arzt.",
-    "sr": "У меня завтра приём у врача."
-   }
-  ]
- },
- {
-  "title": "Город",
-  "words": [
-   {
-    "a": "die",
-    "w": "Stadt",
-    "ru": "город",
-    "s": "Die Stadt ist sehr groß.",
-    "sr": "Город очень большой."
-   },
-   {
-    "a": "die",
-    "w": "Straße",
-    "ru": "улица",
-    "s": "Die Straße ist heute ruhig.",
-    "sr": "Улица сегодня тихая."
-   },
-   {
-    "a": "der",
-    "w": "Platz",
-    "ru": "площадь, место",
-    "s": "Auf dem Platz ist ein Markt.",
-    "sr": "На площади рынок."
-   },
-   {
-    "a": "die",
-    "w": "Brücke",
-    "ru": "мост",
-    "s": "Wir gehen über die Brücke.",
-    "sr": "Мы идём по мосту."
-   },
-   {
-    "a": "die",
-    "w": "Kirche",
-    "ru": "церковь",
-    "s": "Die Kirche ist sehr alt.",
-    "sr": "Церковь очень старая."
-   },
    {
     "a": "der",
     "w": "Bahnhof",
     "ru": "вокзал",
-    "s": "Der Bahnhof ist nicht weit.",
-    "sr": "Вокзал недалеко."
+    "s": "Der Bahnhof ist nicht weit von hier.",
+    "sr": "Вокзал недалеко отсюда."
    },
    {
     "a": "der",
-    "w": "Park",
-    "ru": "парк",
-    "s": "Am Sonntag gehen wir im Park spazieren.",
-    "sr": "В воскресенье мы гуляем в парке."
+    "w": "Flughafen",
+    "ru": "аэропорт",
+    "s": "Wir fahren zum Flughafen.",
+    "sr": "Мы едем в аэропорт."
    },
    {
     "a": "die",
@@ -885,943 +775,113 @@ const LEVELS = [
    },
    {
     "a": "die",
-    "w": "Ecke",
-    "ru": "угол",
-    "s": "Das Café ist an der Ecke.",
-    "sr": "Кафе на углу."
+    "w": "Fahrkarte",
+    "ru": "билет",
+    "s": "Ich brauche eine Fahrkarte nach Hamburg.",
+    "sr": "Мне нужен билет до Гамбурга."
+   },
+   {
+    "a": "die",
+    "w": "Abfahrt",
+    "ru": "отправление",
+    "s": "Die Abfahrt ist um zehn Uhr.",
+    "sr": "Отправление в десять часов."
+   },
+   {
+    "a": "die",
+    "w": "Ankunft",
+    "ru": "прибытие",
+    "s": "Die Ankunft ist um zwölf Uhr.",
+    "sr": "Прибытие в двенадцать часов."
+   },
+   {
+    "a": "die",
+    "w": "Verspätung",
+    "ru": "опоздание",
+    "s": "Der Zug hat zehn Minuten Verspätung.",
+    "sr": "Поезд опаздывает на десять минут."
+   },
+   {
+    "a": "die",
+    "w": "Strecke",
+    "ru": "маршрут, отрезок пути",
+    "s": "Die Strecke ist sehr lang.",
+    "sr": "Маршрут очень длинный."
+   },
+   {
+    "a": "die",
+    "w": "Richtung",
+    "ru": "направление",
+    "s": "In welche Richtung fährt der Bus?",
+    "sr": "В каком направлении едет автобус?"
    },
    {
     "a": "die",
     "w": "Kreuzung",
     "ru": "перекрёсток",
     "s": "An der Kreuzung musst du links abbiegen.",
-    "sr": "На перекрёстке тебе нужно повернуть налево."
+    "sr": "На перекрёстке нужно повернуть налево."
    }
   ]
  },
  {
-  "title": "Транспорт",
-  "words": [
-   {
-    "a": "das",
-    "w": "Auto",
-    "ru": "машина",
-    "s": "Mein Auto ist schon zehn Jahre alt.",
-    "sr": "Моей машине уже десять лет."
-   },
-   {
-    "a": "der",
-    "w": "Bus",
-    "ru": "автобус",
-    "s": "Der Bus kommt in fünf Minuten.",
-    "sr": "Автобус придёт через пять минут."
-   },
-   {
-    "a": "der",
-    "w": "Zug",
-    "ru": "поезд",
-    "s": "Der Zug fährt um acht Uhr ab.",
-    "sr": "Поезд отправляется в восемь часов."
-   },
-   {
-    "a": "das",
-    "w": "Fahrrad",
-    "ru": "велосипед",
-    "s": "Ich fahre mit dem Fahrrad zur Arbeit.",
-    "sr": "Я езжу на работу на велосипеде."
-   },
-   {
-    "a": "das",
-    "w": "Flugzeug",
-    "ru": "самолёт",
-    "s": "Das Flugzeug landet pünktlich.",
-    "sr": "Самолёт приземляется вовремя."
-   },
-   {
-    "a": "das",
-    "w": "Taxi",
-    "ru": "такси",
-    "s": "Wir nehmen ein Taxi.",
-    "sr": "Мы берём такси."
-   },
-   {
-    "a": "die",
-    "w": "Fahrkarte",
-    "ru": "билет (на транспорт)",
-    "s": "Wo kann ich eine Fahrkarte kaufen?",
-    "sr": "Где я могу купить билет?"
-   },
-   {
-    "a": "der",
-    "w": "Flughafen",
-    "ru": "аэропорт",
-    "s": "Der Flughafen ist weit von hier.",
-    "sr": "Аэропорт далеко отсюда."
-   },
-   {
-    "a": "das",
-    "w": "Gleis",
-    "ru": "путь, платформа",
-    "s": "Der Zug fährt auf Gleis fünf ab.",
-    "sr": "Поезд отправляется с пути пять."
-   },
-   {
-    "a": "die",
-    "w": "Verspätung",
-    "ru": "опоздание, задержка",
-    "s": "Der Zug hat zehn Minuten Verspätung.",
-    "sr": "Поезд опаздывает на десять минут."
-   }
-  ]
- },
- {
-  "title": "Покупки",
-  "words": [
-   {
-    "a": "der",
-    "w": "Supermarkt",
-    "ru": "супермаркет",
-    "s": "Der Supermarkt öffnet um acht Uhr.",
-    "sr": "Супермаркет открывается в восемь часов."
-   },
-   {
-    "a": "das",
-    "w": "Geschäft",
-    "ru": "магазин",
-    "s": "Das Geschäft ist sonntags geschlossen.",
-    "sr": "Магазин закрыт по воскресеньям."
-   },
-   {
-    "a": "die",
-    "w": "Bäckerei",
-    "ru": "пекарня",
-    "s": "In der Bäckerei kaufe ich Brot.",
-    "sr": "В пекарне я покупаю хлеб."
-   },
-   {
-    "a": "der",
-    "w": "Markt",
-    "ru": "рынок",
-    "s": "Auf dem Markt gibt es frisches Obst.",
-    "sr": "На рынке есть свежие фрукты."
-   },
-   {
-    "a": "der",
-    "w": "Preis",
-    "ru": "цена",
-    "s": "Der Preis ist zu hoch.",
-    "sr": "Цена слишком высокая."
-   },
-   {
-    "a": "die",
-    "w": "Kasse",
-    "ru": "касса",
-    "s": "Bitte zahlen Sie an der Kasse.",
-    "sr": "Пожалуйста, платите на кассе."
-   },
-   {
-    "a": "die",
-    "w": "Tüte",
-    "ru": "пакет",
-    "s": "Brauchen Sie eine Tüte?",
-    "sr": "Вам нужен пакет?"
-   },
-   {
-    "a": "die",
-    "w": "Rechnung",
-    "ru": "счёт",
-    "s": "Die Rechnung ist noch nicht bezahlt.",
-    "sr": "Счёт ещё не оплачен."
-   },
-   {
-    "a": "das",
-    "w": "Geld",
-    "ru": "деньги",
-    "s": "Ich habe kein Geld dabei.",
-    "sr": "У меня с собой нет денег."
-   },
-   {
-    "a": "das",
-    "w": "Angebot",
-    "ru": "предложение, акция",
-    "s": "Heute gibt es ein gutes Angebot.",
-    "sr": "Сегодня есть выгодное предложение."
-   }
-  ]
- },
- {
-  "title": "Работа",
-  "words": [
-   {
-    "a": "der",
-    "w": "Beruf",
-    "ru": "профессия",
-    "s": "Was ist dein Beruf?",
-    "sr": "Кто ты по профессии?"
-   },
-   {
-    "a": "die",
-    "w": "Arbeit",
-    "ru": "работа",
-    "s": "Die Arbeit beginnt um neun Uhr.",
-    "sr": "Работа начинается в девять часов."
-   },
-   {
-    "a": "das",
-    "w": "Büro",
-    "ru": "офис",
-    "s": "Das Büro ist im dritten Stock.",
-    "sr": "Офис на третьем этаже."
-   },
-   {
-    "a": "der",
-    "w": "Chef",
-    "ru": "начальник",
-    "s": "Mein Chef ist heute nicht da.",
-    "sr": "Моего начальника сегодня нет."
-   },
-   {
-    "a": "der",
-    "w": "Kollege",
-    "ru": "коллега",
-    "s": "Mein Kollege hilft mir oft.",
-    "sr": "Мой коллега часто мне помогает."
-   },
-   {
-    "a": "die",
-    "w": "Firma",
-    "ru": "фирма",
-    "s": "Die Firma sucht neue Mitarbeiter.",
-    "sr": "Фирма ищет новых сотрудников."
-   },
-   {
-    "a": "das",
-    "w": "Gehalt",
-    "ru": "зарплата",
-    "s": "Das Gehalt kommt am Monatsende.",
-    "sr": "Зарплата приходит в конце месяца."
-   },
-   {
-    "a": "die",
-    "w": "Besprechung",
-    "ru": "совещание",
-    "s": "Die Besprechung dauert eine Stunde.",
-    "sr": "Совещание длится час."
-   },
-   {
-    "a": "der",
-    "w": "Computer",
-    "ru": "компьютер",
-    "s": "Mein Computer ist sehr langsam.",
-    "sr": "Мой компьютер очень медленный."
-   },
-   {
-    "a": "die",
-    "w": "Aufgabe",
-    "ru": "задание, задача",
-    "s": "Diese Aufgabe ist nicht schwer.",
-    "sr": "Это задание нетрудное."
-   }
-  ]
- },
- {
-  "title": "Школа",
+  "title": "Город и родина",
   "words": [
    {
     "a": "die",
-    "w": "Schule",
-    "ru": "школа",
-    "s": "Die Schule beginnt um acht Uhr.",
-    "sr": "Школа начинается в восемь часов."
+    "w": "Brücke",
+    "ru": "мост",
+    "s": "Wir gehen über die Brücke.",
+    "sr": "Мы идём через мост."
    },
    {
     "a": "der",
-    "w": "Lehrer",
-    "ru": "учитель",
-    "s": "Der Lehrer erklärt die Grammatik.",
-    "sr": "Учитель объясняет грамматику."
+    "w": "Platz",
+    "ru": "площадь, место",
+    "s": "Auf dem Platz ist ein Markt.",
+    "sr": "На площади рынок."
+   },
+   {
+    "a": "die",
+    "w": "Straße",
+    "ru": "улица",
+    "s": "Wie heißt diese Straße?",
+    "sr": "Как называется эта улица?"
    },
    {
     "a": "der",
-    "w": "Schüler",
-    "ru": "ученик",
-    "s": "Der Schüler hat heute eine Frage.",
-    "sr": "У ученика сегодня есть вопрос."
-   },
-   {
-    "a": "die",
-    "w": "Klasse",
-    "ru": "класс",
-    "s": "Meine Klasse hat zwanzig Schüler.",
-    "sr": "В моём классе двадцать учеников."
-   },
-   {
-    "a": "die",
-    "w": "Hausaufgabe",
-    "ru": "домашнее задание",
-    "s": "Die Hausaufgabe ist für morgen.",
-    "sr": "Домашнее задание на завтра."
-   },
-   {
-    "a": "die",
-    "w": "Prüfung",
-    "ru": "экзамен",
-    "s": "Nächste Woche habe ich eine Prüfung.",
-    "sr": "На следующей неделе у меня экзамен."
+    "w": "Weg",
+    "ru": "путь, дорога",
+    "s": "Ich kenne den Weg nicht.",
+    "sr": "Я не знаю дороги."
    },
    {
     "a": "das",
-    "w": "Heft",
-    "ru": "тетрадь",
-    "s": "Ich schreibe es in mein Heft.",
-    "sr": "Я пишу это в свою тетрадь."
+    "w": "Viertel",
+    "ru": "квартал",
+    "s": "Er wohnt in einem ruhigen Viertel.",
+    "sr": "Он живёт в тихом квартале."
+   },
+   {
+    "a": "die",
+    "w": "Nachbarschaft",
+    "ru": "соседство",
+    "s": "In der Nachbarschaft gibt es einen Supermarkt.",
+    "sr": "По соседству есть супермаркет."
+   },
+   {
+    "a": "die",
+    "w": "Heimat",
+    "ru": "родина",
+    "s": "Ich vermisse meine Heimat.",
+    "sr": "Я скучаю по родине."
    },
    {
     "a": "das",
-    "w": "Buch",
-    "ru": "книга",
-    "s": "Das Buch ist sehr spannend.",
-    "sr": "Книга очень увлекательная."
-   },
-   {
-    "a": "der",
-    "w": "Stift",
-    "ru": "ручка, карандаш",
-    "s": "Hast du einen Stift für mich?",
-    "sr": "У тебя есть для меня ручка?"
-   },
-   {
-    "a": "der",
-    "w": "Unterricht",
-    "ru": "урок, занятия",
-    "s": "Der Unterricht endet um zwölf Uhr.",
-    "sr": "Занятия заканчиваются в двенадцать часов."
-   }
-  ]
- },
- {
-  "title": "Время",
-  "words": [
-   {
-    "a": "die",
-    "w": "Stunde",
-    "ru": "час",
-    "s": "Wir warten schon eine Stunde.",
-    "sr": "Мы ждём уже час."
-   },
-   {
-    "a": "die",
-    "w": "Minute",
-    "ru": "минута",
-    "s": "Warte bitte noch eine Minute.",
-    "sr": "Подожди, пожалуйста, ещё минуту."
-   },
-   {
-    "a": "die",
-    "w": "Woche",
-    "ru": "неделя",
-    "s": "Nächste Woche fahre ich nach Hamburg.",
-    "sr": "На следующей неделе я еду в Гамбург."
-   },
-   {
-    "a": "der",
-    "w": "Monat",
-    "ru": "месяц",
-    "s": "Der Monat hat dreißig Tage.",
-    "sr": "В месяце тридцать дней."
-   },
-   {
-    "a": "das",
-    "w": "Jahr",
-    "ru": "год",
-    "s": "Das Jahr hat zwölf Monate.",
-    "sr": "В году двенадцать месяцев."
-   },
-   {
-    "a": "der",
-    "w": "Morgen",
-    "ru": "утро",
-    "s": "Am Morgen trinke ich Kaffee.",
-    "sr": "Утром я пью кофе."
-   },
-   {
-    "a": "der",
-    "w": "Abend",
-    "ru": "вечер",
-    "s": "Am Abend sehen wir einen Film.",
-    "sr": "Вечером мы смотрим фильм."
-   },
-   {
-    "a": "die",
-    "w": "Nacht",
-    "ru": "ночь",
-    "s": "Die Nacht ist kalt und dunkel.",
-    "sr": "Ночь холодная и тёмная."
-   },
-   {
-    "a": "das",
-    "w": "Wochenende",
-    "ru": "выходные",
-    "s": "Am Wochenende besuche ich meine Oma.",
-    "sr": "На выходных я навещаю свою бабушку."
-   },
-   {
-    "a": "die",
-    "w": "Uhr",
-    "ru": "часы; час (время)",
-    "s": "Wie viel Uhr ist es?",
-    "sr": "Сколько времени?"
-   }
-  ]
- },
- {
-  "title": "Дни и события",
-  "words": [
-   {
-    "a": "der",
-    "w": "Tag",
-    "ru": "день",
-    "s": "Heute ist ein schöner Tag.",
-    "sr": "Сегодня прекрасный день."
-   },
-   {
-    "a": "der",
-    "w": "Mittag",
-    "ru": "полдень",
-    "s": "Am Mittag ist es sehr heiß.",
-    "sr": "В полдень очень жарко."
-   },
-   {
-    "a": "der",
-    "w": "Nachmittag",
-    "ru": "вторая половина дня",
-    "s": "Am Nachmittag gehe ich schwimmen.",
-    "sr": "После обеда я иду плавать."
-   },
-   {
-    "a": "der",
-    "w": "Geburtstag",
-    "ru": "день рождения",
-    "s": "Morgen habe ich Geburtstag.",
-    "sr": "Завтра у меня день рождения."
-   },
-   {
-    "a": "der",
-    "w": "Feiertag",
-    "ru": "праздничный день",
-    "s": "Der Montag ist ein Feiertag.",
-    "sr": "Понедельник — праздничный день."
-   },
-   {
-    "a": "der",
-    "w": "Urlaub",
-    "ru": "отпуск",
-    "s": "Im Urlaub fahren wir ans Meer.",
-    "sr": "В отпуске мы едем на море."
-   },
-   {
-    "a": "der",
-    "w": "Anfang",
-    "ru": "начало",
-    "s": "Am Anfang war alles neu.",
-    "sr": "В начале всё было новым."
-   },
-   {
-    "a": "das",
-    "w": "Ende",
-    "ru": "конец",
-    "s": "Am Ende des Films weine ich immer.",
-    "sr": "В конце фильма я всегда плачу."
-   },
-   {
-    "a": "die",
-    "w": "Pause",
-    "ru": "перерыв",
-    "s": "Wir machen jetzt eine Pause.",
-    "sr": "Сейчас мы делаем перерыв."
-   },
-   {
-    "a": "die",
-    "w": "Zukunft",
-    "ru": "будущее",
-    "s": "In der Zukunft will ich Arzt werden.",
-    "sr": "В будущем я хочу стать врачом."
-   }
-  ]
- },
- {
-  "title": "Погода и природа",
-  "words": [
-   {
-    "a": "das",
-    "w": "Wetter",
-    "ru": "погода",
-    "s": "Das Wetter ist heute schön.",
-    "sr": "Сегодня хорошая погода."
-   },
-   {
-    "a": "die",
-    "w": "Sonne",
-    "ru": "солнце",
-    "s": "Die Sonne scheint den ganzen Tag.",
-    "sr": "Солнце светит целый день."
-   },
-   {
-    "a": "der",
-    "w": "Regen",
-    "ru": "дождь",
-    "s": "Der Regen hört nicht auf.",
-    "sr": "Дождь не прекращается."
-   },
-   {
-    "a": "der",
-    "w": "Wind",
-    "ru": "ветер",
-    "s": "Heute ist der Wind sehr stark.",
-    "sr": "Сегодня ветер очень сильный."
-   },
-   {
-    "a": "der",
-    "w": "Schnee",
-    "ru": "снег",
-    "s": "Im Winter liegt viel Schnee.",
-    "sr": "Зимой лежит много снега."
-   },
-   {
-    "a": "die",
-    "w": "Wolke",
-    "ru": "облако",
-    "s": "Am Himmel ist keine Wolke.",
-    "sr": "На небе нет ни облачка."
-   },
-   {
-    "a": "der",
-    "w": "Himmel",
-    "ru": "небо",
-    "s": "Der Himmel ist heute blau.",
-    "sr": "Небо сегодня голубое."
-   },
-   {
-    "a": "der",
-    "w": "Wald",
-    "ru": "лес",
-    "s": "Wir gehen im Wald spazieren.",
-    "sr": "Мы гуляем в лесу."
-   },
-   {
-    "a": "der",
-    "w": "Berg",
-    "ru": "гора",
-    "s": "Der Berg ist über dreitausend Meter hoch.",
-    "sr": "Гора выше трёх тысяч метров."
-   },
-   {
-    "a": "der",
-    "w": "See",
-    "ru": "озеро",
-    "s": "Im Sommer schwimmen wir im See.",
-    "sr": "Летом мы плаваем в озере."
-   }
-  ]
- },
- {
-  "title": "Животные",
-  "words": [
-   {
-    "a": "der",
-    "w": "Hund",
-    "ru": "собака",
-    "s": "Mein Hund heißt Max.",
-    "sr": "Мою собаку зовут Макс."
-   },
-   {
-    "a": "die",
-    "w": "Katze",
-    "ru": "кошка",
-    "s": "Die Katze schläft den ganzen Tag.",
-    "sr": "Кошка спит целый день."
-   },
-   {
-    "a": "der",
-    "w": "Vogel",
-    "ru": "птица",
-    "s": "Der Vogel singt am Morgen.",
-    "sr": "Птица поёт по утрам."
-   },
-   {
-    "a": "der",
-    "w": "Fisch",
-    "ru": "рыба",
-    "s": "Der Fisch schwimmt im Wasser.",
-    "sr": "Рыба плавает в воде."
-   },
-   {
-    "a": "das",
-    "w": "Pferd",
-    "ru": "лошадь",
-    "s": "Das Pferd läuft sehr schnell.",
-    "sr": "Лошадь бежит очень быстро."
-   },
-   {
-    "a": "die",
-    "w": "Kuh",
-    "ru": "корова",
-    "s": "Die Kuh steht auf der Wiese.",
-    "sr": "Корова стоит на лугу."
-   },
-   {
-    "a": "das",
-    "w": "Schwein",
-    "ru": "свинья",
-    "s": "Das Schwein ist im Stall.",
-    "sr": "Свинья в хлеву."
-   },
-   {
-    "a": "die",
-    "w": "Maus",
-    "ru": "мышь",
-    "s": "Die Maus läuft in die Küche.",
-    "sr": "Мышь бежит на кухню."
-   },
-   {
-    "a": "der",
-    "w": "Hase",
-    "ru": "заяц",
-    "s": "Der Hase springt über das Feld.",
-    "sr": "Заяц прыгает через поле."
-   },
-   {
-    "a": "das",
-    "w": "Tier",
-    "ru": "животное",
-    "s": "Jedes Tier braucht Wasser.",
-    "sr": "Каждому животному нужна вода."
-   }
-  ]
- },
- {
-  "title": "Досуг",
-  "words": [
-   {
-    "a": "das",
-    "w": "Hobby",
-    "ru": "хобби",
-    "s": "Mein Hobby ist Fotografieren.",
-    "sr": "Моё хобби — фотографировать."
-   },
-   {
-    "a": "die",
-    "w": "Musik",
-    "ru": "музыка",
-    "s": "Ich höre gern Musik.",
-    "sr": "Я люблю слушать музыку."
-   },
-   {
-    "a": "der",
-    "w": "Film",
-    "ru": "фильм",
-    "s": "Der Film beginnt um acht Uhr.",
-    "sr": "Фильм начинается в восемь часов."
-   },
-   {
-    "a": "das",
-    "w": "Spiel",
-    "ru": "игра",
-    "s": "Das Spiel macht viel Spaß.",
-    "sr": "Игра очень весёлая."
-   },
-   {
-    "a": "der",
-    "w": "Sport",
-    "ru": "спорт",
-    "s": "Ich mache jeden Tag Sport.",
-    "sr": "Я каждый день занимаюсь спортом."
-   },
-   {
-    "a": "der",
-    "w": "Fußball",
-    "ru": "футбол",
-    "s": "Am Samstag spielen wir Fußball.",
-    "sr": "В субботу мы играем в футбол."
-   },
-   {
-    "a": "das",
-    "w": "Konzert",
-    "ru": "концерт",
-    "s": "Das Konzert war wunderbar.",
-    "sr": "Концерт был замечательным."
-   },
-   {
-    "a": "die",
-    "w": "Party",
-    "ru": "вечеринка",
-    "s": "Die Party beginnt um neun.",
-    "sr": "Вечеринка начинается в девять."
-   },
-   {
-    "a": "das",
-    "w": "Kino",
-    "ru": "кино (кинотеатр)",
-    "s": "Wir gehen heute ins Kino.",
-    "sr": "Сегодня мы идём в кино."
-   },
-   {
-    "a": "der",
-    "w": "Ausflug",
-    "ru": "экскурсия, поездка",
-    "s": "Am Sonntag machen wir einen Ausflug.",
-    "sr": "В воскресенье мы едем на экскурсию."
-   }
-  ]
- },
- {
-  "title": "Путешествия",
-  "words": [
-   {
-    "a": "die",
-    "w": "Reise",
-    "ru": "поездка",
-    "s": "Die Reise nach Wien dauert vier Stunden.",
-    "sr": "Поездка в Вену занимает четыре часа."
-   },
-   {
-    "a": "das",
-    "w": "Hotel",
-    "ru": "отель",
-    "s": "Das Hotel liegt direkt am Strand.",
-    "sr": "Отель находится прямо на пляже."
-   },
-   {
-    "a": "der",
-    "w": "Koffer",
-    "ru": "чемодан",
-    "s": "Mein Koffer ist sehr schwer.",
-    "sr": "Мой чемодан очень тяжёлый."
-   },
-   {
-    "a": "das",
-    "w": "Ticket",
-    "ru": "билет",
-    "s": "Ich habe das Ticket online gekauft.",
-    "sr": "Я купил билет онлайн."
-   },
-   {
-    "a": "der",
-    "w": "Strand",
-    "ru": "пляж",
-    "s": "Am Strand ist es heute voll.",
-    "sr": "На пляже сегодня многолюдно."
-   },
-   {
-    "a": "das",
-    "w": "Meer",
-    "ru": "море",
-    "s": "Das Meer ist heute ruhig.",
-    "sr": "Море сегодня спокойное."
-   },
-   {
-    "a": "das",
-    "w": "Zelt",
-    "ru": "палатка",
-    "s": "Wir schlafen im Zelt.",
-    "sr": "Мы спим в палатке."
-   },
-   {
-    "a": "die",
-    "w": "Karte",
-    "ru": "карта; открытка",
-    "s": "Hast du eine Karte von der Stadt?",
-    "sr": "У тебя есть карта города?"
-   },
-   {
-    "a": "der",
-    "w": "Pass",
-    "ru": "паспорт",
-    "s": "Vergiss deinen Pass nicht.",
-    "sr": "Не забудь свой паспорт."
-   },
-   {
-    "a": "das",
-    "w": "Gepäck",
-    "ru": "багаж",
-    "s": "Das Gepäck ist schon im Auto.",
-    "sr": "Багаж уже в машине."
-   }
-  ]
- },
- {
-  "title": "Связь и медиа",
-  "words": [
-   {
-    "a": "das",
-    "w": "Telefon",
-    "ru": "телефон",
-    "s": "Das Telefon klingelt.",
-    "sr": "Телефон звонит."
-   },
-   {
-    "a": "das",
-    "w": "Handy",
-    "ru": "мобильный телефон",
-    "s": "Mein Handy ist leer.",
-    "sr": "Мой телефон разряжен."
-   },
-   {
-    "a": "die",
-    "w": "Nachricht",
-    "ru": "сообщение",
-    "s": "Ich schicke dir eine Nachricht.",
-    "sr": "Я пришлю тебе сообщение."
-   },
-   {
-    "a": "der",
-    "w": "Brief",
-    "ru": "письмо",
-    "s": "Ich schreibe meiner Oma einen Brief.",
-    "sr": "Я пишу бабушке письмо."
-   },
-   {
-    "a": "die",
-    "w": "E-Mail",
-    "ru": "электронное письмо",
-    "s": "Ich habe deine E-Mail gelesen.",
-    "sr": "Я прочитал твоё письмо."
-   },
-   {
-    "a": "das",
-    "w": "Internet",
-    "ru": "интернет",
-    "s": "Das Internet funktioniert nicht.",
-    "sr": "Интернет не работает."
-   },
-   {
-    "a": "die",
-    "w": "Zeitung",
-    "ru": "газета",
-    "s": "In der Zeitung steht ein interessanter Artikel.",
-    "sr": "В газете есть интересная статья."
-   },
-   {
-    "a": "das",
-    "w": "Foto",
-    "ru": "фото",
-    "s": "Das Foto ist sehr schön.",
-    "sr": "Фото очень красивое."
-   },
-   {
-    "a": "der",
-    "w": "Fernseher",
-    "ru": "телевизор",
-    "s": "Der Fernseher steht im Wohnzimmer.",
-    "sr": "Телевизор стоит в гостиной."
-   },
-   {
-    "a": "die",
-    "w": "Adresse",
-    "ru": "адрес",
-    "s": "Wie ist deine Adresse?",
-    "sr": "Какой у тебя адрес?"
-   }
-  ]
- },
- {
-  "title": "Чувства и мысли",
-  "words": [
-   {
-    "a": "die",
-    "w": "Freude",
-    "ru": "радость",
-    "s": "Es ist eine Freude, dich zu sehen.",
-    "sr": "Рад тебя видеть."
-   },
-   {
-    "a": "die",
-    "w": "Angst",
-    "ru": "страх",
-    "s": "Ich habe Angst vor Hunden.",
-    "sr": "Я боюсь собак."
-   },
-   {
-    "a": "die",
-    "w": "Liebe",
-    "ru": "любовь",
-    "s": "Die Liebe zur Musik verbindet uns.",
-    "sr": "Любовь к музыке нас объединяет."
-   },
-   {
-    "a": "das",
-    "w": "Glück",
-    "ru": "счастье, удача",
-    "s": "Viel Glück bei der Prüfung!",
-    "sr": "Удачи на экзамене!"
-   },
-   {
-    "a": "das",
-    "w": "Problem",
-    "ru": "проблема",
-    "s": "Ich habe ein Problem mit meinem Handy.",
-    "sr": "У меня проблема с телефоном."
-   },
-   {
-    "a": "die",
-    "w": "Idee",
-    "ru": "идея",
-    "s": "Das ist eine gute Idee.",
-    "sr": "Это хорошая идея."
-   },
-   {
-    "a": "die",
-    "w": "Meinung",
-    "ru": "мнение",
-    "s": "Was ist deine Meinung?",
-    "sr": "Каково твоё мнение?"
-   },
-   {
-    "a": "die",
-    "w": "Hilfe",
-    "ru": "помощь",
-    "s": "Danke für deine Hilfe.",
-    "sr": "Спасибо за твою помощь."
-   },
-   {
-    "a": "der",
-    "w": "Traum",
-    "ru": "мечта, сон",
-    "s": "Mein Traum ist eine Reise um die Welt.",
-    "sr": "Моя мечта — путешествие вокруг света."
-   },
-   {
-    "a": "der",
-    "w": "Fehler",
-    "ru": "ошибка",
-    "s": "Das ist ein kleiner Fehler.",
-    "sr": "Это маленькая ошибка."
-   }
-  ]
- },
- {
-  "title": "Страны и места",
-  "words": [
-   {
-    "a": "das",
-    "w": "Land",
-    "ru": "страна",
-    "s": "Deutschland ist ein großes Land.",
-    "sr": "Германия — большая страна."
-   },
-   {
-    "a": "das",
-    "w": "Dorf",
-    "ru": "деревня",
-    "s": "Meine Oma wohnt in einem Dorf.",
-    "sr": "Моя бабушка живёт в деревне."
-   },
-   {
-    "a": "der",
-    "w": "Ort",
-    "ru": "место, населённый пункт",
-    "s": "Das ist ein ruhiger Ort.",
-    "sr": "Это тихое место."
+    "w": "Ausland",
+    "ru": "заграница",
+    "s": "Sie arbeitet im Ausland.",
+    "sr": "Она работает за границей."
    },
    {
     "a": "die",
@@ -1832,31 +892,636 @@ const LEVELS = [
    },
    {
     "a": "die",
-    "w": "Welt",
-    "ru": "мир",
-    "s": "Er reist um die Welt.",
-    "sr": "Он путешествует по всему миру."
+    "w": "Reise",
+    "ru": "путешествие",
+    "s": "Die Reise nach Italien war wunderbar.",
+    "sr": "Поездка в Италию была чудесной."
+   }
+  ]
+ },
+ {
+  "title": "Путешествия",
+  "words": [
+   {
+    "a": "der",
+    "w": "Ausflug",
+    "ru": "экскурсия, поездка",
+    "s": "Am Sonntag machen wir einen Ausflug.",
+    "sr": "В воскресенье мы поедем на экскурсию."
    },
    {
     "a": "das",
-    "w": "Ausland",
-    "ru": "заграница",
-    "s": "Mein Bruder arbeitet im Ausland.",
-    "sr": "Мой брат работает за границей."
+    "w": "Gepäck",
+    "ru": "багаж",
+    "s": "Mein Gepäck ist sehr schwer.",
+    "sr": "Мой багаж очень тяжёлый."
+   },
+   {
+    "a": "der",
+    "w": "Koffer",
+    "ru": "чемодан",
+    "s": "Ich trage deinen Koffer nach oben.",
+    "sr": "Я несу твой чемодан наверх."
    },
    {
     "a": "die",
-    "w": "Heimat",
-    "ru": "родина",
-    "s": "Ich vermisse meine Heimat.",
-    "sr": "Я скучаю по родине."
+    "w": "Unterkunft",
+    "ru": "жильё",
+    "s": "Wir suchen eine billige Unterkunft.",
+    "sr": "Мы ищем недорогое жильё."
    },
    {
     "a": "die",
-    "w": "Hauptstadt",
-    "ru": "столица",
-    "s": "Berlin ist die Hauptstadt von Deutschland.",
-    "sr": "Берлин — столица Германии."
+    "w": "Buchung",
+    "ru": "бронирование",
+    "s": "Ihre Buchung ist bestätigt.",
+    "sr": "Ваше бронирование подтверждено."
+   },
+   {
+    "a": "die",
+    "w": "Sehenswürdigkeit",
+    "ru": "достопримечательность",
+    "s": "Berlin hat viele Sehenswürdigkeiten.",
+    "sr": "В Берлине много достопримечательностей."
+   },
+   {
+    "a": "der",
+    "w": "Reiseführer",
+    "ru": "путеводитель",
+    "s": "Im Reiseführer steht die Adresse.",
+    "sr": "В путеводителе указан адрес."
+   },
+   {
+    "a": "die",
+    "w": "Versicherung",
+    "ru": "страховка",
+    "s": "Die Versicherung zahlt den Schaden.",
+    "sr": "Страховка оплачивает ущерб."
+   },
+   {
+    "a": "der",
+    "w": "Pass",
+    "ru": "паспорт",
+    "s": "Ohne Pass darfst du nicht fliegen.",
+    "sr": "Без паспорта ты не можешь лететь."
+   },
+   {
+    "a": "der",
+    "w": "Zoll",
+    "ru": "таможня",
+    "s": "Am Zoll muss man den Koffer öffnen.",
+    "sr": "На таможне нужно открыть чемодан."
+   }
+  ]
+ },
+ {
+  "title": "В пути",
+  "words": [
+   {
+    "a": "verb",
+    "w": "ankommen",
+    "ru": "прибывать",
+    "s": "Der Zug soll um acht Uhr ankommen.",
+    "sr": "Поезд должен прибыть в восемь часов."
+   },
+   {
+    "a": "verb",
+    "w": "abfahren",
+    "ru": "уезжать (о транспорте)",
+    "s": "Der Bus will gleich abfahren.",
+    "sr": "Автобус сейчас отправится."
+   },
+   {
+    "a": "verb",
+    "w": "umsteigen",
+    "ru": "пересаживаться",
+    "s": "In Köln müssen wir umsteigen.",
+    "sr": "В Кёльне нам нужно пересесть."
+   },
+   {
+    "a": "verb",
+    "w": "einsteigen",
+    "ru": "садиться (в транспорт)",
+    "s": "Du kannst hier in den Bus einsteigen.",
+    "sr": "Ты можешь сесть в автобус здесь."
+   },
+   {
+    "a": "verb",
+    "w": "aussteigen",
+    "ru": "выходить (из транспорта)",
+    "s": "Wir müssen an der nächsten Haltestelle aussteigen.",
+    "sr": "Нам нужно выйти на следующей остановке."
+   },
+   {
+    "a": "verb",
+    "w": "buchen",
+    "ru": "бронировать",
+    "s": "Ich möchte ein Hotelzimmer buchen.",
+    "sr": "Я хочу забронировать номер в отеле."
+   },
+   {
+    "a": "verb",
+    "w": "packen",
+    "ru": "паковать",
+    "s": "Ich muss noch den Koffer packen.",
+    "sr": "Мне ещё нужно собрать чемодан."
+   },
+   {
+    "a": "verb",
+    "w": "reisen",
+    "ru": "путешествовать",
+    "s": "Wir wollen im Sommer nach Spanien reisen.",
+    "sr": "Летом мы хотим поехать в Испанию."
+   },
+   {
+    "a": "verb",
+    "w": "suchen",
+    "ru": "искать",
+    "s": "Ich muss meinen Schlüssel suchen.",
+    "sr": "Мне нужно поискать мой ключ."
+   },
+   {
+    "a": "verb",
+    "w": "finden",
+    "ru": "находить",
+    "s": "Ich kann meine Brille nicht finden.",
+    "sr": "Я не могу найти свои очки."
+   }
+  ]
+ },
+ {
+  "title": "Дорога",
+  "words": [
+   {
+    "a": "verb",
+    "w": "verlieren",
+    "ru": "терять",
+    "s": "Ich will meinen Schlüssel nicht verlieren.",
+    "sr": "Я не хочу потерять свой ключ."
+   },
+   {
+    "a": "verb",
+    "w": "erreichen",
+    "ru": "достигать",
+    "s": "Wir wollen den Zug noch erreichen.",
+    "sr": "Мы хотим ещё успеть на поезд."
+   },
+   {
+    "a": "verb",
+    "w": "führen",
+    "ru": "вести",
+    "s": "Dieser Weg soll zum See führen.",
+    "sr": "Эта дорога должна вести к озеру."
+   },
+   {
+    "a": "verb",
+    "w": "folgen",
+    "ru": "следовать",
+    "s": "Du musst nur dem Weg folgen.",
+    "sr": "Тебе нужно просто следовать по дороге."
+   },
+   {
+    "a": "verb",
+    "w": "begleiten",
+    "ru": "сопровождать",
+    "s": "Darf ich dich nach Hause begleiten?",
+    "sr": "Можно мне проводить тебя домой?"
+   },
+   {
+    "a": "verb",
+    "w": "treffen",
+    "ru": "встречать",
+    "s": "Ich will meine Freunde im Park treffen.",
+    "sr": "Я хочу встретить своих друзей в парке."
+   },
+   {
+    "a": "verb",
+    "w": "verabschieden",
+    "ru": "прощаться",
+    "s": "Wir müssen uns jetzt verabschieden.",
+    "sr": "Нам пора прощаться."
+   },
+   {
+    "a": "verb",
+    "w": "verlassen",
+    "ru": "покидать",
+    "s": "Er will die Stadt verlassen.",
+    "sr": "Он хочет покинуть город."
+   },
+   {
+    "a": "verb",
+    "w": "anhalten",
+    "ru": "останавливать",
+    "s": "Der Fahrer muss hier anhalten.",
+    "sr": "Водитель должен здесь остановиться."
+   },
+   {
+    "a": "verb",
+    "w": "parken",
+    "ru": "парковать",
+    "s": "Hier darf man nicht parken.",
+    "sr": "Здесь нельзя парковаться."
+   }
+  ]
+ },
+ {
+  "title": "Квартира",
+  "words": [
+   {
+    "a": "die",
+    "w": "Wohnung",
+    "ru": "квартира",
+    "s": "Unsere Wohnung hat drei Zimmer.",
+    "sr": "В нашей квартире три комнаты."
+   },
+   {
+    "a": "das",
+    "w": "Zimmer",
+    "ru": "комната",
+    "s": "Das Zimmer ist hell und groß.",
+    "sr": "Комната светлая и большая."
+   },
+   {
+    "a": "die",
+    "w": "Küche",
+    "ru": "кухня",
+    "s": "In der Küche steht ein neuer Tisch.",
+    "sr": "На кухне стоит новый стол."
+   },
+   {
+    "a": "das",
+    "w": "Badezimmer",
+    "ru": "ванная",
+    "s": "Das Badezimmer ist leider sehr klein.",
+    "sr": "Ванная, к сожалению, очень маленькая."
+   },
+   {
+    "a": "der",
+    "w": "Flur",
+    "ru": "прихожая",
+    "s": "Die Schuhe stehen im Flur.",
+    "sr": "Обувь стоит в прихожей."
+   },
+   {
+    "a": "der",
+    "w": "Balkon",
+    "ru": "балкон",
+    "s": "Im Sommer sitzen wir auf dem Balkon.",
+    "sr": "Летом мы сидим на балконе."
+   },
+   {
+    "a": "der",
+    "w": "Keller",
+    "ru": "подвал",
+    "s": "Das Fahrrad steht im Keller.",
+    "sr": "Велосипед стоит в подвале."
+   },
+   {
+    "a": "das",
+    "w": "Dach",
+    "ru": "крыша",
+    "s": "Das Dach ist schon sehr alt.",
+    "sr": "Крыша уже очень старая."
+   },
+   {
+    "a": "die",
+    "w": "Möbel",
+    "ru": "мебель",
+    "s": "Wir kaufen neue Möbel.",
+    "sr": "Мы покупаем новую мебель."
+   },
+   {
+    "a": "der",
+    "w": "Schrank",
+    "ru": "шкаф",
+    "s": "Die Jacke hängt im Schrank.",
+    "sr": "Куртка висит в шкафу."
+   }
+  ]
+ },
+ {
+  "title": "Мебель и быт",
+  "words": [
+   {
+    "a": "das",
+    "w": "Regal",
+    "ru": "полка",
+    "s": "Die Bücher stehen im Regal.",
+    "sr": "Книги стоят на полке."
+   },
+   {
+    "a": "der",
+    "w": "Teppich",
+    "ru": "ковёр",
+    "s": "Der Teppich ist sehr weich.",
+    "sr": "Ковёр очень мягкий."
+   },
+   {
+    "a": "der",
+    "w": "Spiegel",
+    "ru": "зеркало",
+    "s": "Im Flur hängt ein großer Spiegel.",
+    "sr": "В прихожей висит большое зеркало."
+   },
+   {
+    "a": "die",
+    "w": "Lampe",
+    "ru": "лампа",
+    "s": "Die Lampe auf dem Tisch ist kaputt.",
+    "sr": "Лампа на столе сломана."
+   },
+   {
+    "a": "der",
+    "w": "Schlüssel",
+    "ru": "ключ",
+    "s": "Ich finde meinen Schlüssel nicht.",
+    "sr": "Я не могу найти свой ключ."
+   },
+   {
+    "a": "die",
+    "w": "Miete",
+    "ru": "арендная плата",
+    "s": "Wir zahlen jeden Monat die Miete.",
+    "sr": "Мы каждый месяц платим арендную плату."
+   },
+   {
+    "a": "der",
+    "w": "Vermieter",
+    "ru": "арендодатель",
+    "s": "Der Vermieter ist sehr freundlich.",
+    "sr": "Арендодатель очень дружелюбный."
+   },
+   {
+    "a": "der",
+    "w": "Haushalt",
+    "ru": "домашнее хозяйство",
+    "s": "Im Haushalt gibt es immer viel zu tun.",
+    "sr": "В домашнем хозяйстве всегда много дел."
+   },
+   {
+    "a": "der",
+    "w": "Müll",
+    "ru": "мусор",
+    "s": "Bitte bring den Müll raus.",
+    "sr": "Пожалуйста, вынеси мусор."
+   },
+   {
+    "a": "die",
+    "w": "Wäsche",
+    "ru": "бельё, стирка",
+    "s": "Die Wäsche ist noch nass.",
+    "sr": "Бельё ещё мокрое."
+   }
+  ]
+ },
+ {
+  "title": "Еда и здоровье",
+  "words": [
+   {
+    "a": "das",
+    "w": "Geschirr",
+    "ru": "посуда",
+    "s": "Nach dem Essen spüle ich das Geschirr.",
+    "sr": "После еды я мою посуду."
+   },
+   {
+    "a": "das",
+    "w": "Rezept",
+    "ru": "рецепт",
+    "s": "Ich suche ein einfaches Rezept für Suppe.",
+    "sr": "Я ищу простой рецепт супа."
+   },
+   {
+    "a": "die",
+    "w": "Zutat",
+    "ru": "ингредиент",
+    "s": "Für den Kuchen brauchen wir fünf Zutaten.",
+    "sr": "Для пирога нам нужно пять ингредиентов."
+   },
+   {
+    "a": "das",
+    "w": "Gericht",
+    "ru": "блюдо",
+    "s": "Dieses Gericht schmeckt wunderbar.",
+    "sr": "Это блюдо очень вкусное."
+   },
+   {
+    "a": "die",
+    "w": "Portion",
+    "ru": "порция",
+    "s": "Eine Portion reicht für mich.",
+    "sr": "Мне хватит одной порции."
+   },
+   {
+    "a": "der",
+    "w": "Geschmack",
+    "ru": "вкус",
+    "s": "Der Geschmack ist wirklich sehr gut.",
+    "sr": "Вкус действительно очень хороший."
+   },
+   {
+    "a": "die",
+    "w": "Gesundheit",
+    "ru": "здоровье",
+    "s": "Gesundheit ist das Wichtigste im Leben.",
+    "sr": "Здоровье — самое важное в жизни."
+   },
+   {
+    "a": "die",
+    "w": "Krankheit",
+    "ru": "болезнь",
+    "s": "Seine Krankheit dauert schon eine Woche.",
+    "sr": "Его болезнь длится уже неделю."
+   },
+   {
+    "a": "die",
+    "w": "Erkältung",
+    "ru": "простуда",
+    "s": "Ich habe eine starke Erkältung.",
+    "sr": "У меня сильная простуда."
+   },
+   {
+    "a": "die",
+    "w": "Schmerzen",
+    "ru": "боли",
+    "s": "Ich habe seit gestern Schmerzen im Rücken.",
+    "sr": "Со вчерашнего дня у меня боли в спине."
+   }
+  ]
+ },
+ {
+  "title": "У врача",
+  "words": [
+   {
+    "a": "das",
+    "w": "Fieber",
+    "ru": "температура",
+    "s": "Das Kind hat hohes Fieber.",
+    "sr": "У ребёнка высокая температура."
+   },
+   {
+    "a": "die",
+    "w": "Apotheke",
+    "ru": "аптека",
+    "s": "Die Apotheke ist neben der Bank.",
+    "sr": "Аптека рядом с банком."
+   },
+   {
+    "a": "das",
+    "w": "Medikament",
+    "ru": "лекарство",
+    "s": "Er muss dreimal täglich das Medikament nehmen.",
+    "sr": "Ему нужно принимать лекарство три раза в день."
+   },
+   {
+    "a": "die",
+    "w": "Praxis",
+    "ru": "кабинет врача",
+    "s": "Die Praxis öffnet um acht Uhr.",
+    "sr": "Кабинет врача открывается в восемь часов."
+   },
+   {
+    "a": "die",
+    "w": "Untersuchung",
+    "ru": "обследование",
+    "s": "Die Untersuchung dauert nur kurz.",
+    "sr": "Обследование длится недолго."
+   },
+   {
+    "a": "die",
+    "w": "Verletzung",
+    "ru": "травма",
+    "s": "Die Verletzung ist nicht gefährlich.",
+    "sr": "Травма не опасна."
+   },
+   {
+    "a": "die",
+    "w": "Erholung",
+    "ru": "отдых, восстановление",
+    "s": "Nach der Arbeit brauche ich Erholung.",
+    "sr": "После работы мне нужен отдых."
+   },
+   {
+    "a": "die",
+    "w": "Bewegung",
+    "ru": "движение",
+    "s": "Bewegung ist gut für die Gesundheit.",
+    "sr": "Движение полезно для здоровья."
+   },
+   {
+    "a": "die",
+    "w": "Ernährung",
+    "ru": "питание",
+    "s": "Gesunde Ernährung ist sehr wichtig.",
+    "sr": "Здоровое питание очень важно."
+   },
+   {
+    "a": "die",
+    "w": "Routine",
+    "ru": "распорядок",
+    "s": "Meine Routine am Morgen ist immer gleich.",
+    "sr": "Мой утренний распорядок всегда одинаков."
+   }
+  ]
+ },
+ {
+  "title": "Дом и кухня",
+  "words": [
+   {
+    "a": "verb",
+    "w": "aufräumen",
+    "ru": "убирать",
+    "s": "Ich muss mein Zimmer aufräumen.",
+    "sr": "Мне нужно убрать свою комнату."
+   },
+   {
+    "a": "verb",
+    "w": "putzen",
+    "ru": "чистить, мыть",
+    "s": "Am Samstag wollen wir die Wohnung putzen.",
+    "sr": "В субботу мы хотим убрать квартиру."
+   },
+   {
+    "a": "verb",
+    "w": "kochen",
+    "ru": "готовить",
+    "s": "Ich kann gut kochen.",
+    "sr": "Я хорошо умею готовить."
+   },
+   {
+    "a": "verb",
+    "w": "braten",
+    "ru": "жарить",
+    "s": "Du musst das Fleisch zehn Minuten braten.",
+    "sr": "Мясо нужно жарить десять минут."
+   },
+   {
+    "a": "verb",
+    "w": "backen",
+    "ru": "печь",
+    "s": "Ich möchte einen Kuchen backen.",
+    "sr": "Я хочу испечь пирог."
+   },
+   {
+    "a": "verb",
+    "w": "schneiden",
+    "ru": "резать",
+    "s": "Kannst du bitte das Brot schneiden?",
+    "sr": "Можешь, пожалуйста, нарезать хлеб?"
+   },
+   {
+    "a": "verb",
+    "w": "probieren",
+    "ru": "пробовать",
+    "s": "Willst du die Suppe probieren?",
+    "sr": "Хочешь попробовать суп?"
+   },
+   {
+    "a": "verb",
+    "w": "schmecken",
+    "ru": "быть вкусным",
+    "s": "Die Suppe soll gut schmecken.",
+    "sr": "Суп должен быть вкусным."
+   },
+   {
+    "a": "verb",
+    "w": "sparen",
+    "ru": "экономить",
+    "s": "Wir wollen Geld sparen.",
+    "sr": "Мы хотим экономить деньги."
+   },
+   {
+    "a": "verb",
+    "w": "ausgeben",
+    "ru": "тратить",
+    "s": "Ich will nicht zu viel Geld ausgeben.",
+    "sr": "Я не хочу тратить слишком много денег."
+   }
+  ]
+ },
+ {
+  "title": "Общество",
+  "words": [
+   {
+    "a": "die",
+    "w": "Gesellschaft",
+    "ru": "общество",
+    "s": "Die Gesellschaft verändert sich schnell.",
+    "sr": "Общество быстро меняется."
+   },
+   {
+    "a": "die",
+    "w": "Gemeinschaft",
+    "ru": "сообщество",
+    "s": "In der Gemeinschaft helfen alle einander.",
+    "sr": "В сообществе все помогают друг другу."
+   },
+   {
+    "a": "die",
+    "w": "Bevölkerung",
+    "ru": "население",
+    "s": "Die Bevölkerung wächst jedes Jahr.",
+    "sr": "Население растёт каждый год."
    },
    {
     "a": "der",
@@ -1866,386 +1531,721 @@ const LEVELS = [
     "sr": "В городе два миллиона жителей."
    },
    {
+    "a": "der",
+    "w": "Nachbar",
+    "ru": "сосед",
+    "s": "Unser Nachbar ist sehr nett.",
+    "sr": "Наш сосед очень приятный."
+   },
+   {
+    "a": "der",
+    "w": "Gast",
+    "ru": "гость",
+    "s": "Heute Abend kommt ein Gast zu uns.",
+    "sr": "Сегодня вечером к нам придёт гость."
+   },
+   {
+    "a": "der",
+    "w": "Bekannte",
+    "ru": "знакомый",
+    "s": "Der Bekannte meiner Schwester wohnt in Köln.",
+    "sr": "Знакомый моей сестры живёт в Кёльне."
+   },
+   {
+    "a": "der",
+    "w": "Freund",
+    "ru": "друг",
+    "s": "Mein bester Freund wohnt in Wien.",
+    "sr": "Мой лучший друг живёт в Вене."
+   },
+   {
     "a": "die",
-    "w": "Nachbarschaft",
-    "ru": "район, соседи",
-    "s": "In meiner Nachbarschaft gibt es einen Park.",
-    "sr": "В моём районе есть парк."
+    "w": "Verwandte",
+    "ru": "родственница",
+    "s": "Meine Verwandte kommt zu Besuch.",
+    "sr": "Моя родственница приезжает в гости."
+   },
+   {
+    "a": "die",
+    "w": "Familie",
+    "ru": "семья",
+    "s": "Meine Familie ist nicht groß.",
+    "sr": "Моя семья небольшая."
    }
   ]
  },
  {
-  "title": "Вещи",
+  "title": "Семья и эмоции",
   "words": [
    {
-    "a": "der",
-    "w": "Schlüssel",
-    "ru": "ключ",
-    "s": "Wo ist mein Schlüssel?",
-    "sr": "Где мой ключ?"
+    "a": "die",
+    "w": "Ehe",
+    "ru": "брак",
+    "s": "Ihre Ehe ist sehr glücklich.",
+    "sr": "Их брак очень счастливый."
    },
    {
     "a": "die",
-    "w": "Tasche",
-    "ru": "сумка",
-    "s": "Meine Tasche ist zu schwer.",
-    "sr": "Моя сумка слишком тяжёлая."
+    "w": "Kindheit",
+    "ru": "детство",
+    "s": "Meine Kindheit war sehr schön.",
+    "sr": "Моё детство было очень счастливым."
    },
    {
     "a": "die",
-    "w": "Brille",
-    "ru": "очки",
-    "s": "Ich brauche eine neue Brille.",
-    "sr": "Мне нужны новые очки."
-   },
-   {
-    "a": "der",
-    "w": "Regenschirm",
-    "ru": "зонт",
-    "s": "Nimm bitte den Regenschirm mit.",
-    "sr": "Возьми, пожалуйста, зонт."
-   },
-   {
-    "a": "der",
-    "w": "Geldbeutel",
-    "ru": "кошелёк",
-    "s": "Mein Geldbeutel liegt zu Hause.",
-    "sr": "Мой кошелёк лежит дома."
+    "w": "Jugend",
+    "ru": "молодёжь",
+    "s": "Die Jugend trifft sich im Park.",
+    "sr": "Молодёжь встречается в парке."
    },
    {
     "a": "das",
-    "w": "Handtuch",
-    "ru": "полотенце",
-    "s": "Das Handtuch ist nass.",
-    "sr": "Полотенце мокрое."
+    "w": "Alter",
+    "ru": "возраст",
+    "s": "Im Alter von zehn Jahren lernt man schnell.",
+    "sr": "В возрасте десяти лет учатся быстро."
+   },
+   {
+    "a": "der",
+    "w": "Charakter",
+    "ru": "характер",
+    "s": "Sie hat einen starken Charakter.",
+    "sr": "У неё сильный характер."
    },
    {
     "a": "die",
-    "w": "Seife",
-    "ru": "мыло",
-    "s": "Hast du noch Seife?",
-    "sr": "У тебя ещё есть мыло?"
+    "w": "Eigenschaft",
+    "ru": "качество, черта",
+    "s": "Geduld ist eine gute Eigenschaft.",
+    "sr": "Терпение — хорошее качество."
    },
    {
     "a": "die",
-    "w": "Zahnbürste",
-    "ru": "зубная щётка",
-    "s": "Vergiss deine Zahnbürste nicht.",
-    "sr": "Не забудь свою зубную щётку."
+    "w": "Stimmung",
+    "ru": "настроение",
+    "s": "Die Stimmung auf der Party ist super.",
+    "sr": "Настроение на вечеринке супер."
    },
    {
     "a": "die",
-    "w": "Kerze",
-    "ru": "свеча",
-    "s": "Die Kerze brennt auf dem Tisch.",
-    "sr": "Свеча горит на столе."
+    "w": "Freude",
+    "ru": "радость",
+    "s": "Die Kinder haben viel Freude.",
+    "sr": "У детей много радости."
    },
    {
     "a": "die",
-    "w": "Schere",
-    "ru": "ножницы",
-    "s": "Ich brauche eine Schere.",
-    "sr": "Мне нужны ножницы."
+    "w": "Angst",
+    "ru": "страх",
+    "s": "Ich habe keine Angst vor Hunden.",
+    "sr": "Я не боюсь собак."
+   },
+   {
+    "a": "die",
+    "w": "Sorge",
+    "ru": "забота, тревога",
+    "s": "Die Sorge um die Kinder ist groß.",
+    "sr": "Тревога за детей велика."
    }
   ]
  },
  {
-  "title": "Техника",
+  "title": "Чувства и качества",
   "words": [
    {
-    "a": "der",
-    "w": "Drucker",
-    "ru": "принтер",
-    "s": "Der Drucker hat kein Papier.",
-    "sr": "В принтере нет бумаги."
+    "a": "die",
+    "w": "Hoffnung",
+    "ru": "надежда",
+    "s": "Wir haben noch Hoffnung.",
+    "sr": "У нас ещё есть надежда."
    },
    {
     "a": "die",
-    "w": "Kamera",
-    "ru": "камера",
-    "s": "Die Kamera ist neu.",
-    "sr": "Камера новая."
-   },
-   {
-    "a": "die",
-    "w": "Batterie",
-    "ru": "батарейка",
-    "s": "Die Batterie ist schon wieder leer.",
-    "sr": "Батарейка уже снова села."
-   },
-   {
-    "a": "das",
-    "w": "Kabel",
-    "ru": "кабель",
-    "s": "Ich suche ein Kabel für mein Handy.",
-    "sr": "Я ищу кабель для моего телефона."
+    "w": "Ruhe",
+    "ru": "спокойствие",
+    "s": "Am Abend brauche ich Ruhe.",
+    "sr": "Вечером мне нужно спокойствие."
    },
    {
     "a": "der",
-    "w": "Bildschirm",
-    "ru": "экран",
-    "s": "Der Bildschirm ist sehr hell.",
-    "sr": "Экран очень яркий."
-   },
-   {
-    "a": "die",
-    "w": "Tastatur",
-    "ru": "клавиатура",
-    "s": "Die Tastatur ist kaputt.",
-    "sr": "Клавиатура сломана."
-   },
-   {
-    "a": "das",
-    "w": "Werkzeug",
-    "ru": "инструмент",
-    "s": "Mein Vater hat gutes Werkzeug.",
-    "sr": "У моего отца хороший инструмент."
+    "w": "Stress",
+    "ru": "стресс",
+    "s": "Im Job habe ich viel Stress.",
+    "sr": "На работе у меня много стресса."
    },
    {
     "a": "der",
-    "w": "Hammer",
-    "ru": "молоток",
-    "s": "Gib mir bitte den Hammer.",
-    "sr": "Дай мне, пожалуйста, молоток."
+    "w": "Ärger",
+    "ru": "злость, досада",
+    "s": "Mein Ärger ist schnell vorbei.",
+    "sr": "Моя злость быстро проходит."
    },
    {
     "a": "die",
-    "w": "Maschine",
-    "ru": "машина, аппарат",
-    "s": "Die Maschine läuft nicht mehr.",
-    "sr": "Машина больше не работает."
+    "w": "Geduld",
+    "ru": "терпение",
+    "s": "Mit Kindern braucht man viel Geduld.",
+    "sr": "С детьми нужно много терпения."
+   },
+   {
+    "a": "der",
+    "w": "Mut",
+    "ru": "смелость",
+    "s": "Du hast sehr viel Mut.",
+    "sr": "У тебя очень много смелости."
+   },
+   {
+    "a": "der",
+    "w": "Respekt",
+    "ru": "уважение",
+    "s": "Man muss alte Menschen mit Respekt behandeln.",
+    "sr": "К пожилым людям нужно относиться с уважением."
    },
    {
     "a": "das",
-    "w": "Licht",
-    "ru": "свет",
-    "s": "Mach bitte das Licht an.",
-    "sr": "Включи, пожалуйста, свет."
+    "w": "Vertrauen",
+    "ru": "доверие",
+    "s": "Ich habe großes Vertrauen zu ihr.",
+    "sr": "У меня большое доверие к ней."
+   },
+   {
+    "a": "die",
+    "w": "Freundlichkeit",
+    "ru": "дружелюбие",
+    "s": "Seine Freundlichkeit gefällt mir.",
+    "sr": "Мне нравится его дружелюбие."
+   },
+   {
+    "a": "die",
+    "w": "Höflichkeit",
+    "ru": "вежливость",
+    "s": "Höflichkeit ist im Alltag wichtig.",
+    "sr": "Вежливость важна в повседневной жизни."
    }
   ]
  },
  {
-  "title": "Учреждения",
+  "title": "Поддержка",
   "words": [
    {
-    "a": "das",
-    "w": "Amt",
-    "ru": "ведомство, учреждение",
-    "s": "Das Amt ist nur vormittags geöffnet.",
-    "sr": "Учреждение открыто только до обеда."
+    "a": "verb",
+    "w": "vertrauen",
+    "ru": "доверять",
+    "s": "Du kannst mir vertrauen.",
+    "sr": "Ты можешь мне доверять."
    },
    {
-    "a": "das",
-    "w": "Formular",
-    "ru": "бланк, форма",
-    "s": "Bitte füllen Sie das Formular aus.",
-    "sr": "Пожалуйста, заполните бланк."
+    "a": "verb",
+    "w": "misstrauen",
+    "ru": "не доверять",
+    "s": "Ich will niemandem misstrauen.",
+    "sr": "Я не хочу никому не доверять."
    },
    {
-    "a": "der",
-    "w": "Antrag",
-    "ru": "заявление",
-    "s": "Ich muss einen Antrag stellen.",
-    "sr": "Мне нужно подать заявление."
+    "a": "verb",
+    "w": "unterstützen",
+    "ru": "поддерживать",
+    "s": "Meine Eltern wollen mich unterstützen.",
+    "sr": "Мои родители хотят меня поддерживать."
    },
    {
-    "a": "der",
-    "w": "Vertrag",
-    "ru": "договор",
-    "s": "Der Vertrag läuft ein Jahr.",
-    "sr": "Договор действует один год."
+    "a": "verb",
+    "w": "helfen",
+    "ru": "помогать",
+    "s": "Kannst du mir bitte helfen?",
+    "sr": "Можешь мне, пожалуйста, помочь?"
    },
    {
-    "a": "die",
-    "w": "Miete",
-    "ru": "арендная плата",
-    "s": "Die Miete ist sehr hoch.",
-    "sr": "Арендная плата очень высокая."
+    "a": "verb",
+    "w": "schützen",
+    "ru": "защищать",
+    "s": "Der Helm soll dich schützen.",
+    "sr": "Шлем должен тебя защищать."
    },
    {
-    "a": "die",
-    "w": "Versicherung",
-    "ru": "страховка",
-    "s": "Ich habe eine Versicherung für mein Auto.",
-    "sr": "У меня есть страховка на машину."
+    "a": "verb",
+    "w": "warnen",
+    "ru": "предупреждать",
+    "s": "Ich muss dich vor dem Hund warnen.",
+    "sr": "Я должен предупредить тебя о собаке."
    },
    {
-    "a": "die",
-    "w": "Polizei",
-    "ru": "полиция",
-    "s": "Die Polizei kommt sofort.",
-    "sr": "Полиция приедет сразу."
+    "a": "verb",
+    "w": "trösten",
+    "ru": "утешать",
+    "s": "Sie will ihren Sohn trösten.",
+    "sr": "Она хочет утешить своего сына."
    },
    {
-    "a": "der",
-    "w": "Ausweis",
-    "ru": "удостоверение личности",
-    "s": "Haben Sie Ihren Ausweis dabei?",
-    "sr": "У вас с собой удостоверение личности?"
+    "a": "verb",
+    "w": "loben",
+    "ru": "хвалить",
+    "s": "Der Lehrer will die Schüler loben.",
+    "sr": "Учитель хочет похвалить учеников."
    },
    {
-    "a": "die",
-    "w": "Unterschrift",
-    "ru": "подпись",
-    "s": "Hier fehlt noch Ihre Unterschrift.",
-    "sr": "Здесь ещё не хватает вашей подписи."
+    "a": "verb",
+    "w": "kritisieren",
+    "ru": "критиковать",
+    "s": "Man darf nicht alles kritisieren.",
+    "sr": "Нельзя всё критиковать."
    },
    {
-    "a": "die",
-    "w": "Regel",
-    "ru": "правило",
-    "s": "Das ist eine wichtige Regel.",
-    "sr": "Это важное правило."
+    "a": "verb",
+    "w": "streiten",
+    "ru": "спорить",
+    "s": "Wir wollen nicht mehr streiten.",
+    "sr": "Мы больше не хотим спорить."
    }
   ]
  },
  {
-  "title": "Праздники и культура",
+  "title": "Отношения",
   "words": [
    {
-    "a": "das",
-    "w": "Fest",
-    "ru": "праздник",
-    "s": "Das Fest beginnt am Abend.",
-    "sr": "Праздник начинается вечером."
+    "a": "verb",
+    "w": "versöhnen",
+    "ru": "мирить",
+    "s": "Wir wollen die beiden Freunde versöhnen.",
+    "sr": "Мы хотим помирить двух друзей."
    },
    {
-    "a": "das",
-    "w": "Geschenk",
-    "ru": "подарок",
-    "s": "Das Geschenk ist für dich.",
-    "sr": "Подарок для тебя."
+    "a": "verb",
+    "w": "sich kümmern",
+    "ru": "заботиться",
+    "s": "Ich muss mich um die Kinder kümmern.",
+    "sr": "Мне нужно заботиться о детях."
    },
    {
-    "a": "die",
-    "w": "Einladung",
-    "ru": "приглашение",
-    "s": "Danke für die Einladung.",
-    "sr": "Спасибо за приглашение."
+    "a": "verb",
+    "w": "sich freuen",
+    "ru": "радоваться",
+    "s": "Ich werde mich sehr über deinen Besuch freuen.",
+    "sr": "Я очень обрадуюсь твоему визиту."
    },
    {
-    "a": "die",
-    "w": "Hochzeit",
-    "ru": "свадьба",
-    "s": "Die Hochzeit ist im Mai.",
-    "sr": "Свадьба в мае."
+    "a": "verb",
+    "w": "sich ärgern",
+    "ru": "злиться",
+    "s": "Du sollst dich nicht über Kleinigkeiten ärgern.",
+    "sr": "Не стоит злиться из-за мелочей."
    },
    {
-    "a": "das",
-    "w": "Weihnachten",
-    "ru": "Рождество",
-    "s": "Zu Weihnachten besuchen wir meine Eltern.",
-    "sr": "На Рождество мы навещаем моих родителей."
+    "a": "verb",
+    "w": "sich Sorgen machen",
+    "ru": "беспокоиться",
+    "s": "Du musst dir keine Sorgen machen.",
+    "sr": "Тебе не нужно беспокоиться."
    },
    {
-    "a": "die",
-    "w": "Tradition",
-    "ru": "традиция",
-    "s": "Das ist bei uns eine alte Tradition.",
-    "sr": "У нас это старая традиция."
+    "a": "verb",
+    "w": "sich fühlen",
+    "ru": "чувствовать себя",
+    "s": "Ich möchte mich hier wie zu Hause fühlen.",
+    "sr": "Я хочу чувствовать себя здесь как дома."
    },
    {
-    "a": "das",
-    "w": "Museum",
-    "ru": "музей",
-    "s": "Das Museum ist montags geschlossen.",
-    "sr": "Музей закрыт по понедельникам."
+    "a": "verb",
+    "w": "sich verhalten",
+    "ru": "вести себя",
+    "s": "Wie soll man sich im Notfall verhalten?",
+    "sr": "Как нужно вести себя в экстренной ситуации?"
    },
    {
-    "a": "das",
-    "w": "Theater",
-    "ru": "театр",
-    "s": "Wir gehen heute ins Theater.",
-    "sr": "Сегодня мы идём в театр."
+    "a": "verb",
+    "w": "sich gewöhnen",
+    "ru": "привыкать",
+    "s": "Ich muss mich an das Wetter gewöhnen.",
+    "sr": "Мне нужно привыкнуть к погоде."
    },
    {
-    "a": "das",
-    "w": "Bild",
-    "ru": "картина, изображение",
-    "s": "An der Wand hängt ein großes Bild.",
-    "sr": "На стене висит большая картина."
+    "a": "verb",
+    "w": "sich interessieren",
+    "ru": "интересоваться",
+    "s": "Ich will mich mehr für Politik interessieren.",
+    "sr": "Я хочу больше интересоваться политикой."
    },
    {
-    "a": "der",
-    "w": "Gruß",
-    "ru": "привет",
-    "s": "Ich schicke dir einen herzlichen Gruß.",
-    "sr": "Я посылаю тебе сердечный привет."
+    "a": "verb",
+    "w": "sich entwickeln",
+    "ru": "развиваться",
+    "s": "Das Kind soll sich gut entwickeln.",
+    "sr": "Ребёнок должен хорошо развиваться."
    }
   ]
  },
  {
-  "title": "Язык и общение",
+  "title": "Прилагательные",
   "words": [
    {
-    "a": "der",
-    "w": "Grund",
-    "ru": "причина",
-    "s": "Was ist der Grund dafür?",
-    "sr": "В чём причина этого?"
+    "a": "adj",
+    "w": "wichtig",
+    "ru": "важный",
+    "s": "Das ist heute sehr wichtig.",
+    "sr": "Это сегодня очень важно."
    },
    {
-    "a": "das",
-    "w": "Beispiel",
-    "ru": "пример",
-    "s": "Gib mir bitte ein Beispiel.",
-    "sr": "Приведи мне, пожалуйста, пример."
+    "a": "adj",
+    "w": "nötig",
+    "ru": "нужный",
+    "s": "Eine Anmeldung ist nicht nötig.",
+    "sr": "Регистрация не нужна."
    },
    {
-    "a": "die",
-    "w": "Frage",
-    "ru": "вопрос",
-    "s": "Ich habe eine Frage.",
-    "sr": "У меня есть вопрос."
+    "a": "adj",
+    "w": "möglich",
+    "ru": "возможный",
+    "s": "Ist das heute noch möglich?",
+    "sr": "Это ещё возможно сегодня?"
    },
    {
-    "a": "die",
-    "w": "Antwort",
-    "ru": "ответ",
-    "s": "Die Antwort ist richtig.",
-    "sr": "Ответ правильный."
+    "a": "adj",
+    "w": "typisch",
+    "ru": "типичный",
+    "s": "Das ist ein typisches Gericht aus Bayern.",
+    "sr": "Это типичное блюдо из Баварии."
    },
    {
-    "a": "die",
-    "w": "Sprache",
-    "ru": "язык",
-    "s": "Deutsch ist eine schöne Sprache.",
-    "sr": "Немецкий — красивый язык."
+    "a": "adj",
+    "w": "deutlich",
+    "ru": "чёткий, явный",
+    "s": "Bitte sprich ein bisschen deutlicher.",
+    "sr": "Пожалуйста, говори немного чётче."
    },
    {
-    "a": "das",
-    "w": "Wort",
-    "ru": "слово",
-    "s": "Dieses Wort kenne ich nicht.",
-    "sr": "Это слово я не знаю."
+    "a": "adj",
+    "w": "genau",
+    "ru": "точный",
+    "s": "Ich weiß es leider nicht genau.",
+    "sr": "К сожалению, я не знаю точно."
    },
    {
-    "a": "der",
-    "w": "Satz",
-    "ru": "предложение",
-    "s": "Bitte schreibe einen Satz.",
-    "sr": "Пожалуйста, напиши предложение."
+    "a": "adj",
+    "w": "ähnlich",
+    "ru": "похожий",
+    "s": "Die beiden Brüder sehen sich ähnlich.",
+    "sr": "Два брата похожи друг на друга."
    },
    {
-    "a": "die",
-    "w": "Information",
-    "ru": "информация",
-    "s": "Ich brauche mehr Information.",
-    "sr": "Мне нужно больше информации."
+    "a": "adj",
+    "w": "unterschiedlich",
+    "ru": "разный",
+    "s": "Wir haben unterschiedliche Meinungen.",
+    "sr": "У нас разные мнения."
    },
    {
-    "a": "der",
-    "w": "Unterschied",
-    "ru": "разница",
-    "s": "Was ist der Unterschied?",
-    "sr": "В чём разница?"
+    "a": "adj",
+    "w": "bekannt",
+    "ru": "известный",
+    "s": "Dieser Sänger ist sehr bekannt.",
+    "sr": "Этот певец очень известен."
    },
    {
-    "a": "die",
-    "w": "Erfahrung",
-    "ru": "опыт",
-    "s": "Ich habe viel Erfahrung.",
-    "sr": "У меня большой опыт."
+    "a": "adj",
+    "w": "fremd",
+    "ru": "чужой, незнакомый",
+    "s": "In einer fremden Stadt ist alles neu.",
+    "sr": "В чужом городе всё ново."
+   }
+  ]
+ },
+ {
+  "title": "Описание",
+  "words": [
+   {
+    "a": "adj",
+    "w": "sicher",
+    "ru": "надёжный, уверенный",
+    "s": "Dieses Auto ist sehr sicher.",
+    "sr": "Эта машина очень надёжная."
+   },
+   {
+    "a": "adj",
+    "w": "gefährlich",
+    "ru": "опасный",
+    "s": "Die Straße ist nachts gefährlich.",
+    "sr": "Ночью эта улица опасна."
+   },
+   {
+    "a": "adj",
+    "w": "nützlich",
+    "ru": "полезный",
+    "s": "Das Wörterbuch ist sehr nützlich.",
+    "sr": "Словарь очень полезен."
+   },
+   {
+    "a": "adj",
+    "w": "schädlich",
+    "ru": "вредный",
+    "s": "Rauchen ist schädlich für die Gesundheit.",
+    "sr": "Курение вредно для здоровья."
+   },
+   {
+    "a": "adj",
+    "w": "erfolgreich",
+    "ru": "успешный",
+    "s": "Sie ist eine erfolgreiche Ärztin.",
+    "sr": "Она успешный врач."
+   },
+   {
+    "a": "adj",
+    "w": "schwierig",
+    "ru": "сложный",
+    "s": "Die Aufgabe ist ziemlich schwierig.",
+    "sr": "Задание довольно сложное."
+   },
+   {
+    "a": "adj",
+    "w": "einfach",
+    "ru": "простой",
+    "s": "Das Rezept ist ganz einfach.",
+    "sr": "Рецепт очень простой."
+   },
+   {
+    "a": "adj",
+    "w": "schnell",
+    "ru": "быстрый",
+    "s": "Der Zug fährt sehr schnell.",
+    "sr": "Поезд едет очень быстро."
+   },
+   {
+    "a": "adj",
+    "w": "langsam",
+    "ru": "медленный",
+    "s": "Bitte sprechen Sie etwas langsamer.",
+    "sr": "Пожалуйста, говорите немного медленнее."
+   },
+   {
+    "a": "adv",
+    "w": "sofort",
+    "ru": "сразу",
+    "s": "Ich komme sofort zu dir.",
+    "sr": "Я сразу к тебе приду."
+   }
+  ]
+ },
+ {
+  "title": "Наречия",
+  "words": [
+   {
+    "a": "adv",
+    "w": "bald",
+    "ru": "скоро",
+    "s": "Wir sehen uns bald wieder.",
+    "sr": "Мы скоро снова увидимся."
+   },
+   {
+    "a": "adv",
+    "w": "bisher",
+    "ru": "до сих пор",
+    "s": "Bisher habe ich keine Probleme gehabt.",
+    "sr": "До сих пор у меня не было проблем."
+   },
+   {
+    "a": "adv",
+    "w": "bereits",
+    "ru": "уже",
+    "s": "Ich habe die Aufgabe bereits gemacht.",
+    "sr": "Я уже сделал это задание."
+   },
+   {
+    "a": "adv",
+    "w": "noch",
+    "ru": "ещё",
+    "s": "Ich habe noch keine Antwort bekommen.",
+    "sr": "Я ещё не получил ответа."
+   },
+   {
+    "a": "adv",
+    "w": "kaum",
+    "ru": "едва",
+    "s": "Ich habe heute kaum Zeit.",
+    "sr": "Сегодня у меня почти нет времени."
+   },
+   {
+    "a": "adv",
+    "w": "fast",
+    "ru": "почти",
+    "s": "Der Kuchen ist fast fertig.",
+    "sr": "Пирог почти готов."
+   },
+   {
+    "a": "adv",
+    "w": "etwa",
+    "ru": "примерно",
+    "s": "Der Weg dauert etwa zehn Minuten.",
+    "sr": "Дорога занимает примерно десять минут."
+   },
+   {
+    "a": "adv",
+    "w": "überhaupt",
+    "ru": "вообще",
+    "s": "Ich habe überhaupt keine Zeit.",
+    "sr": "У меня вообще нет времени."
+   },
+   {
+    "a": "adv",
+    "w": "zumindest",
+    "ru": "по крайней мере",
+    "s": "Ruf mich zumindest kurz an.",
+    "sr": "Позвони мне хотя бы ненадолго."
+   },
+   {
+    "a": "adv",
+    "w": "außerdem",
+    "ru": "кроме того",
+    "s": "Außerdem habe ich keinen Hunger.",
+    "sr": "Кроме того, я не голоден."
+   }
+  ]
+ },
+ {
+  "title": "Связки",
+  "words": [
+   {
+    "a": "adv",
+    "w": "deshalb",
+    "ru": "поэтому",
+    "s": "Es regnet, deshalb bleiben wir zu Hause.",
+    "sr": "Идёт дождь, поэтому мы остаёмся дома."
+   },
+   {
+    "a": "adv",
+    "w": "trotzdem",
+    "ru": "несмотря на это",
+    "s": "Ich bin müde, aber ich gehe trotzdem arbeiten.",
+    "sr": "Я устал, но всё равно иду на работу."
+   },
+   {
+    "a": "adv",
+    "w": "allerdings",
+    "ru": "правда, однако",
+    "s": "Das Hotel ist schön, allerdings ist es teuer.",
+    "sr": "Отель красивый, однако он дорогой."
+   },
+   {
+    "a": "adv",
+    "w": "nämlich",
+    "ru": "а именно",
+    "s": "Ich kann nicht kommen, ich bin nämlich krank.",
+    "sr": "Я не могу прийти, я ведь болен."
+   },
+   {
+    "a": "adv",
+    "w": "eigentlich",
+    "ru": "вообще-то, на самом деле",
+    "s": "Eigentlich wollte ich heute früh schlafen gehen.",
+    "sr": "Вообще-то я хотел сегодня лечь пораньше."
+   },
+   {
+    "a": "adv",
+    "w": "vermutlich",
+    "ru": "вероятно",
+    "s": "Er kommt vermutlich etwas später.",
+    "sr": "Он, вероятно, придёт чуть позже."
+   },
+   {
+    "a": "adv",
+    "w": "wahrscheinlich",
+    "ru": "вероятно",
+    "s": "Morgen regnet es wahrscheinlich.",
+    "sr": "Завтра, вероятно, будет дождь."
+   },
+   {
+    "a": "adv",
+    "w": "tatsächlich",
+    "ru": "действительно",
+    "s": "Das ist tatsächlich passiert.",
+    "sr": "Это действительно произошло."
+   },
+   {
+    "a": "adv",
+    "w": "zufällig",
+    "ru": "случайно",
+    "s": "Ich habe sie zufällig im Park getroffen.",
+    "sr": "Я случайно встретил её в парке."
+   },
+   {
+    "a": "adv",
+    "w": "absichtlich",
+    "ru": "специально",
+    "s": "Er hat das nicht absichtlich gemacht.",
+    "sr": "Он сделал это не специально."
+   }
+  ]
+ },
+ {
+  "title": "Оценки",
+  "words": [
+   {
+    "a": "adj",
+    "w": "gemeinsam",
+    "ru": "совместно",
+    "s": "Wir kochen heute gemeinsam.",
+    "sr": "Сегодня мы готовим вместе."
+   },
+   {
+    "a": "adj",
+    "w": "einzeln",
+    "ru": "по отдельности",
+    "s": "Die Schüler kommen einzeln in den Raum.",
+    "sr": "Ученики заходят в комнату по одному."
+   },
+   {
+    "a": "adj",
+    "w": "öffentlich",
+    "ru": "общественный",
+    "s": "Der Bus ist ein öffentliches Verkehrsmittel.",
+    "sr": "Автобус — общественный транспорт."
+   },
+   {
+    "a": "adj",
+    "w": "privat",
+    "ru": "личный",
+    "s": "Das ist eine private Frage.",
+    "sr": "Это личный вопрос."
+   },
+   {
+    "a": "adj",
+    "w": "kostenlos",
+    "ru": "бесплатный",
+    "s": "Der Eintritt ist heute kostenlos.",
+    "sr": "Вход сегодня бесплатный."
+   },
+   {
+    "a": "adj",
+    "w": "wertvoll",
+    "ru": "ценный",
+    "s": "Dieser Ring ist sehr wertvoll.",
+    "sr": "Это кольцо очень ценное."
+   },
+   {
+    "a": "adj",
+    "w": "modern",
+    "ru": "современный",
+    "s": "Das Hotel ist neu und modern.",
+    "sr": "Отель новый и современный."
+   },
+   {
+    "a": "adj",
+    "w": "traditionell",
+    "ru": "традиционный",
+    "s": "Wir essen traditionell Fisch zu Weihnachten.",
+    "sr": "На Рождество мы по традиции едим рыбу."
+   },
+   {
+    "a": "adj",
+    "w": "vernünftig",
+    "ru": "разумный",
+    "s": "Das ist eine vernünftige Idee.",
+    "sr": "Это разумная идея."
+   },
+   {
+    "a": "adj",
+    "w": "zufrieden",
+    "ru": "довольный",
+    "s": "Ich bin mit dem Ergebnis zufrieden.",
+    "sr": "Я доволен результатом."
    }
   ]
  }
